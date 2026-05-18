@@ -1,0 +1,54 @@
+{
+  "change_id": "4727830",
+  "generated_at": "2025-07-07T20:15:00Z",
+  "units_of_work": [
+    {
+      "uow_id": "UOW-001",
+      "title": "Enable paperwork label printing for zero-specimen tests",
+      "description": "Modify SaveMiddleware.autoPrintLabelsForReceiptedTest to bypass the receiptedOnUtc guard when test.zeroSpecimens === true, allowing the label print pipeline to fire for zero-specimen tests on save. Add a new positive unit test verifying label printing is triggered for zero-specimen tests with receiptedOnUtc undefined, and update the existing negative test (line ~1051) to explicitly set zeroSpecimens: false so it remains a valid negative case after the guard change.",
+      "source_tasks": ["TASK-001", "TASK-002"],
+      "ac_mapping": ["AC1"],
+      "files_to_modify": [
+        {
+          "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.ts",
+          "change_type": "modify",
+          "description": "In autoPrintLabelsForReceiptedTest (line 315), change the receiptedOnUtc guard from a hard return to allowing passage when selectedTest.zeroSpecimens === true. Specifically: replace `if (selectedTest.receiptedOnUtc === undefined) return;` with `if (selectedTest.receiptedOnUtc === undefined && selectedTest.zeroSpecimens !== true) return;` (or equivalent). Optionally verify saveOrder test-selection condition (line 168-169) captures zero-specimen tests; if zero-specimen tests always have isReceipted=true after save, no change needed there."
+        },
+        {
+          "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.spec.ts",
+          "change_type": "modify",
+          "description": "1) Add a NEW test case inside the 'autoPrintLabelsForReceiptedTests' describe block that creates a test fixture with { zeroSpecimens: true, receiptedOnUtc: undefined, selected: true, isReceipted: true } and asserts autoPrintLabelsForReceiptedTest IS called on the LabelPrintService mock. 2) UPDATE the existing negative test at line ~1051 ('should not call label print service to auto print labels if selected test is not receipted') to add zeroSpecimens: false to the test1() fixture so it explicitly tests the non-zero-specimen negative path."
+        }
+      ],
+      "definition_of_done": [
+        "In save.middleware.ts, the receiptedOnUtc guard at line 315 no longer blocks execution when selectedTest.zeroSpecimens === true",
+        "A new spec test exists that creates a test with { zeroSpecimens: true, receiptedOnUtc: undefined } and asserts mockLabelPrintService.autoPrintLabelsForReceiptedTest WAS called",
+        "The existing negative spec test at line ~1051 includes zeroSpecimens: false in its test1() fixture and still asserts autoPrintLabelsForReceiptedTest was NOT called",
+        "All existing tests in save.middleware.spec.ts continue to pass (no regressions)",
+        "No imports of private/internal functions from LabelRulesService are added — only the public test.zeroSpecimens boolean on TestModel is used"
+      ],
+      "dependencies": [],
+      "batch": 1,
+      "assigned_agent": "software-engineer",
+      "estimated_complexity": "low"
+    }
+  ],
+  "execution_order": [
+    {
+      "batch": 1,
+      "uow_ids": ["UOW-001"],
+      "parallel_execution": false,
+      "batch_rationale": "Single UoW combining both tasks — same module, same test file, direct dependency between production code change and corresponding test updates. No parallelization needed."
+    }
+  ],
+  "critical_path": ["UOW-001"],
+  "risk_ordered_items": [
+    {
+      "uow_id": "UOW-001",
+      "risk_reason": "Low risk — single guard condition change in existing method with well-established test patterns in the spec file. Downstream label generation already handles zero-specimen cases (LabelRulesService.createNonSpecimenLabels).",
+      "early_placement": true
+    }
+  ],
+  "estimated_total_batches": 1,
+  "parallelization_opportunities": {}
+}

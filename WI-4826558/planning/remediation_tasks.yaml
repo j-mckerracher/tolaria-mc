@@ -1,0 +1,261 @@
+change_id: "WI-4826558"
+remediation: true
+feedback_issue_id: "FB-001-01"
+
+librarian_queries:
+  - query: "Scoped lessons for agent=task-generator, stage=planning, context=bug-fix-remediation"
+    confidence_received: "full"
+    answer_summary: "One applicable lesson (L001 — step-number disambiguation). No bug-fix-remediation-specific lessons exist yet."
+  - query: "Existing test patterns for hasMultiple in tests.middleware.spec.ts"
+    confidence_received: "full"
+    answer_summary: "9 existing tests in describe('hasMultiple') block. Tests use Injector.create() with manual providers, mock factories test1()/specimen()/order(), and jest.spyOn for store mocking. Two tests (#4: specimenAttributes with one non-empty + empties, #7: triageResolution with one non-empty + empties) currently assert true — these are the exact bug scenarios and must be updated to expect false."
+  - query: "SpecimenModel field types for target fields"
+    confidence_received: "full"
+    answer_summary: "String fields (specimenType, container, temperature, triageResolution): empty is '' or undefined. Array fields (specimenAttributes, triageReasons): empty is [] or undefined."
+  - query: "Ramda imports in tests.middleware.ts"
+    confidence_received: "full"
+    answer_summary: "Currently imports {pluck, slice, uniq} from ramda. Also imports notNilOrEmpty from @rls/core (line 8). notNilOrEmpty = allPass([isNotEmpty, isNotNil]) — handles both string and array empty values ('', [], null, undefined)."
+  - query: "Feedback/remediation artifacts at WI-4826558/feedback/"
+    confidence_received: "full"
+    answer_summary: "feedback.yaml exists with issue FB-001-01 (high severity, open). Root cause confirmed: hasMultiple counts empty values as distinct. Prescribed fix: filter empties before uniqueness check."
+
+librarian_exploration_summaries: []
+
+tasks:
+  - id: "REM-TASK-001"
+    title: "Fix hasMultiple() to filter empty values before uniqueness check"
+    description: |
+      Modify the hasMultiple() function in tests.middleware.ts to filter out empty/falsy/unset
+      values BEFORE checking for uniqueness via R.uniq(). Currently, empty values ('', [], null,
+      undefined) are counted as distinct from non-empty values, causing the parent test pill to
+      incorrectly show "Multiple" when only one specimen has a non-empty selection.
+
+      The fix uses the already-imported notNilOrEmpty utility from @rls/core which correctly
+      handles both string empties ('', null, undefined) and array empties ([], null, undefined).
+
+      Update existing tests that assert the buggy behavior, and add new test cases covering
+      the "some empty, some non-empty but all non-empty are same value" scenario for all
+      relevant field types.
+    ac_mapping: ["AC1", "AC2"]
+    files_to_modify:
+      - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.ts"
+        change_type: "modify"
+        description: |
+          Modify hasMultiple() (lines 86-98) to filter plucked values through notNilOrEmpty
+          before calling uniq(). No new imports needed — notNilOrEmpty is already imported at line 8.
+      - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.spec.ts"
+        change_type: "modify"
+        description: |
+          1. Update 2 existing tests that assert buggy behavior (now expect false instead of true).
+          2. Add new test cases for the "some empty, some non-empty, all non-empty same" scenario.
+          3. Add genuinely-different-non-empty test cases to confirm true still works.
+
+    definition_of_done:
+      - "hasMultiple() filters out empty/nil values before uniqueness check"
+      - "No new imports added — uses existing notNilOrEmpty from @rls/core"
+      - "Existing test for specimenAttributes with [[], ['value'], []] updated to expect false"
+      - "Existing test for triageResolution with ['', 'Case created', ''] updated to expect false"
+      - "New test: specimenAttributes — genuinely different non-empty values → true"
+      - "New test: triageResolution — genuinely different non-empty values → true"
+      - "New test: specimenType — some empty, some non-empty, all non-empty same → false"
+      - "New test: all specimens empty for array field → false (already covered, verify still passes)"
+      - "New test: all specimens empty for string field → false (already covered, verify still passes)"
+      - "Existing specimenType tests (genuinely different, all same, no specimens) still pass unchanged"
+      - "nx test orders-ui passes with no failures"
+
+    implementation_guidance: |
+      ## Source Fix (tests.middleware.ts, lines 86-98)
+
+      The fix is a single-line addition. Add a filter step between pluck and uniq:
+
+      ```typescript
+      // WI-4826558/FB-001-01: Filter empty/nil values before checking uniqueness
+      // so that empty specimens don't count as "different" from non-empty ones
+      hasMultiple = (testIndex: number, prop: keyof SpecimenModel) =>
+        computed(() => {
+          const tests = this.tests();
+          if (tests && tests.length > 0) {
+            const test = tests[testIndex];
+            if (test.specimens) {
+              const values = pluck(prop, test.specimens);
+              const nonEmptyValues = values.filter(notNilOrEmpty);
+              const foundDiff = uniq(nonEmptyValues).length > 1;
+              return foundDiff;
+            }
+          }
+          return false;
+        });
+      ```
+
+      Key points:
+      - `notNilOrEmpty` is ALREADY imported at line 8 from `@rls/core`
+      - `notNilOrEmpty = allPass([isNotEmpty, isNotNil])` — handles ALL empty types:
+        - Strings: `''` → filtered, `null` → filtered, `undefined` → filtered
+        - Arrays: `[]` → filtered, `null` → filtered, `undefined` → filtered
+      - No new Ramda imports are needed
+      - The comment must cite WI-4826558 per code-comment-standards
+
+      ## Test Updates (tests.middleware.spec.ts)
+
+      ### A. Update 2 existing tests (change assertion from true → false)
+
+      **Test at line 231** ("should return true if specimenAttributes differ across specimens"):
+      - Current setup: `[[], ['L -Specimen in Bag with Leaking Specimen'], []]`
+      - Current assertion: `expect(result()).toBe(true)` ← BUG: this IS the bug scenario
+      - New assertion: `expect(result()).toBe(false)`
+      - Rename to: "should return false when only one specimen has a non-empty specimenAttribute"
+
+      **Test at line 287** ("should return true if triageResolution differs across specimens"):
+      - Current setup: `['', 'Case created', '']`
+      - Current assertion: `expect(result()).toBe(true)` ← BUG: this IS the bug scenario
+      - New assertion: `expect(result()).toBe(false)`
+      - Rename to: "should return false when only one specimen has a non-empty triageResolution"
+
+      ### B. Add new test cases for GENUINELY different non-empty values → true
+
+      These replace the coverage lost by changing the above tests:
+
+      **New test: specimenAttributes genuinely different**
+      ```typescript
+      it('should return true when specimens have genuinely different non-empty specimenAttributes', () => {
+        const test = test1({
+          specimens: [
+            specimen({ specimenAttributes: ['LKBAG'] }),
+            specimen({ specimenAttributes: ['L -Specimen in Bag with Leaking Specimen'] }),
+            specimen({ specimenAttributes: [] })
+          ]
+        });
+        jest.spyOn(mockOrdersStore, 'order').mockReturnValue(order({ tests: [test] }));
+        const result = service.hasMultiple(0, 'specimenAttributes');
+        expect(result()).toBe(true);
+      });
+      ```
+
+      **New test: triageResolution genuinely different**
+      ```typescript
+      it('should return true when specimens have genuinely different non-empty triageResolution', () => {
+        const test = test1({
+          specimens: [
+            specimen({ triageResolution: 'Case created' }),
+            specimen({ triageResolution: 'Issue resolved' }),
+            specimen({ triageResolution: '' })
+          ]
+        });
+        jest.spyOn(mockOrdersStore, 'order').mockReturnValue(order({ tests: [test] }));
+        const result = service.hasMultiple(0, 'triageResolution');
+        expect(result()).toBe(true);
+      });
+      ```
+
+      ### C. Add new test: string field with some empty, all non-empty same → false
+
+      ```typescript
+      it('should return false when some specimenType are empty but all non-empty are the same', () => {
+        const test = test1({
+          specimens: [
+            specimen({ specimenType: 'SERUM' }),
+            specimen({ specimenType: '' }),
+            specimen({ specimenType: 'SERUM' })
+          ]
+        });
+        jest.spyOn(mockOrdersStore, 'order').mockReturnValue(order({ tests: [test] }));
+        const result = service.hasMultiple(0, 'specimenType');
+        expect(result()).toBe(false);
+      });
+      ```
+
+      ### D. Verify existing tests still pass
+
+      The following existing tests should pass WITHOUT modification:
+      - "should return true if differences are found" (specimenType: URINE vs SERUM) → true ✅
+      - "should return false if no differences are found" (all SERUM) → false ✅
+      - "should return false if test has no specimens" → false ✅
+      - "should return false if specimenAttributes are the same across specimens" (all []) → false ✅
+      - "should return false for specimenAttributes when test has only 1 specimen" → false ✅
+      - "should return false if triageResolution is the same across specimens" (all '') → false ✅
+      - "should return false for triageResolution when test has only 1 specimen" → false ✅
+
+      ### Test pattern to follow (from existing tests):
+      ```typescript
+      // given
+      const test = test1({ specimens: [...] });
+      jest.spyOn(mockOrdersStore, 'order').mockReturnValue(order({ tests: [test] }));
+      // when
+      const result = service.hasMultiple(0, 'propName');
+      // then
+      expect(result()).toBe(expectedValue);
+      ```
+
+    test_requirements:
+      jest:
+        - "UPDATE: specimenAttributes [[], ['value'], []] → expect false (was true, this is the bug)"
+        - "UPDATE: triageResolution ['', 'Case created', ''] → expect false (was true, this is the bug)"
+        - "NEW: specimenAttributes genuinely different non-empty values (['LKBAG'] vs ['L -Specimen...']) → true"
+        - "NEW: triageResolution genuinely different non-empty values ('Case created' vs 'Issue resolved') → true"
+        - "NEW: specimenType some empty some non-empty but all non-empty same ('SERUM', '', 'SERUM') → false"
+        - "VERIFY: all 7 unchanged existing tests still pass (specimenType diffs, all same, no specimens; specimenAttributes all empty, single specimen; triageResolution all empty, single specimen)"
+      cypress: []
+
+    estimated_complexity: "simple"
+    priority: "high"
+
+ac_coverage_matrix:
+  AC1: ["REM-TASK-001"]
+  AC2: ["REM-TASK-001"]
+  AC3: []  # AC3 (styling) is not affected by this bug — styling works correctly
+
+notes: |
+  ## Key Design Decision: Use existing notNilOrEmpty utility
+
+  The fix leverages the already-imported `notNilOrEmpty` utility from `@rls/core` (line 8 of
+  tests.middleware.ts). This utility uses Ramda's `allPass([isNotEmpty, isNotNil])` which
+  correctly identifies ALL empty value types:
+  - `''` (empty string) → isEmpty returns true → filtered out ✓
+  - `[]` (empty array) → isEmpty returns true → filtered out ✓
+  - `null` → isNil returns true → filtered out ✓
+  - `undefined` → isNil returns true → filtered out ✓
+  - Non-empty strings/arrays → both pass → kept ✓
+
+  This means NO new Ramda imports (filter, reject, isEmpty, isNil) are needed — the solution
+  uses standard Array.prototype.filter with the existing utility.
+
+  ## Scope Constraint
+
+  AC3 (styling) is NOT covered by this remediation. The feedback report (FB-001-01) only
+  identifies a bug in the hasMultiple() logic. The bold font and yellow border styling is
+  driven by template bindings that already work correctly — they depend on hasMultiple()
+  returning the right boolean value, which this fix corrects.
+
+  ## Risk Assessment
+
+  - **Low risk**: The fix adds a filter step that only affects what was already there.
+    Non-empty values pass through notNilOrEmpty unchanged, so existing "genuinely different"
+    scenarios still work.
+  - **Regression guard**: The existing 7 unchanged tests serve as regression guards. The
+    2 updated tests + 3 new tests cover the specific bug and its fix.
+  - **No Cypress tests needed**: This is a pure middleware logic bug. The Jest tests provide
+    complete coverage. The Cypress component tests in test-pill-common already test the
+    template/styling layer which is unaffected.
+
+metacognitive_context:
+  decision_rationale: |
+    Single-task plan because this is a surgical bug fix in one function (hasMultiple) in one file.
+    Splitting into multiple tasks would add coordination overhead with zero benefit — the source
+    fix and its test updates are tightly coupled and must be delivered together.
+
+    Chose notNilOrEmpty over inline Ramda functions (filter/reject/isEmpty) because:
+    1. It's already imported in the file (line 8)
+    2. It handles both string AND array empty values generically
+    3. No new dependencies or imports needed
+    4. It's the project's established pattern for nil/empty checking
+  alternatives_discarded:
+    - approach: "Add Ramda filter/reject/isEmpty imports for inline filtering"
+      reason_rejected: "notNilOrEmpty is already imported and does the same thing. Adding more Ramda imports when an existing utility works is unnecessary."
+    - approach: "Split into separate tasks: one for source fix, one for test updates"
+      reason_rejected: "The source fix and test updates are tightly coupled — the test updates validate the fix. Splitting creates artificial coordination overhead."
+    - approach: "Add Cypress component tests for the 'one non-empty among empties' scenario"
+      reason_rejected: "The bug is in pure middleware logic (hasMultiple computed signal). Jest tests provide complete coverage. Cypress tests the template layer which is unaffected by this fix."
+    - approach: "Refactor hasMultiple to use a type-aware isEmpty check (separate logic for string vs array)"
+      reason_rejected: "notNilOrEmpty already handles both types generically via Ramda's isEmpty which works for strings AND arrays. Type-aware branching would be over-engineering."
+  knowledge_gaps: []
+  tool_anomalies: []

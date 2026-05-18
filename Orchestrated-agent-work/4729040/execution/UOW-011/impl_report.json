@@ -1,0 +1,32 @@
+{
+  "uow_id": "UOW-011",
+  "change_id": "4729040",
+  "title": "Create Receipted tooltip test harness",
+  "status": "COMPLETED",
+  "files_created": [
+    "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.test-harness.ts"
+  ],
+  "files_modified": [],
+  "verification": {
+    "lint_passed": true,
+    "command": "npx nx lint specimen-accessioning-orders-ui",
+    "result": "All files pass linting"
+  },
+  "definition_of_done": {
+    "test_harness_file_created": true,
+    "testPillReceiptedTooltipTestHarness_exported": true,
+    "getContainer_method": true,
+    "getTrigger_method": true,
+    "getContent_method": true,
+    "getPersonIdLink_method": true,
+    "hoverTrigger_action": true,
+    "leaveTrigger_action": true,
+    "hoverContent_action": true,
+    "leaveContent_action": true,
+    "shouldShowContent_assertion": true,
+    "shouldHideContent_assertion": true,
+    "shouldHavePersonIdLink_assertion": true,
+    "imports_locators_from_testing_lib": true
+  },
+  "notes": "Created test harness following the exact pattern of testPillCancelledByTooltipTestHarness. Includes all required getters, interactions, and assertions."
+}

@@ -1,0 +1,339 @@
+{
+  "story_id": "4908156",
+  "execution_schedule": [
+    {
+      "batch": 1,
+      "uows": [
+        {
+          "uow_id": "UOW-001",
+          "source_task_id": "T1",
+          "assigned_role": "software-engineer",
+          "priority_in_batch": 1,
+          "rationale": "Foundational data service — no dependencies, everything downstream requires this. API endpoint config + signal-based service must exist before any wiring can begin. High risk (unknown API contract) justifies early placement for fail-fast.",
+          "definition_of_done": [
+            {
+              "dod_id": "DOD-001-1",
+              "description": "EndpointUrl enum in constants.ts contains a new triage worklist endpoint entry (e.g., TRIAGE_WORKLIST_V1).",
+              "ac_traced": ["AC4"],
+              "ac_intent": "Server-side filtering requires an API endpoint to fetch filtered data across all pages."
+            },
+            {
+              "dod_id": "DOD-001-2",
+              "description": "TriageWorklistService (or similarly named) exists as @Injectable({ providedIn: 'root' }) with signal-based state for: triageReasons filter (string[]), text filters (Record<string, string>), pagination (page, pageSize), and sort (field, direction).",
+              "ac_traced": ["AC4"],
+              "ac_intent": "Centralized signal state ensures all entry paths (filter change, page change, sort change) compose the same request params, guaranteeing filters work across all pages."
+            },
+            {
+              "dod_id": "DOD-001-3",
+              "description": "Service uses rxResource from @angular/core/rxjs-interop for reactive data fetching that auto-re-fetches when any computed request parameter changes.",
+              "ac_traced": ["AC4"],
+              "ac_intent": "Reactive fetching means changing a filter signal triggers an automatic server-side re-query — filters apply to the full dataset, not just visible rows."
+            },
+            {
+              "dod_id": "DOD-001-4",
+              "description": "buildQueryParameters() used for URL construction with array support — triageReasons sent as repeated query params (e.g., ?triageReason=X&triageReason=Y).",
+              "ac_traced": ["AC4"],
+              "ac_intent": "Multiple triage reason selections must be correctly serialized in the API request for server-side multi-value filtering."
+            },
+            {
+              "dod_id": "DOD-001-5",
+              "description": "Service returns PagedResult<SpecimenModel> (or appropriate triage worklist model) and exposes computed signals for: searchResults data array, loading boolean, totalRecords count, currentPage, pageSize.",
+              "ac_traced": ["AC4"],
+              "ac_intent": "Paged results with total count enable the table to show correct pagination controls even when filtered — proving filters work across all pages, not just displayed ones."
+            },
+            {
+              "dod_id": "DOD-001-6",
+              "description": "Decision documented (in code comment or notes): whether filter values sent to API are display-name keys (TRIAGE_MAPPINGS keys) or API code values (TRIAGE_MAPPINGS values), and mapping logic exists if translation is needed.",
+              "ac_traced": ["AC4"],
+              "ac_intent": "Correct API filter format is critical — wrong values mean filter requests return incorrect results, breaking AC4."
+            },
+            {
+              "dod_id": "DOD-001-7",
+              "description": "Service follows OrdersSearchService pattern: param composition always includes all current state (filters + pagination + sort) in every request, ensuring no entry path sends a partial request.",
+              "ac_traced": ["AC4"],
+              "ac_intent": "Entry-path coverage lesson: all data-fetch paths must include filter state so pagination/sort changes don't lose active filters."
+            }
+          ]
+        }
+      ],
+      "parallel_execution": false,
+      "batch_rationale": "Single foundational task — data service and API endpoint config. Must complete before any UI wiring can begin. Highest-risk item (unknown API contract) placed first for fail-fast."
+    },
+    {
+      "batch": 2,
+      "uows": [
+        {
+          "uow_id": "UOW-002",
+          "source_task_id": "T2",
+          "assigned_role": "software-engineer",
+          "priority_in_batch": 1,
+          "rationale": "Critical wiring task — connects T1 data service to UI table, completing the end-to-end pipeline. Most complex task with highest AC coverage (AC1, AC2, AC4). May require shared component changes (PrimeMCSTableComponent). Must complete before T3/T4 validation work.",
+          "definition_of_done": [
+            {
+              "dod_id": "DOD-002-1",
+              "description": "TriageWorklistFeatComponent injects TriageWorklistService; stub code (x=1 hack) is removed. Component is fully functional.",
+              "ac_traced": ["AC1", "AC4"],
+              "ac_intent": "Feature component is the orchestrator connecting filter UI to data pipeline — without injection, no filtering is possible."
+            },
+            {
+              "dod_id": "DOD-002-2",
+              "description": "Service output signals bound to TriageWorklistTableComponent inputs: searchResults → [searchResults], loading → [loading], totalRecords → [totalRecords], first → [first], rows → [rows].",
+              "ac_traced": ["AC4"],
+              "ac_intent": "Table must display data from the service (including filtered results) to prove filter works across all pages."
+            },
+            {
+              "dod_id": "DOD-002-3",
+              "description": "Table (lazyLoadFn) event handler implemented: routes pagination offset (first/rows) and sort (field/direction) changes to service signals.",
+              "ac_traced": ["AC4"],
+              "ac_intent": "Pagination and sort changes must re-fetch from server with current filters applied — entry-path coverage for AC4."
+            },
+            {
+              "dod_id": "DOD-002-4",
+              "description": "Table (searchResultPage) event handler implemented: routes page navigation to service.",
+              "ac_traced": ["AC4"],
+              "ac_intent": "Page navigation is another entry path that must preserve active filter state per AC4."
+            },
+            {
+              "dod_id": "DOD-002-5",
+              "description": "Filter changes from the multiselect in ds-primemcs-table are propagated to TriageWorklistFeatComponent and then to the service's triageReasons filter signal. Mechanism documented (output event, signal exposure, or TableLazyLoadEvent filters).",
+              "ac_traced": ["AC1", "AC2"],
+              "ac_intent": "This is the core AC1/AC2 pipeline: user selects triage reasons in the multi-select filter dropdown in the table header → selection propagates to service → triggers server-side re-fetch."
+            },
+            {
+              "dod_id": "DOD-002-6",
+              "description": "Filter change automatically resets pagination to page 1 (first=0).",
+              "ac_traced": ["AC4"],
+              "ac_intent": "Applying a filter that reduces results must not leave the table on a non-existent page. Essential for 'filter works for all pages' intent."
+            },
+            {
+              "dod_id": "DOD-002-7",
+              "description": "All entry paths verified: initial page load, pagination change, sort change, filter change (multiselect), filter change (text), and page-size change all flow through the same service param composition ensuring filters are always included in the API request.",
+              "ac_traced": ["AC1", "AC4"],
+              "ac_intent": "Entry-path coverage lesson: every path that triggers data loading must include current filter state. Missing even one path means filters appear to 'reset' on certain user actions."
+            },
+            {
+              "dod_id": "DOD-002-8",
+              "description": "Multiple triage reason selections are supported simultaneously — selecting 3+ reasons sends all selected values in the API request and returns matching results.",
+              "ac_traced": ["AC1", "AC2"],
+              "ac_intent": "AC1 says 'multiple selection' and AC2 says 'multi-select filter dropdown' — must support N simultaneous selections, not just single-select."
+            }
+          ]
+        }
+      ],
+      "parallel_execution": false,
+      "batch_rationale": "Single task — the critical end-to-end wiring connecting service to UI. Depends on Batch 1 (T1). Cannot parallelize because T2 is the sole item and both T3/T4 depend on its completion. Second-highest risk due to potential shared component changes."
+    },
+    {
+      "batch": 3,
+      "uows": [
+        {
+          "uow_id": "UOW-003",
+          "source_task_id": "T3",
+          "assigned_role": "software-engineer",
+          "priority_in_batch": 1,
+          "rationale": "UI validation and configuration — ensures filter dropdown matches example UI, type-ahead works correctly, and array data renders properly in cells. Covers AC3 exclusively (type-ahead) which no other task addresses.",
+          "definition_of_done": [
+            {
+              "dod_id": "DOD-003-1",
+              "description": "ds-multiselect in the Triage Reasons column header renders with all 71 TRIAGE_MAPPINGS display-name options as selectable items.",
+              "ac_traced": ["AC1", "AC2"],
+              "ac_intent": "AC1 requires filtering from table header with multiple selection; AC2 requires multi-select filter dropdown. All 71 reasons must be available as options."
+            },
+            {
+              "dod_id": "DOD-003-2",
+              "description": "Type-ahead search input is present and filters the options list in real-time as user types characters — verified that PrimeNG p-multiSelect 'filter' property is enabled (true).",
+              "ac_traced": ["AC3"],
+              "ac_intent": "AC3: 'Type ahead filters the list on the fly' — typing in the search box must immediately narrow the displayed options without any submit/button action."
+            },
+            {
+              "dod_id": "DOD-003-3",
+              "description": "When multiple items are selected, the dropdown displays 'N selected' summary text (matching example image pattern, e.g., '3 selected').",
+              "ac_traced": ["AC1", "AC2"],
+              "ac_intent": "Example image shows '3 selected' summary — multi-select must show selected count, not overflow with long reason names."
+            },
+            {
+              "dod_id": "DOD-003-4",
+              "description": "Selection uses checkbox-style interaction with visible checked/unchecked state per option.",
+              "ac_traced": ["AC2"],
+              "ac_intent": "Example image shows checkbox-style selection — must match expected multi-select filter dropdown UX."
+            },
+            {
+              "dod_id": "DOD-003-5",
+              "description": "triageReasons array in table body cells renders as human-readable text (e.g., comma-separated display names), not as '[object Object]' or raw array output. Implementation uses either a displayFn on the HeaderColumn or a custom body template.",
+              "ac_traced": ["AC1"],
+              "ac_intent": "Users need to see which triage reasons apply to each row to make informed filter selections. Unreadable array output defeats the purpose of the triage reasons column."
+            },
+            {
+              "dod_id": "DOD-003-6",
+              "description": "filterOptions produced from Object.keys(TRIAGE_MAPPINGS) generates the correct, complete option list and selected values correctly map to what the API expects (consistent with T1 display-name vs API-code decision).",
+              "ac_traced": ["AC1", "AC4"],
+              "ac_intent": "Incorrect option-to-API-value mapping means filter selections don't match server expectations, breaking filtering across all pages."
+            }
+          ]
+        },
+        {
+          "uow_id": "UOW-004",
+          "source_task_id": "T4",
+          "assigned_role": "software-engineer",
+          "priority_in_batch": 2,
+          "rationale": "Edge cases and robustness — ensures filter pipeline handles error states, empty results, filter persistence, and coexistence with text filters. Lower priority within batch since T3 covers exclusive AC3 coverage.",
+          "definition_of_done": [
+            {
+              "dod_id": "DOD-004-1",
+              "description": "When filter combination matches zero records, table displays an appropriate empty state message (not a broken/blank table or error).",
+              "ac_traced": ["AC1"],
+              "ac_intent": "AC1 filtering must handle the full range of results including zero — a broken empty state makes users think the filter is malfunctioning."
+            },
+            {
+              "dod_id": "DOD-004-2",
+              "description": "Loading indicator is visible during filter-triggered data re-fetch (service loading signal → table [loading] input → visual indicator).",
+              "ac_traced": ["AC1"],
+              "ac_intent": "Users need feedback that their filter selection is being processed, especially with server-side filtering which has network latency."
+            },
+            {
+              "dod_id": "DOD-004-3",
+              "description": "Clearing all multiselect selections (deselecting all triage reasons) triggers re-fetch of unfiltered data, restoring full results.",
+              "ac_traced": ["AC1"],
+              "ac_intent": "Filter reset is a natural user action — must return to unfiltered state, not get stuck or error."
+            },
+            {
+              "dod_id": "DOD-004-4",
+              "description": "API error responses are handled gracefully: service exposes error state, table displays user-visible error indication (not a silent failure or unhandled exception).",
+              "ac_traced": ["AC4"],
+              "ac_intent": "Server-side filtering introduces network failure modes that didn't exist with a stub table. Users must see clear error state."
+            },
+            {
+              "dod_id": "DOD-004-5",
+              "description": "Selected triage reason filters persist when navigating between pages — filter state in the service is not lost or reset on pagination events.",
+              "ac_traced": ["AC4"],
+              "ac_intent": "AC4: 'filter works for all pages' — if navigating to page 2 clears the filter, AC4 is violated. Filter state must be durable across pagination."
+            },
+            {
+              "dod_id": "DOD-004-6",
+              "description": "Multiselect triageReasons filter works correctly alongside existing text filters (patientLast, patientFirst, patientMiddle, testId) — both filter types included in API requests simultaneously.",
+              "ac_traced": ["AC1", "AC4"],
+              "ac_intent": "Existing filters must not break when the new multiselect filter is active. Combined filtering is implied by AC1 (filter from table header) and AC4 (works across all pages)."
+            }
+          ]
+        }
+      ],
+      "parallel_execution": true,
+      "batch_rationale": "T3 (UI validation) and T4 (error handling/edge cases) are independent of each other — both depend only on T2 completion. File overlap is limited to different logical sections of the table template (T3: body cell rendering, T4: empty/error states). Safe to parallelize."
+    }
+  ],
+  "critical_path": ["UOW-001", "UOW-002", "UOW-003"],
+  "critical_path_rationale": "UOW-001→UOW-002→UOW-003 is the longest dependency chain and determines minimum completion time. UOW-003 (T3) is on the critical path over UOW-004 (T4) because T3 has higher complexity (moderate vs simple) and covers AC3 exclusively (type-ahead), making it the bottleneck in Batch 3.",
+  "risk_ordered_items": [
+    {
+      "uow_id": "UOW-001",
+      "risk_level": "high",
+      "risk_reason": "Unknown API endpoint contract — endpoint URL, query parameter names, and response shape must be determined or assumed. If the API contract is wrong, all downstream tasks fail. Also introduces a new shared service that must follow established patterns correctly.",
+      "early_placement": true
+    },
+    {
+      "uow_id": "UOW-002",
+      "risk_level": "high",
+      "risk_reason": "May require modifying PrimeMCSTableComponent (shared design system component) to expose filter change events. Shared component changes could regress other table consumers across the monorepo. Complex bidirectional wiring across 3+ component layers.",
+      "early_placement": true
+    },
+    {
+      "uow_id": "UOW-003",
+      "risk_level": "medium",
+      "risk_reason": "PrimeNG p-multiSelect configuration may need adjustments for type-ahead, selectedItemsLabel, and maxSelectedLabels. Array cell rendering may require custom template. Lower risk since base UI already renders.",
+      "early_placement": false
+    },
+    {
+      "uow_id": "UOW-004",
+      "risk_level": "low",
+      "risk_reason": "Error handling and edge cases on an already-functional pipeline. Standard defensive coding patterns. Lowest risk since it doesn't introduce new architectural decisions.",
+      "early_placement": false
+    }
+  ],
+  "estimated_total_batches": 3,
+  "parallelization_opportunities": {
+    "batch_3": {
+      "uows": ["UOW-003", "UOW-004"],
+      "safety_rationale": "T3 and T4 have no interdependent logic and target different concerns (UI config/rendering vs error handling/edge cases). File overlap analysis: T3 primarily touches multiselect config, constants, and table body cell template; T4 primarily touches feature component error wiring, service error signals, and table empty/loading state. Potential overlap on triage-worklist-table template is in different logical sections (body cell vs empty state). Merge conflict risk is low.",
+      "shared_file_risk": "triage-worklist-table.component.html may be touched by both, but in separate template sections (body cell rendering vs empty/error state). Low conflict probability."
+    }
+  },
+  "lessons_applied": [
+    {
+      "lesson": "AC-intent rubric must overrule implementation-local DoD",
+      "application": "Every DoD item includes ac_traced and ac_intent fields mapping back to specific ACs with explanation of how the DoD satisfies the AC's INTENT, not just a narrow code change."
+    },
+    {
+      "lesson": "Require pipeline tracing end-to-end",
+      "application": "UOW-002 DoD-002-7 explicitly requires verifying all entry paths (initial load, pagination, sort, filter change, page-size change) flow through the same service param composition. Pipeline trace from tasks.yaml is the reference."
+    },
+    {
+      "lesson": "Enforce save-path coverage for side effects",
+      "application": "Applied as entry-path coverage: UOW-001 DOD-001-7 and UOW-002 DOD-002-7 require all data-fetch entry paths to include filter state. UOW-004 DOD-004-5 verifies filter persistence across pagination."
+    },
+    {
+      "lesson": "'Too small for AC' complexity sanity check",
+      "application": "T1 and T2 are marked as 'complex' with 7-8 DoD items each. No single-line guard tweaks — the full new-pathway approach is scheduled per the tasks.yaml pathway_decision."
+    },
+    {
+      "lesson": "Default to 'new pathway vs guard tweak' decision gate",
+      "application": "Tasks.yaml confirmed NEW PATHWAY required. Schedule builds the entire pipeline: endpoint → service → feature component → table event wiring → filter propagation. No shortcuts."
+    }
+  ],
+  "ac_coverage_verification": {
+    "AC1": {
+      "covered_by": ["UOW-002", "UOW-003", "UOW-004"],
+      "dod_items": [
+        "DOD-002-5",
+        "DOD-002-7",
+        "DOD-002-8",
+        "DOD-003-1",
+        "DOD-003-3",
+        "DOD-003-5",
+        "DOD-003-6",
+        "DOD-004-1",
+        "DOD-004-2",
+        "DOD-004-3",
+        "DOD-004-6"
+      ],
+      "intent_summary": "Multi-select filtering from table header with multiple selection support, fully wired to server-side data pipeline."
+    },
+    "AC2": {
+      "covered_by": ["UOW-002", "UOW-003"],
+      "dod_items": [
+        "DOD-002-5",
+        "DOD-002-8",
+        "DOD-003-1",
+        "DOD-003-3",
+        "DOD-003-4",
+        "DOD-003-6"
+      ],
+      "intent_summary": "Multi-select filter dropdown in Triage Reasons column header with checkbox selection and 'N selected' summary."
+    },
+    "AC3": {
+      "covered_by": ["UOW-003"],
+      "dod_items": ["DOD-003-2"],
+      "intent_summary": "Type-ahead search filters the options list in real-time as user types."
+    },
+    "AC4": {
+      "covered_by": ["UOW-001", "UOW-002", "UOW-004"],
+      "dod_items": [
+        "DOD-001-1",
+        "DOD-001-2",
+        "DOD-001-3",
+        "DOD-001-4",
+        "DOD-001-5",
+        "DOD-001-6",
+        "DOD-001-7",
+        "DOD-002-2",
+        "DOD-002-3",
+        "DOD-002-4",
+        "DOD-002-6",
+        "DOD-002-7",
+        "DOD-004-4",
+        "DOD-004-5",
+        "DOD-004-6"
+      ],
+      "intent_summary": "Server-side filtering via new data service ensures filters apply across all pages, not just visible rows. All entry paths include filter state."
+    }
+  }
+}

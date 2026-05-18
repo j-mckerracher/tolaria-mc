@@ -1,0 +1,41 @@
+{
+  "remediation_id": "REM-SESSION-002",
+  "created_at": "2026-01-28T15:39:25Z",
+  "feedback_id": "FB-002",
+  "remediation_uows": [
+    {
+      "uow_id": "REM-002",
+      "feedback_issue_id": "FB-002-01",
+      "type": "ux_fix",
+      "description": "Fix interactive tooltip styling to match PrimeNG pTooltip appearance - dark background, white text, rounded corners, proper positioning",
+      "affected_files": [
+        "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.scss"
+      ],
+      "definition_of_done": [
+        "Tooltip has dark background (#323232 or matching PrimeNG)",
+        "Tooltip has white text",
+        "Tooltip has rounded corners matching pTooltip",
+        "Tooltip has proper box shadow",
+        "Tooltip positions correctly relative to trigger element",
+        "Visual appearance matches existing pTooltip in the application"
+      ],
+      "status": "pending"
+    },
+    {
+      "uow_id": "REM-003",
+      "feedback_issue_id": "FB-002-02",
+      "type": "bug_fix",
+      "description": "Fix person ID link in order notes - the actor field should render as a clickable mcs-person-id-link",
+      "affected_files": [
+        "libs/shared/ui/components/src/lib/notes/notes-container/note/note.component.html",
+        "libs/shared/ui/components/src/lib/notes/notes-container/note/note.component.ts"
+      ],
+      "definition_of_done": [
+        "Person ID in notes is rendered as mcs-person-id-link",
+        "Link is clickable and opens quarterly in new tab",
+        "Existing tests pass"
+      ],
+      "status": "pending"
+    }
+  ]
+}

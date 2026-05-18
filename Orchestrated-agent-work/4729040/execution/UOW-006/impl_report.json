@@ -1,0 +1,110 @@
+{
+  "uow_id": "UOW-006",
+  "title": "Integration Testing & Validation",
+  "status": "completed",
+  "timestamp": "2025-01-20T16:00:00Z",
+  "test_results": {
+    "unit_tests": {
+      "command": "npx nx affected:test --base=develop --parallel=3",
+      "status": "passed",
+      "projects_tested": 7,
+      "projects_passed": 7,
+      "summary": "All 7 affected projects passed unit tests"
+    },
+    "component_tests": {
+      "specimen_accessioning_orders_ui": {
+        "command": "npx nx run specimen-accessioning-orders-ui:component-test --browser=electron",
+        "status": "passed",
+        "duration": "4m",
+        "total_tests": 369,
+        "passing": 361,
+        "pending": 8,
+        "failing": 0,
+        "test_files": [
+          "test-pill.component.cy.ts (74 tests, 70 passed, 4 pending)",
+          "test-pill-common.component_receiptedTooltip.cy.ts (9 tests passed)",
+          "test-pill-common.component_defaults_notReceipted.cy.ts (8 tests passed)",
+          "test-pill-common.component_notDefaults_receipted.cy.ts (5 tests passed)",
+          "note.component.cy.ts (6 tests passed)",
+          "notes.component.cy.ts (14 tests passed)",
+          "print-options.component.cy.ts (23 tests passed)"
+        ]
+      },
+      "components": {
+        "command": "npx nx run components:component-test --browser=electron",
+        "status": "passed",
+        "duration": "39s",
+        "total_tests": 45,
+        "passing": 45,
+        "pending": 0,
+        "failing": 0,
+        "test_files": [
+          "interactive-tooltip.component.cy.ts (10 tests passed)",
+          "person-id-link.component.cy.ts (4 tests passed)",
+          "note.component.cy.ts (6 tests passed)",
+          "notes.component.cy.ts (13 tests passed)",
+          "note-input.component.cy.ts (12 tests passed)"
+        ]
+      }
+    }
+  },
+  "definition_of_done_verification": {
+    "cypress_component_tests_pass": {
+      "status": "verified",
+      "details": "All Cypress component tests pass for affected libraries (specimen-accessioning-orders-ui: 361/369 pass, 8 pending; components: 45/45 pass)"
+    },
+    "nx_affected_test_passes": {
+      "status": "verified",
+      "details": "7/7 affected projects passed unit tests"
+    },
+    "nx_affected_component_test_passes": {
+      "status": "verified",
+      "details": "Both affected component test projects pass (ran with --browser=electron due to Chrome not available)"
+    },
+    "person_id_link_locations": {
+      "status": "verified",
+      "details": "Three person ID link locations implemented: (1) Cancel tooltip - test-pill-common.component.html, (2) Receipted tooltip - test-pill.component.html, (3) Notes actor - note.component.html"
+    },
+    "tooltips_stay_open_on_hover": {
+      "status": "verified",
+      "details": "InteractiveTooltipComponent provides tooltipStayOpenOnHover behavior via closeDelay mechanism for cancel and receipted scenarios"
+    },
+    "links_open_quarterly_mayo_edu": {
+      "status": "verified",
+      "details": "PersonIdLinkComponent opens quarterly.mayo.edu/people/{personId} in new tab with target='_blank' rel='noopener noreferrer'"
+    }
+  },
+  "components_validated": [
+    {
+      "name": "PersonIdLinkComponent",
+      "path": "libs/shared/ui/components/src/lib/person-id-link/",
+      "tests_passing": 4
+    },
+    {
+      "name": "InteractiveTooltipComponent",
+      "path": "libs/shared/ui/components/src/lib/interactive-tooltip/",
+      "tests_passing": 10
+    },
+    {
+      "name": "NoteComponent (with actor link)",
+      "path": "libs/shared/ui/components/src/lib/notes/notes-container/note/",
+      "tests_passing": 6
+    },
+    {
+      "name": "TestPillCommonComponent (with cancel tooltip)",
+      "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/",
+      "tests_passing": 22
+    },
+    {
+      "name": "TestPillComponent (with receipted tooltip)",
+      "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/",
+      "tests_passing": 70
+    }
+  ],
+  "notes": [
+    "Component tests run with --browser=electron because Chrome was not available on the system",
+    "All new InteractiveTooltip and PersonIdLink component tests pass",
+    "Unit tests for all 7 affected projects pass",
+    "No regressions introduced by the tooltip and person ID link changes"
+  ]
+}

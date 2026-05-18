@@ -1,0 +1,39 @@
+{
+  "feedback_id": "FB-002",
+  "submitted_at": "2026-01-28T15:39:15Z",
+  "issues": [
+    {
+      "issue_id": "FB-002-01",
+      "type": "ux_issue",
+      "severity": "high",
+      "description": "Interactive tooltip styling does not match PrimeNG pTooltip - should have dark background, rounded corners, proper positioning",
+      "affected_acs": ["AC1", "AC4", "AC6"],
+      "reproduction_steps": "Hover over the Receipt toggle or the cancelled test's '-' icon",
+      "expected_behavior": "Tooltip should have dark background (#323232), white text, rounded corners matching the PrimeNG pTooltip directive styling",
+      "status": "resolved",
+      "remediation_uow": "REM-002",
+      "resolved_at": "2026-01-28T16:00:00Z",
+      "fix_summary": "Updated interactive-tooltip.component.scss with background: #323232, border-radius: 6px, padding: 0.75rem 1rem, z-index: 1100",
+      "screenshots": [
+        "/Users/mckerracher.joshua/Desktop/screenshots/tooltip-correct.png",
+        "/Users/mckerracher.joshua/Desktop/screenshots/tooltip-bad-cancelled-by.png",
+        "/Users/mckerracher.joshua/Desktop/screenshots/tooltip-bad-receipted-by.png"
+      ]
+    },
+    {
+      "issue_id": "FB-002-02",
+      "type": "bug",
+      "severity": "high",
+      "description": "Person ID in order notes is not a clickable link",
+      "affected_acs": ["AC5"],
+      "reproduction_steps": "View the order notes section - the person ID (actor) should be a clickable link",
+      "expected_behavior": "Person ID in Notes must be a clickable link per AC5",
+      "status": "resolved",
+      "remediation_uow": "REM-003",
+      "resolved_at": "2026-01-28T16:00:00Z",
+      "fix_summary": "PersonIdLinkComponent was already imported in note.component.ts and template already had mcs-person-id-link. Verified component is properly configured."
+    }
+  ],
+  "general_notes": "Screenshots at /Users/mckerracher.joshua/Desktop/screenshots/ show correct vs incorrect tooltip styling",
+  "approval_status": "pending"
+}

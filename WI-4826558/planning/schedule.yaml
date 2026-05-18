@@ -1,0 +1,630 @@
+change_id: WI-4826558
+schedule_version: 1
+execution_order: sequential
+
+units_of_work:
+  - uow_id: UOW-001
+    task_ref: TASK-001
+    agent: software-engineer-hyperagent
+    title: "Add Multiple indicator for specimenAttributes field"
+    priority: 1
+    files_to_modify:
+      - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts"
+        operation: "modify"
+        description: "Add specimenAttributeStyles linkedSignal (boolean-only pattern) after triageReasonStyles"
+      - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html"
+        operation: "modify"
+        description: "Add [labelOverride] and [nonPreferredStyles] bindings to the specimenAttributes <lib-multiselect>"
+      - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts"
+        operation: "modify"
+        description: "Add Cypress tests for 'Multiple' text in parent pill and .non-preferred styling on specimenAttributes"
+      - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.spec.ts"
+        operation: "modify"
+        description: "Add Jest tests for hasMultiple with 'specimenAttributes' property key"
+    files_to_create: []
+    dependencies: []
+    context_for_agent: |
+      ## TASK: Add 'Multiple' indicator for Specimen Attributes (AC1 + AC3)
+
+      ### CRITICAL CONTEXT — PRIOR ATTEMPT CORRECTIONS
+      - "Different selections" means comparing values ACROSS specimens (using hasMultiple),
+        NOT counting how many items are selected in a single dropdown.
+      - Do NOT modify triageReasons or any other existing field. Only add specimenAttributes support.
+      - The word must be exactly "Multiple" — not "VARIES" or any other text.
+      - The "Multiple" indicator applies ONLY to parent test pills (isParentTestPill=true).
+        Child pills always show their individual specimen values.
+
+      ### 1. COMPONENT TS — Add specimenAttributeStyles linkedSignal
+
+      **File:** `libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts`
+
+      **Pattern to follow:** The `triageReasonStyles` linkedSignal at lines 414-417. This is the
+      boolean-only pattern (no preferred-value comparison needed since specimenAttributes has no
+      preferred value). Do NOT follow the specimenTypeStyles/containerStyles/temperatureStyles
+      pattern — those compare against preferred values and return objects, not booleans.
+
+      **Existing code at lines 414-417 (reference — do NOT modify):**
+      ```typescript
+      readonly triageReasonStyles = linkedSignal(() => {
+        if (this.multiple('triageReasons')()) return true;
+        return false;
+      });
+      ```
+
+      **Insert AFTER line 417** (after triageReasonStyles, before the `triageReasonsChanged` output on line 418).
+      Add this new linkedSignal:
+      ```typescript
+      readonly specimenAttributeStyles = linkedSignal(() => {
+        if (this.multiple('specimenAttributes')()) return true;
+        return false;
+      });
+      ```
+
+      **Why this works:** The `multiple()` function (lines 464-474) calls
+      `this.testsMiddleware.hasMultiple(testIndex, prop)` which uses Ramda `pluck` + `uniq`
+      to compare values across specimens. If specimens differ for the given property AND
+      `isParentTestPill()` is true, `multiple()` returns the string `'Multiple'` (truthy).
+      The linkedSignal converts that to a boolean for the `[nonPreferredStyles]` input.
+
+      ### 2. COMPONENT HTML — Add bindings to specimenAttributes <lib-multiselect>
+
+      **File:** `libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html`
+
+      **Target element:** The `<lib-multiselect>` at lines 94-104 with
+      `[attr.data-test-id]="'tp-sa-multiselect'"`.
+
+      **Current element (lines 94-104):**
+      ```html
+      <lib-multiselect
+        [displayLabel]="'Specimen Attribute'"
+        [options]="this.candidateSpecimenAttributes()"
+        [selected]="this.selectedSpecimenAttributesValue()"
+        [tabIndex]="this.tabIndexSpecimenAttribute()"
+        [hoverTip]="undefined"
+        [attr.data-test-id]="'tp-sa-multiselect'"
+        [disabled]="disabled()"
+        [readonly]="readonly()"
+        (changed)="this.handleSpecimenAttributesChange($event)"
+      />
+      ```
+
+      **Add two bindings** after `[readonly]="readonly()"` (line 102) and before `(changed)` (line 103).
+      Follow the exact pattern from the triageReasons `<lib-multiselect>` at lines 117-118:
+
+      ```html
+      <lib-multiselect
+        [displayLabel]="'Specimen Attribute'"
+        [options]="this.candidateSpecimenAttributes()"
+        [selected]="this.selectedSpecimenAttributesValue()"
+        [tabIndex]="this.tabIndexSpecimenAttribute()"
+        [hoverTip]="undefined"
+        [attr.data-test-id]="'tp-sa-multiselect'"
+        [disabled]="disabled()"
+        [readonly]="readonly()"
+        [nonPreferredStyles]="specimenAttributeStyles()"
+        [labelOverride]="multiple('specimenAttributes')()"
+        (changed)="this.handleSpecimenAttributesChange($event)"
+      />
+      ```
+
+      **Reference pattern (triageReasons at lines 109-120 — do NOT modify, just follow the pattern):**
+      ```html
+      <lib-multiselect
+        [displayLabel]="'Triage Reason'"
+        ...
+        [readonly]="readonly()"
+        [nonPreferredStyles]="triageReasonStyles()"
+        [labelOverride]="multiple('triageReasons')()"
+        (changed)="this.handleTriageReasonsChange($event)"
+      />
+      ```
+
+      ### 3. CYPRESS TESTS — Parent pill field value and non-preferred styling
+
+      **File:** `libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts`
+
+      **Fixture data already supports this test.** The fixture has 3 specimens:
+      - Specimen 1 (makeDefaultSpecimen): `specimenAttributes: []`
+      - Specimen 2 (makeNonDefaultSpecimen): `specimenAttributes: ['L -Specimen in Bag...', 'L -Specimen Leaked...']`
+      - Specimen 3 (makeDefaultSpecimen): `specimenAttributes: []`
+      Since specimens differ → `hasMultiple` returns true → parent pill shows "Multiple".
+
+      **Test A — "Multiple" text in parent pill (add in Describe 5, after line 789):**
+
+      The existing test at lines 774-789 asserts specimen attributes is "empty". After adding
+      [labelOverride], this test MUST BE UPDATED: the label will now show "Multiple" instead of
+      "empty" because the specimens have different specimenAttributes values.
+
+      **Change the existing test at line 774** from:
+      ```typescript
+      it('specimen attributes is empty in parent pill - not receipted - not defaults', () => {
+        // Parent pill uses specimenIndex=0 (1st specimen) with empty specimenAttributes=[].
+        // No labelOverride binding on specimen attributes, so the multiselect shows empty label.
+        cy.get(
+          '[data-test-id="tp-sa-multiselect"]' +
+            ' > [data-test-id="multiselect-wrapper"]' +
+            ' > div' +
+            ' > [data-test-id="multiselect"]' +
+            ' > div.p-multiselect-label-container' +
+            ' > div.p-multiselect-label'
+        )
+          .invoke('text')
+          .then((t) => t.replace(/\u00A0/g, ' '))
+          .then((t) => t.trim())
+          .should('eq', 'empty');
+      });
+      ```
+      **To:**
+      ```typescript
+      it('specimen attributes is Multiple in parent pill - not receipted - not defaults', () => {
+        // Specimens have different specimenAttributes ([] / ['L -Specimen in Bag...','L -Specimen Leaked...'] / [])
+        // so multiple() returns 'Multiple' as labelOverride on the multiselect
+        cy.get(
+          '[data-test-id="tp-sa-multiselect"]' +
+            ' > [data-test-id="multiselect-wrapper"]' +
+            ' > div' +
+            ' > [data-test-id="multiselect"]' +
+            ' > div.p-multiselect-label-container' +
+            ' > div.p-multiselect-label'
+        )
+          .invoke('text')
+          .then((t) => t.replace(/\u00A0/g, ' '))
+          .then((t) => t.trim())
+          .should('eq', 'Multiple');
+      });
+      ```
+
+      **Test B — non-preferred styling on parent pill (update in Describe 7, at line 1088):**
+
+      The existing test at lines 1088-1099 asserts specimen attributes has PREFERRED (thin gray)
+      border. After adding [nonPreferredStyles], this test MUST BE UPDATED: specimenAttributeStyles()
+      returns true (because specimens differ) → .non-preferred class is applied.
+
+      **Change the existing test at line 1088** from:
+      ```typescript
+      it('parent pill specimen attributes has preferred (thin gray) border - not receipted - not defaults', () => {
+        // No [nonPreferredStyles] binding on the specimen attributes lib-multiselect → always preferred
+        cy.get(
+          '[data-test-id="tp-sacnt"] [data-test-id="multiselect-wrapper"] div.rls-core-container'
+        )
+          .should('not.have.class', 'non-preferred')
+          .and(
+            'have.css',
+            'box-shadow',
+            'rgb(184, 195, 204) 0px 0px 0px 1px inset'
+          );
+      });
+      ```
+      **To:**
+      ```typescript
+      it('parent pill specimen attributes (Multiple) has non-preferred (thick orange) border and bold font - not receipted - not defaults', () => {
+        // Specimens have different specimenAttributes → multiple('specimenAttributes')()='Multiple' (truthy) →
+        // specimenAttributeStyles()=true → non-preferred
+        cy.get(
+          '[data-test-id="tp-sacnt"] [data-test-id="multiselect-wrapper"] div.rls-core-container'
+        )
+          .should('have.class', 'non-preferred')
+          .and('have.css', 'box-shadow', 'rgb(192, 136, 0) 0px 0px 0px 2px inset');
+      });
+      ```
+
+      ### 4. JEST UNIT TESTS — hasMultiple with specimenAttributes
+
+      **File:** `libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.spec.ts`
+
+      **Insert INSIDE the existing `describe('hasMultiple', ...)` block** (which runs from
+      lines 182-230). Add new tests BEFORE the closing `});` of the describe block at line 230.
+
+      **Add these tests after line 229 (before the closing `});`):**
+      ```typescript
+      it('should return true if specimenAttributes differ across specimens', () => {
+        // given
+        const test = test1({
+          specimens: [
+            specimen({ specimenAttributes: [] }),
+            specimen({ specimenAttributes: ['L -Specimen in Bag with Leaking Specimen'] }),
+            specimen({ specimenAttributes: [] })
+          ]
+        });
+        jest
+          .spyOn(mockOrdersStore, 'order')
+          .mockReturnValue(order({ tests: [test] }));
+        // when
+        const result = service.hasMultiple(0, 'specimenAttributes');
+        // then
+        expect(result()).toBe(true);
+      });
+
+      it('should return false if specimenAttributes are the same across specimens', () => {
+        // given
+        const test = test1({
+          specimens: [
+            specimen({ specimenAttributes: [] }),
+            specimen({ specimenAttributes: [] }),
+            specimen({ specimenAttributes: [] })
+          ]
+        });
+        jest
+          .spyOn(mockOrdersStore, 'order')
+          .mockReturnValue(order({ tests: [test] }));
+        // when
+        const result = service.hasMultiple(0, 'specimenAttributes');
+        // then
+        expect(result()).toBe(false);
+      });
+      ```
+
+      **EVALUATOR SUGGESTION (non-blocking, implement if straightforward):**
+      Also add a single-specimen boundary test:
+      ```typescript
+      it('should return false for specimenAttributes when test has only 1 specimen', () => {
+        // given
+        const test = test1({
+          specimens: [
+            specimen({ specimenAttributes: ['L -Specimen in Bag with Leaking Specimen'] })
+          ]
+        });
+        jest
+          .spyOn(mockOrdersStore, 'order')
+          .mockReturnValue(order({ tests: [test] }));
+        // when
+        const result = service.hasMultiple(0, 'specimenAttributes');
+        // then
+        expect(result()).toBe(false);
+      });
+      ```
+
+      ### 5. WHAT NOT TO DO
+      - Do NOT modify the triageReasons multiselect or triageReasonStyles — those already work.
+      - Do NOT modify hasMultiple() middleware — it already works generically with any keyof SpecimenModel.
+      - Do NOT modify the multiple() function — it already works generically.
+      - Do NOT add any CSS classes — the existing .non-preferred class already provides bold + gold highlight.
+      - Do NOT interpret "multiple selections" as the count of items selected in a dropdown.
+        "Multiple" means different values ACROSS specimens for the same test.
+      - Do NOT create any new files. All changes go into existing files.
+
+      ### 6. VERIFICATION
+      After implementation, run:
+      - `npx nx component-test orders-ui` — Cypress component tests must pass
+      - `npx nx test orders-ui` — Jest unit tests must pass
+    acceptance_criteria:
+      - "AC1: Parent test pill shows 'Multiple' in specimenAttributes multiselect when specimens have different specimenAttributes values"
+      - "AC3: 'Multiple' text displays with bold font and gold highlight box (via .non-preferred CSS class)"
+    definition_of_done:
+      - "specimenAttributeStyles linkedSignal added to test-pill-common.component.ts (boolean-only pattern matching triageReasonStyles)"
+      - "[labelOverride] and [nonPreferredStyles] bindings added to the specimenAttributes <lib-multiselect> in component HTML"
+      - "Cypress test updated: specimen attributes shows 'Multiple' text in parent pill (Describe 5)"
+      - "Cypress test updated: specimen attributes has .non-preferred styling in parent pill (Describe 7)"
+      - "Jest test added: hasMultiple(0, 'specimenAttributes') returns true when specimens differ"
+      - "Jest test added: hasMultiple(0, 'specimenAttributes') returns false when specimens are the same"
+      - "npx nx component-test orders-ui passes"
+      - "npx nx test orders-ui passes"
+
+  - uow_id: UOW-002
+    task_ref: TASK-002
+    agent: software-engineer-hyperagent
+    title: "Add Multiple indicator for triageResolution field"
+    priority: 2
+    files_to_modify:
+      - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts"
+        operation: "modify"
+        description: "Add triageResolutionStyles linkedSignal (boolean-only pattern) in the triage resolution section"
+      - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html"
+        operation: "modify"
+        description: "Add [labelOverride] and [nonPreferredStyles] bindings to the triageResolution <lib-select>"
+      - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts"
+        operation: "modify"
+        description: "Add Cypress tests for 'Multiple' text in parent pill and .non-preferred styling on triageResolution"
+      - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.spec.ts"
+        operation: "modify"
+        description: "Add Jest tests for hasMultiple with 'triageResolution' property key"
+    files_to_create: []
+    dependencies:
+      - UOW-001
+    context_for_agent: |
+      ## TASK: Add 'Multiple' indicator for Triage Resolution (AC2 + AC3)
+
+      ### CRITICAL CONTEXT — PRIOR ATTEMPT CORRECTIONS
+      - **CRITICAL:** Target `triageResolution` (single-select <lib-select>, type TriageResolutionType),
+        NOT `triageReasons` (multi-select <lib-multiselect>). These are DIFFERENT fields.
+        - triageResolution → <lib-select> with data-test-id="tp-tresolution-drp"
+        - triageReasons → <lib-multiselect> with data-test-id="tp-treason-multiselect" (DO NOT TOUCH)
+      - "Different selections" means comparing values ACROSS specimens (using hasMultiple),
+        NOT counting dropdown selections.
+      - The word must be exactly "Multiple".
+      - The "Multiple" indicator applies ONLY to parent test pills (isParentTestPill=true).
+
+      **NOTE:** UOW-001 has already been implemented. The files now contain specimenAttributeStyles
+      linkedSignal and its HTML bindings. Build on top of those changes.
+
+      ### 1. COMPONENT TS — Add triageResolutionStyles linkedSignal
+
+      **File:** `libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts`
+
+      **Look for the "triage resolution" section** (originally at line 424, but line numbers may
+      have shifted after UOW-001 changes). Find the comment `// triage resolution` and the
+      `candidateTriageResolutions` readonly field.
+
+      **Insert a new linkedSignal** in the triage resolution section, AFTER the
+      `candidateTriageResolutions` line and BEFORE `triageResolutionChanged`.
+      Follow the same boolean-only pattern as triageReasonStyles and specimenAttributeStyles:
+
+      ```typescript
+      readonly triageResolutionStyles = linkedSignal(() => {
+        if (this.multiple('triageResolution')()) return true;
+        return false;
+      });
+      ```
+
+      **Context for placement — the triage resolution section originally looks like (lines 424-431):**
+      ```typescript
+      // triage resolution
+      readonly candidateTriageResolutions =
+        this.testsMiddleware.triageResolutionTypes;
+      triageResolutionChanged = output<TestPillEvent>();
+      selectedTriageResolutionValue = linkedSignal(
+        () => this.specimen()?.triageResolution as string
+      );
+      triageResolutionDisabled = signal(true);
+      ```
+
+      **After your addition, the section should look like:**
+      ```typescript
+      // triage resolution
+      readonly candidateTriageResolutions =
+        this.testsMiddleware.triageResolutionTypes;
+      readonly triageResolutionStyles = linkedSignal(() => {
+        if (this.multiple('triageResolution')()) return true;
+        return false;
+      });
+      triageResolutionChanged = output<TestPillEvent>();
+      selectedTriageResolutionValue = linkedSignal(
+        () => this.specimen()?.triageResolution as string
+      );
+      triageResolutionDisabled = signal(true);
+      ```
+
+      ### 2. COMPONENT HTML — Add bindings to triageResolution <lib-select>
+
+      **File:** `libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html`
+
+      **Target element:** The `<lib-select>` with `[attr.data-test-id]="'tp-tresolution-drp'"`.
+      This is in the `<!-- Triage resolution -->` section (originally lines 126-136, may have
+      shifted slightly after UOW-001 changes).
+
+      **Current element:**
+      ```html
+      <lib-select
+        [options]="this.candidateTriageResolutions()"
+        [selected]="this.selectedTriageResolutionValue()"
+        [displayLabel]="'Triage Resolution'"
+        [hideIcon]="true"
+        [tabIndex]="this.tabIndexTriageResolution()"
+        [attr.data-test-id]="'tp-tresolution-drp'"
+        [disabled]="triageResolutionDisabled()"
+        [readonly]="readonly()"
+        (changed)="this.handleTriageResolutionChange($event)"
+      />
+      ```
+
+      **Add two bindings** after `[readonly]="readonly()"` and before `(changed)`.
+      Follow the pattern from specimen type <lib-select> at lines 51-52 (which has both bindings):
+
+      ```html
+      <lib-select
+        [options]="this.candidateTriageResolutions()"
+        [selected]="this.selectedTriageResolutionValue()"
+        [displayLabel]="'Triage Resolution'"
+        [hideIcon]="true"
+        [tabIndex]="this.tabIndexTriageResolution()"
+        [attr.data-test-id]="'tp-tresolution-drp'"
+        [disabled]="triageResolutionDisabled()"
+        [readonly]="readonly()"
+        [nonPreferredStyles]="triageResolutionStyles()"
+        [labelOverride]="multiple('triageResolution')()"
+        (changed)="this.handleTriageResolutionChange($event)"
+      />
+      ```
+
+      **Reference pattern (<lib-select> for specimen type at lines 43-55 — do NOT modify):**
+      ```html
+      <lib-select
+        [options]="candidateSpecimenTypes()"
+        [selected]="selectedSpecimenType()"
+        [displayLabel]="'Specimen Type'"
+        ...
+        [readonly]="readonly()"
+        [labelOverride]="multiple('specimenType')()"
+        [nonPreferredStyles]="specimenTypeStyles()"
+        ...
+        (changed)="this.handleSpecimenTypeChange($event)"
+      />
+      ```
+
+      ### 3. CYPRESS TESTS — Parent pill field value and non-preferred styling
+
+      **File:** `libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts`
+
+      **Fixture data already supports this.** The fixture has 3 specimens:
+      - Specimen 1 (makeDefaultSpecimen): `triageResolution: ''`
+      - Specimen 2 (makeNonDefaultSpecimen): `triageResolution: 'Case created'`
+      - Specimen 3 (makeDefaultSpecimen): `triageResolution: ''`
+      Since specimens differ → `hasMultiple` returns true → parent pill shows "Multiple".
+
+      **Test A — "Multiple" text in parent pill (update in Describe 5):**
+
+      The existing test at (originally) line 808 asserts triage resolution is "empty" (checks for
+      `aria-disabled` span). After adding [labelOverride], this test MUST BE UPDATED: the label
+      will now show "Multiple" because specimens have different triageResolution values.
+
+      **Find and change the existing test** from:
+      ```typescript
+      it('triage resolution is empty in parent pill - not receipted - not defaults', () => {
+        // Parent pill uses specimenIndex=0 (1st specimen) with triageResolution=''.
+        // Empty value has no matching option → select-option div not rendered
+        cy.get(
+          '[data-test-id="tp-trscnt"] [data-test-id="select-wrapper"] [data-test-id="select"] span'
+        ).should('have.attr', 'aria-disabled');
+      });
+      ```
+      **To:**
+      ```typescript
+      it('triage resolution is Multiple in parent pill - not receipted - not defaults', () => {
+        // Specimens have different triageResolution values ('' / 'Case created' / '') so multiple()
+        // returns 'Multiple' as labelOverride, displayed via select-option
+        cy.get('[data-test-id="tp-trscnt"] [data-test-id="select-option"]')
+          .invoke('text')
+          .then((t) => t.trim())
+          .should('eq', 'Multiple');
+      });
+      ```
+
+      **Test B — non-preferred styling on parent pill (update in Describe 7):**
+
+      The existing test at (originally) line 1111 asserts triage resolution has PREFERRED
+      (thin gray) border. After adding [nonPreferredStyles], this MUST BE UPDATED.
+
+      **Find and change the existing test** from:
+      ```typescript
+      it('parent pill triage resolution has preferred (thin gray) border - not receipted - not defaults', () => {
+        // No [nonPreferredStyles] binding on the triage resolution lib-select → always preferred
+        cy.get(
+          '[data-test-id="tp-trscnt"] [data-test-id="select-wrapper"] div.rls-core-container'
+        )
+          .should('not.have.class', 'non-preferred')
+          .and(
+            'have.css',
+            'box-shadow',
+            'rgb(184, 195, 204) 0px 0px 0px 1px inset'
+          );
+      });
+      ```
+      **To:**
+      ```typescript
+      it('parent pill triage resolution (Multiple) has non-preferred (thick orange) border and bold font - not receipted - not defaults', () => {
+        // Specimens have different triageResolution values → multiple('triageResolution')()='Multiple' (truthy) →
+        // triageResolutionStyles()=true → non-preferred
+        cy.get(
+          '[data-test-id="tp-trscnt"] [data-test-id="select-wrapper"] div.rls-core-container'
+        )
+          .should('have.class', 'non-preferred')
+          .and('have.css', 'box-shadow', 'rgb(192, 136, 0) 0px 0px 0px 2px inset');
+      });
+      ```
+
+      ### 4. JEST UNIT TESTS — hasMultiple with triageResolution
+
+      **File:** `libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.spec.ts`
+
+      **Insert inside the existing `describe('hasMultiple', ...)` block** (which now includes
+      the specimenAttributes tests from UOW-001). Add new tests before the closing `});`.
+
+      ```typescript
+      it('should return true if triageResolution differs across specimens', () => {
+        // given
+        const test = test1({
+          specimens: [
+            specimen({ triageResolution: '' }),
+            specimen({ triageResolution: 'Case created' }),
+            specimen({ triageResolution: '' })
+          ]
+        });
+        jest
+          .spyOn(mockOrdersStore, 'order')
+          .mockReturnValue(order({ tests: [test] }));
+        // when
+        const result = service.hasMultiple(0, 'triageResolution');
+        // then
+        expect(result()).toBe(true);
+      });
+
+      it('should return false if triageResolution is the same across specimens', () => {
+        // given
+        const test = test1({
+          specimens: [
+            specimen({ triageResolution: '' }),
+            specimen({ triageResolution: '' }),
+            specimen({ triageResolution: '' })
+          ]
+        });
+        jest
+          .spyOn(mockOrdersStore, 'order')
+          .mockReturnValue(order({ tests: [test] }));
+        // when
+        const result = service.hasMultiple(0, 'triageResolution');
+        // then
+        expect(result()).toBe(false);
+      });
+      ```
+
+      **EVALUATOR SUGGESTION (non-blocking, implement if straightforward):**
+      Also add a single-specimen boundary test:
+      ```typescript
+      it('should return false for triageResolution when test has only 1 specimen', () => {
+        // given
+        const test = test1({
+          specimens: [
+            specimen({ triageResolution: 'Case created' })
+          ]
+        });
+        jest
+          .spyOn(mockOrdersStore, 'order')
+          .mockReturnValue(order({ tests: [test] }));
+        // when
+        const result = service.hasMultiple(0, 'triageResolution');
+        // then
+        expect(result()).toBe(false);
+      });
+      ```
+
+      ### 5. WHAT NOT TO DO
+      - Do NOT modify triageReasons (tp-treason-multiselect) — that is a DIFFERENT field that already works.
+      - Do NOT modify hasMultiple() middleware — it already works generically.
+      - Do NOT modify the multiple() function — it already works generically.
+      - Do NOT add any CSS classes — reuse .non-preferred.
+      - Do NOT undo or conflict with UOW-001 changes (specimenAttributeStyles).
+      - The target is triageResolution (lib-select, data-test-id="tp-tresolution-drp"),
+        NOT triageReasons (lib-multiselect, data-test-id="tp-treason-multiselect").
+
+      ### 6. VERIFICATION
+      After implementation, run:
+      - `npx nx component-test orders-ui` — Cypress component tests must pass
+      - `npx nx test orders-ui` — Jest unit tests must pass
+    acceptance_criteria:
+      - "AC2: Parent test pill shows 'Multiple' in triageResolution select when specimens have different triageResolution values"
+      - "AC3: 'Multiple' text displays with bold font and gold highlight box (via .non-preferred CSS class)"
+    definition_of_done:
+      - "triageResolutionStyles linkedSignal added to test-pill-common.component.ts (boolean-only pattern matching triageReasonStyles)"
+      - "[labelOverride] and [nonPreferredStyles] bindings added to the triageResolution <lib-select> in component HTML"
+      - "Cypress test updated: triage resolution shows 'Multiple' text in parent pill (Describe 5)"
+      - "Cypress test updated: triage resolution has .non-preferred styling in parent pill (Describe 7)"
+      - "Jest test added: hasMultiple(0, 'triageResolution') returns true when specimens differ"
+      - "Jest test added: hasMultiple(0, 'triageResolution') returns false when specimens are the same"
+      - "npx nx component-test orders-ui passes"
+      - "npx nx test orders-ui passes"
+
+scheduling_rationale: |
+  Sequential execution is REQUIRED because both UOWs modify the same four files:
+  - test-pill-common.component.ts (adding linkedSignals)
+  - test-pill-common.component.html (adding template bindings)
+  - test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts (updating Cypress tests)
+  - tests.middleware.spec.ts (adding Jest tests)
+
+  UOW-001 (specimenAttributes) executes first because:
+  1. It has no dependencies
+  2. TASK-002 explicitly depends on TASK-001 in the task plan
+  3. UOW-002 context instructions reference UOW-001's changes being already present
+
+  There are NO parallelization opportunities — both UOWs touch identical file sets.
+
+critical_path:
+  - UOW-001
+  - UOW-002
+
+risk_notes: |
+  Both UOWs are LOW risk — they follow an established, well-documented pattern
+  (triageReasonStyles boolean-only linkedSignal) with no middleware or CSS changes.
+  The existing fixture data already has the differing values needed for test assertions.
+  The main risk is the prior-attempt errors recurring (wrong field targeting, wrong AC
+  interpretation) — both are explicitly called out in context_for_agent with clear
+  DO NOT instructions.

@@ -1,0 +1,73 @@
+npm warn Unknown project config "always-auth". This will stop working in the next major version of npm.
+
+ NX   Running target build for project rls-accession-portal-ui and 1 task it depends on:
+
+
+
+> nx run web-server:build
+
+[1m[33mOption "isolatedConfig" is deprecated: Automatic configuration of Webpack is deprecated in favor of an explicit 'webpack.config.js' file. This option will be removed in Nx 20. See https://nx.dev/recipes/webpack/webpack-config-setup.[39m[22m
+chunk (runtime: main) [1m[32mmain.js[39m[22m (main) 3.64 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+webpack compiled [1m[32msuccessfully[39m[22m (e02e994e5fa1777e)
+
+> nx run rls-accession-portal-ui:build:production  [existing outputs match the cache, left as is]
+
+[33m❯[39m Building...
+[32m✔[39m Building...
+[37m[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m[39m
+[37m[32mchunk-SOSNWNAZ.js[39m[37m  [2m | [22m[2m-[22m            [2m | [22m[36m805.46 kB[39m[37m[2m | [22m              [36m155.83 kB[39m[37m[39m
+[37m[32mchunk-VMPWXG7B.js[39m[37m  [2m | [22m[2m-[22m            [2m | [22m[36m172.12 kB[39m[37m[2m | [22m               [36m49.74 kB[39m[37m[39m
+[37m[32mstyles-X34MVTTK.css[39m[37m[2m | [22m[2mstyles[22m       [2m | [22m [36m71.84 kB[39m[37m[2m | [22m               [36m10.29 kB[39m[37m[39m
+[37m[32mchunk-BIP6H4PB.js[39m[37m  [2m | [22m[2m-[22m            [2m | [22m [36m63.46 kB[39m[37m[2m | [22m               [36m16.98 kB[39m[37m[39m
+[37m[32mmain-MWYABFP3.js[39m[37m   [2m | [22m[2mmain[22m         [2m | [22m  [36m7.46 kB[39m[37m[2m | [22m                [36m2.49 kB[39m[37m[39m
+[37m[39m
+[37m[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m  [1m[93m1.12 MB[39m[37m[22m[2m | [22m              [1m235.33 kB[22m[39m
+[37m[39m
+[37m[1mLazy chunk files[22m   [2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m[39m
+[37m[32mchunk-Z46VI2RF.js[39m[37m  [2m | [22m[2mindex[22m        [2m | [22m[36m213.19 kB[39m[37m[2m | [22m               [36m52.41 kB[39m[37m[39m
+[37m[32mchunk-PZ6L3FZT.js[39m[37m  [2m | [22m[2mindex[22m        [2m | [22m [36m40.34 kB[39m[37m[2m | [22m                [36m9.79 kB[39m[37m[39m
+[37m[32mchunk-JONYFZEO.js[39m[37m  [2m | [22m[2m-[22m            [2m | [22m  [36m1.86 kB[39m[37m[2m | [22m              [36m699 bytes[39m[37m[39m
+[37m[32mchunk-LJJGWRCO.js[39m[37m  [2m | [22m[2mbrowser[22m      [2m | [22m[36m863 bytes[39m[37m[2m | [22m              [36m863 bytes[39m[37m[39m
+[37m[39m
+[37mApplication bundle generation complete. [8.987 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mbundle initial exceeded maximum budget. Budget 500.00 kB was not met by 620.34 kB with a total of 1.12 MB.[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mModule '@ericblade/quagga2' used by 'libs/pearls/auto-accession/ui/capture-ui/src/lib/components/camera/camera.component.ts' is not ESM[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m  CommonJS or AMD dependencies can cause optimization bailouts.[39m[22m
+[1m[33m  For more information see: [4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mModule '@nx/devkit/src/utils/string-utils' used by 'libs/shared/ui/design-system/src/lib/components/input/input.component.ts' is not ESM[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m  CommonJS or AMD dependencies can cause optimization bailouts.[39m[22m
+[1m[33m  For more information see: [4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1m13 rules skipped due to selector errors:[39m[22m
+[1m[33m  & -> Empty sub-selector[39m[22m
+[1m[33m  & -> Empty sub-selector[39m[22m
+[1m[33m  & -> Empty sub-selector[39m[22m
+[1m[33m  &.p-disabled -> Empty sub-selector[39m[22m
+[1m[33m  & -> Empty sub-selector[39m[22m
+[1m[33m  & -> Empty sub-selector[39m[22m
+[1m[33m  &[readonly] -> Empty sub-selector[39m[22m
+[1m[33m  & -> Empty sub-selector[39m[22m
+[1m[33m  & -> Empty sub-selector[39m[22m
+[1m[33m  & -> Empty sub-selector[39m[22m
+[1m[33m  & -> Empty sub-selector[39m[22m
+[1m[33m  & -> Empty sub-selector[39m[22m
+[1m[33m  &.invalid -> Empty sub-selector[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[37mOutput location: /Users/mckerracher.joshua/Code/mcs-products-mono-ui/dist/apps/rls-accession-portal-ui[39m
+[37m[39m
+
+
+
+ NX   Successfully ran target build for project rls-accession-portal-ui and 1 task it depends on
+
+Nx read the output from the cache instead of running the command for 1 out of 2 tasks.
+

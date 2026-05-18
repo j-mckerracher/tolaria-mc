@@ -1,0 +1,134 @@
+qa_report:
+  change_id: WI-4826558
+  timestamp: "2025-07-22T18:30:00Z"
+  verdict: pass
+
+  ac_results:
+    - ac_id: AC1
+      status: pass
+      evidence: |
+        CODE: test-pill-common.component.html adds [labelOverride]="multiple('specimenAttributes')()"
+        to the <lib-multiselect> at data-test-id="tp-sa-multiselect". The multiple() function calls
+        hasMultiple(testIndex, 'specimenAttributes') which compares values ACROSS specimens. When
+        specimens differ, it returns the string "Multiple" as the label override.
+
+        JEST (tests.middleware.spec.ts):
+          - "should return true if specimenAttributes differ across specimens" → PASS
+          - "should return false if specimenAttributes are the same across specimens" → PASS
+          - "should return false for specimenAttributes when test has only 1 specimen" → PASS
+
+        CYPRESS (test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts):
+          - "specimen attributes is Multiple in parent pill" → asserts multiselect label text = "Multiple" → PASS
+
+    - ac_id: AC2
+      status: pass
+      evidence: |
+        CODE: test-pill-common.component.html adds [labelOverride]="multiple('triageResolution')()"
+        to the <lib-select> at data-test-id="tp-tresolution-drp". This correctly targets triageResolution
+        (NOT triageReasons). The multiple() function calls hasMultiple(testIndex, 'triageResolution')
+        which compares values ACROSS specimens.
+
+        JEST (tests.middleware.spec.ts):
+          - "should return true if triageResolution differs across specimens" → PASS
+          - "should return false if triageResolution is the same across specimens" → PASS
+          - "should return false for triageResolution when test has only 1 specimen" → PASS
+
+        CYPRESS (test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts):
+          - "triage resolution is Multiple in parent pill" → asserts select-option text = "Multiple" → PASS
+
+    - ac_id: AC3
+      status: pass
+      evidence: |
+        CODE: test-pill-common.component.html adds [nonPreferredStyles]="specimenAttributeStyles()"
+        and [nonPreferredStyles]="triageResolutionStyles()" to the respective controls. Both
+        linkedSignals return true when multiple() is truthy, triggering the .non-preferred CSS class
+        which provides bold font (MayoClinicSans-Bold) and gold border (#c08800).
+
+        CYPRESS (test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts):
+          - "parent pill specimen attributes (Multiple) has non-preferred (thick orange) border" →
+            asserts .non-preferred class AND box-shadow = "rgb(192, 136, 0) 0px 0px 0px 2px inset" → PASS
+          - "parent pill triage resolution (Multiple) has non-preferred (thick orange) border" →
+            asserts .non-preferred class AND box-shadow = "rgb(192, 136, 0) 0px 0px 0px 2px inset" → PASS
+
+        CHILD PILL VERIFICATION (no false positives):
+          - "all child pills have preferred (thin gray) specimen attribute border" → PASS
+          - "all child pills have preferred (thin gray) triage resolution border" → PASS
+
+  test_results:
+    jest:
+      status: pass
+      details: "47/47 suites passed, 1424 tests passed (6 skipped). Includes 6 new hasMultiple tests for specimenAttributes (3) and triageResolution (3). All pass."
+    cypress:
+      status: pass
+      details: "All specs passed. 556 total specs, 549 passed, 7 pending. The modified file (test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts) passed all 64 tests with 0 failures."
+
+  prior_attempt_corrections:
+    correct_field_targeted: true
+    cross_specimen_comparison: true
+    notes: |
+      VERIFIED: The HTML diff shows changes only to tp-sa-multiselect (specimenAttributes) and
+      tp-tresolution-drp (triageResolution). The triageReasons multiselect (tp-treason-multiselect)
+      was NOT modified — it already had its own bindings from prior work.
+
+      VERIFIED: The multiple() function at line 473 calls this.testsMiddleware.hasMultiple(testIndex, prop)
+      which compares property values ACROSS all specimens for a given test. This is cross-specimen
+      comparison, NOT dropdown multi-select count. Jest tests confirm this by creating multiple
+      specimens with differing values and asserting hasMultiple returns true.
+
+  scope_compliance:
+    status: pass
+    notes: |
+      Git diff shows exactly 4 files modified in libs/:
+        1. test-pill-common.component.ts (+9 lines: 2 linkedSignals)
+        2. test-pill-common.component.html (+4 lines: 2 [nonPreferredStyles] + 2 [labelOverride])
+        3. test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts (+43/-22: 4 updated Cypress tests)
+        4. tests.middleware.spec.ts (+104 lines: 6 new Jest tests)
+      No CSS changes. No middleware changes. No out-of-scope files modified.
+
+  issues_found: []
+
+  recommendations: []
+
+  release_notes:
+    summary: "Specimen Attribute and Triage Resolution fields now show 'Multiple' with gold highlight when specimens under the same test have different values."
+    user_facing_changes:
+      - "Parent test pills display 'Multiple' in Specimen Attribute when specimens differ"
+      - "Parent test pills display 'Multiple' in Triage Resolution when specimens differ"
+      - "'Multiple' text styled with bold font and gold border (non-preferred styling)"
+    breaking_changes: []
+    known_limitations: []
+
+  regression_risk_assessment:
+    overall_risk: low
+    risk_areas:
+      - area: "Specimen Attribute multiselect"
+        risk_level: low
+        rationale: "Only added 2 new bindings to existing control. No logic changes."
+        mitigation: "Cypress tests verify label text and styling for parent and child pills."
+      - area: "Triage Resolution select"
+        risk_level: low
+        rationale: "Only added 2 new bindings to existing control. No changes to resolution logic."
+        mitigation: "Cypress tests verify label text and styling. Child pill tests confirm no false positives."
+      - area: "Existing fields (specimenType, container, temperature, triageReasons)"
+        risk_level: low
+        rationale: "Zero changes to existing linkedSignals or template bindings. All existing tests pass."
+        mitigation: "Full Cypress suite (556 specs) and Jest suite (1424 tests) pass with no regressions."
+
+  evidence_manifest:
+    screenshots: []
+    videos: []
+    logs:
+      - "Jest: 47/47 suites, 1424 tests passed (npx nx test specimen-accessioning-orders-ui --skip-nx-cache)"
+      - "Cypress: 556 specs, 549 passed, 7 pending (npx nx component-test specimen-accessioning-orders-ui --skip-nx-cache --browser=chrome)"
+
+  final_recommendation: approve
+
+  metacognitive_context:
+    decision_rationale: "Validation focused on code review + automated test execution. Cypress component tests mount real Angular components and assert DOM state — strongest evidence for UI AC validation."
+    alternatives_discarded:
+      - approach: "Manual browser testing"
+        reason_rejected: "Cypress component tests already verify label text, CSS class, and box-shadow — equivalent to manual inspection but automated and repeatable."
+      - approach: "Visual screenshot comparison"
+        reason_rejected: "Cypress assertions on .non-preferred class and specific box-shadow RGB values provide more precise evidence than screenshot diffs."
+    knowledge_gaps: []
+    tool_anomalies: []

@@ -1,0 +1,77 @@
+uow_id: "UOW-001"
+status: "complete"
+implementation_summary: >
+  Added 4 unit tests to tests.middleware.spec.ts validating that the existing hasMultiple()
+  function correctly handles both array-type (specimenAttributes as string[]) and scalar-type
+  (triageResolution as TriageResolutionType) properties. Ramda's uniq() uses R.equals for deep
+  structural comparison, which correctly deduplicates arrays by value — no changes to hasMultiple
+  were needed. All 85 tests pass (81 existing + 4 new).
+
+librarian_queries: []
+librarian_exploration_summaries: []
+
+files_modified:
+  - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.spec.ts"
+    change_type: "modified"
+    change_summary: >
+      Added 4 new test cases inside the existing describe('hasMultiple') block:
+      (1) returns true for differing specimenAttributes arrays,
+      (2) returns false for identical specimenAttributes arrays,
+      (3) returns true for differing triageResolution scalars,
+      (4) returns false for identical triageResolution scalars.
+      Used real TriageResolutionType values ('Issue resolved', 'Case created') instead of
+      fabricated strings. All tests follow existing given/when/then pattern with specimen()
+      factory overrides.
+
+definition_of_done_status:
+  "Unit test confirms hasMultiple returns true for differing specimenAttributes arrays":
+    met: true
+    evidence: "Test 'should return true for differing specimenAttributes arrays' passes — uses ['attr1','attr2'] vs ['attr1','attr3']"
+  "Unit test confirms hasMultiple returns false for identical specimenAttributes arrays":
+    met: true
+    evidence: "Test 'should return false for identical specimenAttributes arrays' passes — uses three identical ['attr1','attr2'] arrays"
+  "Unit test confirms hasMultiple returns true for differing triageResolution scalars":
+    met: true
+    evidence: "Test 'should return true for differing triageResolution scalars' passes — uses 'Issue resolved' vs 'Case created'"
+  "Unit test confirms hasMultiple returns false for identical triageResolution scalars":
+    met: true
+    evidence: "Test 'should return false for identical triageResolution scalars' passes — uses three identical 'Issue resolved' values"
+  "All existing middleware tests continue to pass":
+    met: true
+    evidence: "Test Suites: 1 passed, 1 total. Tests: 85 passed, 85 total (81 existing + 4 new). Zero failures."
+
+commands_executed:
+  - command: "npx nx test specimen-accessioning-orders-ui --testPathPattern='tests.middleware.spec' --no-cache"
+    result: "pass"
+    output_summary: "Test Suites: 1 passed, 1 total. Tests: 85 passed, 85 total. Time: 19.768s"
+
+tests_written:
+  - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.spec.ts"
+    type: "jest_unit"
+    cases_count: 4
+    test_names:
+      - "should return true for differing specimenAttributes arrays"
+      - "should return false for identical specimenAttributes arrays"
+      - "should return true for differing triageResolution scalars"
+      - "should return false for identical triageResolution scalars"
+
+library_research:
+  feature_needed: "Deep equality comparison for array and scalar values"
+  libraries_checked: ["Ramda (uniq / R.equals)"]
+  documentation_consulted: "Librarian-provided analysis of Ramda's uniq() behavior with R.equals"
+  existing_solution_found: true
+  solution_used: "Existing hasMultiple() with pluck + uniq already handles both property types correctly"
+
+risks_identified: []
+
+notes: >
+  The hasMultiple function at line 86 of tests.middleware.ts uses Ramda's pluck() to extract
+  property values from specimens, then uniq() to deduplicate. For specimenAttributes (string[]),
+  pluck returns string[][] and uniq correctly uses R.equals for deep structural comparison,
+  not JavaScript's === reference equality. This means ['attr1','attr2'] deeply equals another
+  ['attr1','attr2'] even if they are different array instances. No code changes to hasMultiple
+  were required — only test coverage was missing.
+
+  Note: The task plan referenced the file path as
+  libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/tests.middleware.ts but the actual
+  path is .../middleware/tests.middleware.ts. The spec file was in the same middleware/ directory.

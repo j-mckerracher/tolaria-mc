@@ -1,0 +1,94 @@
+{
+  "evaluation_id": "eval-qa-WI-4938096-attempt-1",
+  "artifact_evaluated": "qa_report.yaml",
+  "story_id": "WI-4938096",
+  "attempt_number": 1,
+  "overall_result": "pass",
+  "score": 96,
+
+  "programmatic_gates": {
+    "schema_valid": true,
+    "schema_valid_detail": "qa_report.yaml parsed successfully via PyYAML. All expected top-level keys present: story_id, qa_status, overall_result, ui_qa_required, acceptance_criteria_validation, regression_checks, test_results, regression_risk_assessment, release_notes, final_recommendation.",
+    "all_acs_have_validation": true,
+    "all_acs_have_validation_detail": "Story defines 1 AC (AC1). QA report contains acceptance_criteria_validation.AC1 with status 'pass' and 3 evidence items (code_review, test_result x2). Complete coverage.",
+    "all_regression_checks_present_and_resolved": true,
+    "all_regression_checks_detail": "8 regression checks present: canceledIcon_span_intact, TooltipModule_import_present, multi_specimen_tooltip_intact, reported_name_tooltip_intact, added_reason_tooltip_intact, test_pill_common_not_modified, component_ts_not_modified, scope_control. All status: 'pass'.",
+    "lint_result_present_and_passing": true,
+    "lint_detail": "test_results.lint.status = 'pass'. Command documented: 'npx nx lint specimen-accessioning-orders-ui --skip-nx-cache'. Summary: '✔ All files pass linting'.",
+    "component_test_present_and_passing": true,
+    "component_test_detail": "test_results.component_test.status = 'pass'. 88 total, 84 passing, 0 failing, 4 pending (pre-existing xit). Zero failures confirmed.",
+    "ui_qa_required_present": true,
+    "ui_qa_required_detail": "ui_qa_required: true is present at line 4 of qa_report.yaml. Mandatory for tooltip/overlay changes per applicable lessons.",
+    "overall_result_explicitly_stated": true,
+    "overall_result_detail": "overall_result: 'pass' at line 3. Also qa_status: 'pass' at line 2. final_recommendation: 'approve_with_conditions' at line 172.",
+    "all_gates_passed": true,
+    "gate_failures": []
+  },
+
+  "rubric_results": {
+    "ac_validation_completeness": {
+      "result": "pass",
+      "details": "The single AC (AC1) is thoroughly validated with three types of evidence: code review showing template binding and ng-template removal, Cypress test confirming tooltip does not appear on hover, and lint confirmation. Evidence references specific source lines and grep results.",
+      "ac_status": {
+        "AC1": {
+          "validated": true,
+          "evidence_quality": "strong",
+          "evidence_summary": "3 evidence items: (1) code_review — specific line refs (57-78), grep confirms 0 matches for cancelledTooltipTemplate, remaining pTooltip bindings enumerated; (2) test_result — Cypress test at lines 803-809, mouseenter trigger + should('not.exist') assertion, 84/84 passing; (3) test_result — lint passes 0 errors 0 warnings."
+        }
+      },
+      "gaps": []
+    },
+    "evidence_quality": {
+      "result": "pass",
+      "details": "Evidence throughout the QA report is concrete, reproducible, and traceable. Code review evidence cites exact line numbers and grep results. Test evidence includes specific test names, line references, and pass/fail counts. Regression checks cite git diff commands and specific file lines. All claims independently verified against the actual codebase.",
+      "weak_evidence": [],
+      "verification_notes": "Evaluator independently verified: (1) pTooltip/cancelledTooltipTemplate/autoHide absent from canceled span (only 3 remaining pTooltip bindings at lines 84, 106, 167 — matches report); (2) canceledIcon span + data-test-id preserved at lines 58-59; (3) Cypress test at line 803 asserts 'should NOT display', line 806 triggers mouseenter, line 808 asserts not.exist; (4) git diff HEAD shows exactly 3 modified files + 1 new untracked file — matches report; (5) component.ts has empty diff, TooltipModule import at lines 25 and 65."
+    },
+    "regression_risk_assessment": {
+      "result": "pass",
+      "details": "Regression risk assessment is thorough and accurate. Identifies the three most relevant risk areas: other tooltips in the same component, the receipted tooltip in test-pill-common, and test stability. All rated low risk with specific mitigations. Risk areas align with the UoW's applicable lessons and definition of done.",
+      "risk_assessment_accurate": true,
+      "missing_risk_areas": []
+    },
+    "release_notes_quality": {
+      "result": "pass",
+      "details": "Release notes are clear, accurate, and appropriately scoped. Summary accurately describes the change. Two user-facing changes documented: tooltip removal and continued display of the cancel icon. Breaking changes correctly empty. Known limitations correctly empty.",
+      "improvements_needed": []
+    }
+  },
+
+  "issues": [
+    {
+      "issue_id": "OBS-001",
+      "severity": "low",
+      "category": "evidence",
+      "description": "Evidence manifest screenshots array is empty. For a visual tooltip-removal change, a before/after screenshot or annotated Cypress snapshot would strengthen evidence, though the Cypress video and test assertions provide adequate coverage.",
+      "location": "qa_report.yaml → evidence_manifest.screenshots",
+      "actionable_fix": "Non-blocking observation. Future QA reports for visual/tooltip changes could include Cypress screenshot snapshots to strengthen the evidence trail."
+    }
+  ],
+
+  "failure_classification": [],
+
+  "actionable_fixes_summary": [
+    "OBS-001 (low/non-blocking): Consider adding Cypress screenshots to evidence_manifest for future visual changes — purely advisory."
+  ],
+
+  "final_verdict": {
+    "ready_for_release": true,
+    "blocking_issues": [],
+    "conditions_for_approval": [
+      "UI QA MANDATORY: Human tester must verify in running app — hover over red circle-minus icon on a canceled test pill and confirm no tooltip appears.",
+      "UI QA: Verify canceled icon SVG still renders visually.",
+      "UI QA: Verify receipted tooltip on info icon (test-pill-common) is unaffected.",
+      "UI QA: Verify multi-specimen info tooltip on tests with multiple specimens still works."
+    ]
+  },
+
+  "escalation_recommendation": {
+    "required": false,
+    "reason": null
+  },
+
+  "notes": "Excellent QA report. All 7 programmatic gates pass. All rubric dimensions pass with strong ratings. The QA agent thoroughly validated AC1 with multi-layered evidence (code review, Cypress component test, lint), documented 8 regression checks covering all critical areas (canceled icon preservation, TooltipModule retention, 3 surviving tooltips, test-pill-common isolation, component.ts immutability, and file scope control), and provided an accurate regression risk assessment. Evidence claims were independently verified against the codebase — all match. The ui_qa_required flag is correctly set, and the final_recommendation of 'approve_with_conditions' is appropriate: automated verification is complete but human UI QA is mandatory per applicable lessons for tooltip/overlay changes. The 4 conditions listed are the right ones, mapping directly to the UoW definition of done. The only minor observation (OBS-001) is the absence of screenshots in the evidence manifest — the Cypress video and test assertions compensate, but screenshots would be a nice-to-have for visual changes. Score: 96/100. PASS."
+}

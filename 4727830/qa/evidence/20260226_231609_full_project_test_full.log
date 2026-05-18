@@ -1,0 +1,307 @@
+npm warn Unknown project config "always-auth". This will stop working in the next major version of npm.
+
+> nx run specimen-accessioning-orders-ui:test
+
+[33m[1m[1m●[22m[1m Validation Warning[22m:[39m
+[33m[39m
+[33m  Unknown option [1m"reporters"[22m with value [1m["default", ["/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-junit/index.js", {"outputDirectory": "reports/libs/pearls/specimen-accessioning/ui/orders-ui"}]][22m was found.[39m
+[33m  This is probably a typing mistake. Fixing it will remove this message.[39m
+[33m[39m
+[33m  [1mConfiguration Documentation:[22m[39m
+[33m  https://jestjs.io/docs/configuration[39m
+[33m[39m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/utils/[22m[1mutils.spec.ts[22m ([0m[1m[41m5.283 s[49m[22m[0m)
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/utils/[22m[1mreceiptable-utils.spec.ts[22m ([0m[1m[41m5.309 s[49m[22m[0m)
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/[22m[1mtests.middleware.spec.ts[22m ([0m[1m[41m5.34 s[49m[22m[0m)
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/[22m[1morders.store.spec.ts[22m ([0m[1m[41m5.759 s[49m[22m[0m)
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/[22m[1morder.middleware.spec.ts[22m ([0m[1m[41m5.811 s[49m[22m[0m)
+  [1m● [22mConsole
+    [2m[31mconsole.error[39m[22m
+[31m      Error: Failed to add note[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/order.middleware.spec.ts:726:21[39m
+[31m          at Generator.next (<anonymous>)[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/tslib/tslib.js:170:75[39m
+[31m          at new ZoneAwarePromise (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:2623:29)[39m
+[31m          at Object.__awaiter (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/tslib/tslib.js:166:16)[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/order.middleware.spec.ts:723:86[39m
+[31m          at _ZoneDelegate.invoke (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:416:32)[39m
+[31m          at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone-testing.umd.js:2177:43)[39m
+[31m          at _ZoneDelegate.invoke (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:415:38)[39m
+[31m          at ZoneImpl.run (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:147:47)[39m
+[31m          at Object.wrappedFunc (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone-testing.umd.js:450:38)[39m
+[31m          at Promise.then.completed (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/utils.js:298:28)[39m
+[31m          at new Promise (<anonymous>)[39m
+[31m          at callAsyncCircusFn (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/utils.js:231:10)[39m
+[31m          at _callCircusTest (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:316:40)[39m
+[31m          at processTicksAndRejections (node:internal/process/task_queues:103:5)[39m
+[31m          at _runTest (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:252:3)[39m
+[31m          at _runTestsForDescribeBlock (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:126:9)[39m
+[31m          at _runTestsForDescribeBlock (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:121:9)[39m
+[31m          at _runTestsForDescribeBlock (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:121:9)[39m
+[31m          at run (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:71:3)[39m
+[31m          at runAndTransformResultsToJestFormat (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)[39m
+[2m[22m
+[2m    [0m [90m 280 |[39m       [36mreturn[39m processedOrder[33m;[39m[22m
+[2m     [90m 281 |[39m     } [36mcatch[39m (e) {[22m
+[2m    [31m[1m>[22m[2m[39m[90m 282 |[39m       console[33m.[39merror(e)[33m;[39m[22m
+[2m     [90m     |[39m               [31m[1m^[22m[2m[39m[22m
+[2m     [90m 283 |[39m       [36mthrow[39m e[33m;[39m[22m
+[2m     [90m 284 |[39m     }[22m
+[2m     [90m 285 |[39m   }[0m[22m
+[2m[22m
+[2m      [2mat console.<anonymous> ([22m[2m../../../../../node_modules/jest-mock/build/index.js[2m:794:25)[22m[2m[22m
+[2m      [2mat OrdersMiddleware.<anonymous> ([22m[2msrc/lib/middleware/order.middleware.ts[2m:282:15)[22m[2m[22m
+[2m          at Generator.throw (<anonymous>)[22m
+[2m      [2mat rejected ([22m[2m../../../../../node_modules/tslib/tslib.js[2m:168:69)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invoke ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:416:32)[22m[2m[22m
+[2m      [2mat ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke ([22m[2m../../../../../node_modules/zone.js/bundles/zone-testing.umd.js[2m:2177:43)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invoke ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:415:38)[22m[2m[22m
+[2m      [2mat ZoneImpl.run ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:147:47)[22m[2m[22m
+[2m      [2mat [22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:2598:42[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invokeTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:449:37)[22m[2m[22m
+[2m      [2mat ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvokeTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone-testing.umd.js[2m:2208:43)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invokeTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:448:42)[22m[2m[22m
+[2m      [2mat ZoneImpl.runTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:196:51)[22m[2m[22m
+[2m      [2mat drainMicroTaskQueue ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:638:39)[22m[2m[22m
+    [2m[31mconsole.error[39m[22m
+[31m      Error: Failed to add note[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/order.middleware.spec.ts:831:21[39m
+[31m          at Generator.next (<anonymous>)[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/tslib/tslib.js:170:75[39m
+[31m          at new ZoneAwarePromise (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:2623:29)[39m
+[31m          at Object.__awaiter (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/tslib/tslib.js:166:16)[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/order.middleware.spec.ts:828:89[39m
+[31m          at _ZoneDelegate.invoke (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:416:32)[39m
+[31m          at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone-testing.umd.js:2177:43)[39m
+[31m          at _ZoneDelegate.invoke (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:415:38)[39m
+[31m          at ZoneImpl.run (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:147:47)[39m
+[31m          at Object.wrappedFunc (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone-testing.umd.js:450:38)[39m
+[31m          at Promise.then.completed (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/utils.js:298:28)[39m
+[31m          at new Promise (<anonymous>)[39m
+[31m          at callAsyncCircusFn (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/utils.js:231:10)[39m
+[31m          at _callCircusTest (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:316:40)[39m
+[31m          at processTicksAndRejections (node:internal/process/task_queues:103:5)[39m
+[31m          at _runTest (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:252:3)[39m
+[31m          at _runTestsForDescribeBlock (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:126:9)[39m
+[31m          at _runTestsForDescribeBlock (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:121:9)[39m
+[31m          at _runTestsForDescribeBlock (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:121:9)[39m
+[31m          at run (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:71:3)[39m
+[31m          at runAndTransformResultsToJestFormat (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)[39m
+[2m[22m
+[2m    [0m [90m 313 |[39m       [36mreturn[39m processedOrder[33m;[39m[22m
+[2m     [90m 314 |[39m     } [36mcatch[39m (e) {[22m
+[2m    [31m[1m>[22m[2m[39m[90m 315 |[39m       console[33m.[39merror(e)[33m;[39m[22m
+[2m     [90m     |[39m               [31m[1m^[22m[2m[39m[22m
+[2m     [90m 316 |[39m       [36mthrow[39m e[33m;[39m[22m
+[2m     [90m 317 |[39m     }[22m
+[2m     [90m 318 |[39m   }[0m[22m
+[2m[22m
+[2m      [2mat console.<anonymous> ([22m[2m../../../../../node_modules/jest-mock/build/index.js[2m:794:25)[22m[2m[22m
+[2m      [2mat OrdersMiddleware.<anonymous> ([22m[2msrc/lib/middleware/order.middleware.ts[2m:315:15)[22m[2m[22m
+[2m          at Generator.throw (<anonymous>)[22m
+[2m      [2mat rejected ([22m[2m../../../../../node_modules/tslib/tslib.js[2m:168:69)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invoke ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:416:32)[22m[2m[22m
+[2m      [2mat ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke ([22m[2m../../../../../node_modules/zone.js/bundles/zone-testing.umd.js[2m:2177:43)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invoke ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:415:38)[22m[2m[22m
+[2m      [2mat ZoneImpl.run ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:147:47)[22m[2m[22m
+[2m      [2mat [22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:2598:42[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invokeTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:449:37)[22m[2m[22m
+[2m      [2mat ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvokeTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone-testing.umd.js[2m:2208:43)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invokeTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:448:42)[22m[2m[22m
+[2m      [2mat ZoneImpl.runTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:196:51)[22m[2m[22m
+[2m      [2mat drainMicroTaskQueue ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:638:39)[22m[2m[22m
+    [2m[31mconsole.error[39m[22m
+[31m      Error: Failed to add note[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/order.middleware.spec.ts:933:21[39m
+[31m          at Generator.next (<anonymous>)[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/tslib/tslib.js:170:75[39m
+[31m          at new ZoneAwarePromise (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:2623:29)[39m
+[31m          at Object.__awaiter (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/tslib/tslib.js:166:16)[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/order.middleware.spec.ts:930:87[39m
+[31m          at _ZoneDelegate.invoke (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:416:32)[39m
+[31m          at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone-testing.umd.js:2177:43)[39m
+[31m          at _ZoneDelegate.invoke (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:415:38)[39m
+[31m          at ZoneImpl.run (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:147:47)[39m
+[31m          at Object.wrappedFunc (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone-testing.umd.js:450:38)[39m
+[31m          at Promise.then.completed (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/utils.js:298:28)[39m
+[31m          at new Promise (<anonymous>)[39m
+[31m          at callAsyncCircusFn (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/utils.js:231:10)[39m
+[31m          at _callCircusTest (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:316:40)[39m
+[31m          at processTicksAndRejections (node:internal/process/task_queues:103:5)[39m
+[31m          at _runTest (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:252:3)[39m
+[31m          at _runTestsForDescribeBlock (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:126:9)[39m
+[31m          at _runTestsForDescribeBlock (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:121:9)[39m
+[31m          at _runTestsForDescribeBlock (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:121:9)[39m
+[31m          at run (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:71:3)[39m
+[31m          at runAndTransformResultsToJestFormat (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)[39m
+[2m[22m
+[2m    [0m [90m 346 |[39m       [36mreturn[39m processedOrder[33m;[39m[22m
+[2m     [90m 347 |[39m     } [36mcatch[39m (e) {[22m
+[2m    [31m[1m>[22m[2m[39m[90m 348 |[39m       console[33m.[39merror(e)[33m;[39m[22m
+[2m     [90m     |[39m               [31m[1m^[22m[2m[39m[22m
+[2m     [90m 349 |[39m       [36mthrow[39m e[33m;[39m[22m
+[2m     [90m 350 |[39m     }[22m
+[2m     [90m 351 |[39m   }[0m[22m
+[2m[22m
+[2m      [2mat console.<anonymous> ([22m[2m../../../../../node_modules/jest-mock/build/index.js[2m:794:25)[22m[2m[22m
+[2m      [2mat OrdersMiddleware.<anonymous> ([22m[2msrc/lib/middleware/order.middleware.ts[2m:348:15)[22m[2m[22m
+[2m          at Generator.throw (<anonymous>)[22m
+[2m      [2mat rejected ([22m[2m../../../../../node_modules/tslib/tslib.js[2m:168:69)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invoke ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:416:32)[22m[2m[22m
+[2m      [2mat ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke ([22m[2m../../../../../node_modules/zone.js/bundles/zone-testing.umd.js[2m:2177:43)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invoke ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:415:38)[22m[2m[22m
+[2m      [2mat ZoneImpl.run ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:147:47)[22m[2m[22m
+[2m      [2mat [22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:2598:42[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invokeTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:449:37)[22m[2m[22m
+[2m      [2mat ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvokeTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone-testing.umd.js[2m:2208:43)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invokeTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:448:42)[22m[2m[22m
+[2m      [2mat ZoneImpl.runTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:196:51)[22m[2m[22m
+[2m      [2mat drainMicroTaskQueue ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:638:39)[22m[2m[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/spec-acc-footer/[22m[1mspec-acc-footer.component.spec.ts[22m ([0m[1m[41m5.813 s[49m[22m[0m)
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/spec-acc-header/[22m[1mspec-acc-header.component.spec.ts[22m ([0m[1m[41m6.185 s[49m[22m[0m)
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/[22m[1mtest-pill.component.spec.ts[22m ([0m[1m[41m7.059 s[49m[22m[0m)
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-new/[22m[1mtest-pill-new.component.spec.ts[22m ([0m[1m[41m7.682 s[49m[22m[0m)
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/aoe-questions/[22m[1maoe-questions.component.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/details/client-details/[22m[1mclient-details.component.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/details/patient-details/[22m[1mpatient-details.component.spec.ts[22m
+  [1m● [22mConsole
+    [2mconsole.log[22m
+      DOB===> invalid age
+[2m[22m
+[2m      [2mat PatientDetailsComponent.updatePatientDobInfo ([22m[2msrc/lib/components/details/patient-details/patient-details.component.ts[2m:165:15)[22m[2m[22m
+    [2mconsole.log[22m
+      DOB===> invalid age
+[2m[22m
+[2m      [2mat PatientDetailsComponent.updatePatientDobInfo ([22m[2msrc/lib/components/details/patient-details/patient-details.component.ts[2m:165:15)[22m[2m[22m
+    [2mconsole.log[22m
+      DOB===> invalid age
+[2m[22m
+[2m      [2mat PatientDetailsComponent.updatePatientDobInfo ([22m[2msrc/lib/components/details/patient-details/patient-details.component.ts[2m:165:15)[22m[2m[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/[22m[1mnew-order.middleware.spec.ts[22m
+  [1m● [22mConsole
+    [2m[31mconsole.error[39m[22m
+[31m      Failed to create order after all retries: Error: API error[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/new-order.middleware.spec.ts:124:43[39m
+[31m          at Observable.init [as _subscribe] (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/rxjs/src/internal/observable/throwError.ts:123:68)[39m
+[31m          at Observable.Object.<anonymous>.Observable._trySubscribe (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/rxjs/src/internal/Observable.ts:235:19)[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/rxjs/src/internal/Observable.ts:225:18[39m
+[31m          at Object.errorContext (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/rxjs/src/internal/util/errorContext.ts:29:5)[39m
+[31m          at Observable.Object.<anonymous>.Observable.subscribe (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/rxjs/src/internal/Observable.ts:211:5)[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/rxjs/src/internal/lastValueFrom.ts:59:12[39m
+[31m          at new ZoneAwarePromise (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:2623:29)[39m
+[31m          at lastValueFrom (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/rxjs/src/internal/lastValueFrom.ts:56:10)[39m
+[31m          at NewOrderMiddleware.<anonymous> (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/new-order.middleware.ts:93:41)[39m
+[31m          at Generator.next (<anonymous>)[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/tslib/tslib.js:170:75[39m
+[31m          at new ZoneAwarePromise (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:2623:29)[39m
+[31m          at Object.__awaiter (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/tslib/tslib.js:166:16)[39m
+[31m          at NewOrderMiddleware.createOrder (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/new-order.middleware.ts:62:24)[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/new-order.middleware.spec.ts:127:25[39m
+[31m          at Generator.next (<anonymous>)[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/tslib/tslib.js:170:75[39m
+[31m          at new ZoneAwarePromise (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:2623:29)[39m
+[31m          at Object.__awaiter (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/tslib/tslib.js:166:16)[39m
+[31m          at /Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/new-order.middleware.spec.ts:119:60[39m
+[31m          at _ZoneDelegate.invoke (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:416:32)[39m
+[31m          at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone-testing.umd.js:2177:43)[39m
+[31m          at _ZoneDelegate.invoke (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:415:38)[39m
+[31m          at ZoneImpl.run (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone.umd.js:147:47)[39m
+[31m          at Object.wrappedFunc (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/zone.js/bundles/zone-testing.umd.js:450:38)[39m
+[31m          at Promise.then.completed (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/utils.js:298:28)[39m
+[31m          at new Promise (<anonymous>)[39m
+[31m          at callAsyncCircusFn (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/utils.js:231:10)[39m
+[31m          at _callCircusTest (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:316:40)[39m
+[31m          at processTicksAndRejections (node:internal/process/task_queues:103:5)[39m
+[31m          at _runTest (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:252:3)[39m
+[31m          at _runTestsForDescribeBlock (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:126:9)[39m
+[31m          at _runTestsForDescribeBlock (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:121:9)[39m
+[31m          at _runTestsForDescribeBlock (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:121:9)[39m
+[31m          at run (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/run.js:71:3)[39m
+[31m          at runAndTransformResultsToJestFormat (/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)[39m
+[2m[22m
+[2m    [0m [90m 122 |[39m       [36mreturn[39m result[33m;[39m[22m
+[2m     [90m 123 |[39m     } [36mcatch[39m (error) {[22m
+[2m    [31m[1m>[22m[2m[39m[90m 124 |[39m       console[33m.[39merror([32m'Failed to create order after all retries:'[39m[33m,[39m error)[33m;[39m[22m
+[2m     [90m     |[39m               [31m[1m^[22m[2m[39m[22m
+[2m     [90m 125 |[39m       [36mthrow[39m error[33m;[39m[22m
+[2m     [90m 126 |[39m     } [36mfinally[39m {[22m
+[2m     [90m 127 |[39m       [90m// Reset the loading state to false regardless of success or failure[39m[0m[22m
+[2m[22m
+[2m      [2mat NewOrderMiddleware.<anonymous> ([22m[2msrc/lib/middleware/new-order.middleware.ts[2m:124:15)[22m[2m[22m
+[2m          at Generator.throw (<anonymous>)[22m
+[2m      [2mat rejected ([22m[2m../../../../../node_modules/tslib/tslib.js[2m:168:69)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invoke ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:416:32)[22m[2m[22m
+[2m      [2mat ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke ([22m[2m../../../../../node_modules/zone.js/bundles/zone-testing.umd.js[2m:2177:43)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invoke ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:415:38)[22m[2m[22m
+[2m      [2mat ZoneImpl.run ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:147:47)[22m[2m[22m
+[2m      [2mat [22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:2598:42[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invokeTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:449:37)[22m[2m[22m
+[2m      [2mat ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvokeTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone-testing.umd.js[2m:2208:43)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invokeTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:448:42)[22m[2m[22m
+[2m      [2mat ZoneImpl.runTask ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:196:51)[22m[2m[22m
+[2m      [2mat drainMicroTaskQueue ([22m[2m../../../../../node_modules/zone.js/bundles/zone.umd.js[2m:638:39)[22m[2m[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/[22m[1mtest-pill-common.component.spec.ts[22m ([0m[1m[41m8.861 s[49m[22m[0m)
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/print-options/[22m[1mprint-options.component.spec.ts[22m
+  [1m● [22mConsole
+    [2mconsole.log[22m
+      test label printed successfully
+[2m[22m
+[2m      [2mat [22m[2msrc/lib/components/sidebars/print-options/print-options.component.ts[2m:215:23[22m[2m[22m
+[2m          at Array.forEach (<anonymous>)[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/[22m[1mtypes.store.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-child-specimen/[22m[1mtest-pill-child-specimen.component.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/services/[22m[1mlabel-rules.service.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/order-history/[22m[1morder-history.component.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/[22m[1mstore.utils.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/[22m[1mnotes.middleware.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/[22m[1morders.deeplink.store.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/details/order-details/[22m[1morder-details.component.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/spec-acc-header/[22m[1mspec-acc-header.deeplink.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/[22m[1mpending-handler.middleware.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-info-container/[22m[1mtest-pill-info-container.component.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/[22m[1msidebar.middleware.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/no-order/[22m[1mno-order.component.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-helpers/[22m[1mtest-pill-helper.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/services/[22m[1mlabel-print.service.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-child-specimens-container/[22m[1mtest-pill-child-specimens-container.component.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/helpers/[22m[1mhelpers.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/helpers/[22m[1msort-helper.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/[22m[1mspecimens.middleware.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/services/[22m[1mwall-time-service.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-unit-tests/[22m[1mtest-pill-new.component.helper.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-unit-tests/[22m[1mtest-pill.style-effects.component.spec.ts[22m
+  [1m● [22mConsole
+    [2mconsole.log[22m
+      TestPillComponent: dummy test
+[2m[22m
+[2m      [2mat [22m[2m[0m[36msrc/lib/components/test-pills/test-pill-unit-tests/test-pill.style-effects.component.spec.ts[39m[0m[2m:394:13[22m[2m[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/services/[22m[1mspecimen-accessioning-error.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/[22m[1mtest-pills.component.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-child-specimen-toggle/[22m[1mtest-pill-child-specimen-toggle.component.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-unit-tests/[22m[1mtest-pill.unreceipt.component.spec.ts[22m
+  [1m● [22mConsole
+    [2mconsole.log[22m
+      TestPillComponent: dummy test
+[2m[22m
+[2m      [2mat [22m[2m[0m[36msrc/lib/components/test-pills/test-pill-unit-tests/test-pill.unreceipt.component.spec.ts[39m[0m[2m:235:13[22m[2m[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/services/[22m[1morder-closed.service.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-unit-tests/[22m[1mtest-pill.receipting.component.spec.ts[22m
+  [1m● [22mConsole
+    [2mconsole.log[22m
+      TestPillComponent: dummy test
+[2m[22m
+[2m      [2mat [22m[2m[0m[36msrc/lib/components/test-pills/test-pill-unit-tests/test-pill.receipting.component.spec.ts[39m[0m[2m:279:13[22m[2m[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/details/[22m[1mdetails.component.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/[22m[1mvalidation.middleware.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/[22m[1msave.middleware.spec.ts[22m
+[1mTest Suites: [22m[1m[32m46 passed[39m[22m, 46 total
+[1mTests:       [22m[1m[33m6 skipped[39m[22m, [1m[32m1353 passed[39m[22m, 1359 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        15.921 s, estimated 30 s
+[2mRan all test suites[22m[2m.[22m
+
+
+
+ NX   Successfully ran target test for project specimen-accessioning-orders-ui
+
+

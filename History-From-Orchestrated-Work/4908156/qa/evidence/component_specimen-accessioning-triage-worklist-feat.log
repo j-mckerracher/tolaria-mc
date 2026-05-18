@@ -1,0 +1,153 @@
+npm warn Unknown project config "always-auth". This will stop working in the next major version of npm.
+
+> nx run specimen-accessioning-triage-worklist-feat:component-test --browser electron
+
+DevTools listening on ws://127.0.0.1:58677/devtools/browser/2ce63159-a858-45cc-8f30-8ba7005586dc
+[35mThe [33mexperimentalJustInTimeCompile[35m configuration option was removed in Cypress version 14.0.0.[39m
+[35mA new [95mjustInTimeCompile[35m configuration option is available and is now [95mtrue[35m by default.[39m
+[35mYou can safely remove this option from your config.[39m
+- Generating browser application bundles (phase: setup)...
+[90m====================================================================================================[39m
+[0m  ([4m[1mRun Starting[22m[24m)[0m
+[90m  ┌[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┐[39m
+[90m  │[39m [90mCypress:[39m        14.5.2                                                                         [90m│[39m
+[90m  │[39m [90mBrowser:[39m        Electron 130 [90m(headless)[39m                                                        [90m│[39m
+[90m  │[39m [90mNode Version:[39m   [0mv25.2.1 [90m(/opt/homebrew/Cellar/node/25.2.1/bin/node)[39m[0m                            [90m│[39m
+[90m  │[39m [90mSpecs:[39m          [0m1 found (triage-worklist-feat.component.cy.ts)[0m                                 [90m│[39m
+[90m  │[39m [90mSearched:[39m       [0msrc/**/*.cy.ts[0m                                                                 [90m│[39m
+[90m  │[39m [90mExperiments:[39m    experimentalSingleTabRunMode=true                                              [90m│[39m
+[90m  └[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┘[39m
+[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m
+                                                                                                    
+  Running:  [90mtriage-worklist-feat.component.cy.ts[39m                                            [90m(1 of 1)[39m
+[32m✔[39m Browser application bundle generation complete.
+asset [1m[32mcypress-support-file.js[39m[22m 33.3 MiB {[1m[33m769[39m[22m} [1m[32m[emitted][39m[22m (name: cypress-support-file)
+asset [1m[32mpolyfills.js[39m[22m 4.82 MiB {[1m[33m461[39m[22m} [1m[32m[emitted][39m[22m (name: polyfills)
+asset [1m[32mcypress-entry.js[39m[22m 416 KiB {[1m[33m859[39m[22m} [1m[32m[emitted][39m[22m (name: cypress-entry)
+asset [1m[32mstyles.js[39m[22m 410 KiB {[1m[33m869[39m[22m} [1m[32m[emitted][39m[22m (name: styles)
+asset [1m[32mprimeicons.svg[39m[22m 334 KiB ({[1m[33m869[39m[22m}) [1m[32m[emitted][39m[22m [from: /Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/primeicons/fonts/primeicons.svg] (auxiliary name: styles)
+asset [1m[32massets/wrench/wrench.ai[39m[22m 163 KiB [1m[32m[emitted][39m[22m [from: node_modules/@mayoclinic/icons/production/wrench/wrench.ai] [1m[32m[copied][39m[22m
+asset [1m[32mMayoClinicSans-BoldCondensed.ttf[39m[22m 123 KiB ({[1m[33m869[39m[22m}) [1m[32m[emitted][39m[22m [from: /Users/mckerracher.joshua/Code/mcs-products-mono-ui/assets/fonts/MayoClinicSans-BoldCondensed.ttf] (auxiliary name: styles)
+asset [1m[32massets/fonts/MayoClinicSans-BoldCondensed.ttf[39m[22m 123 KiB [1m[32m[emitted][39m[22m [from: libs/shared/pattern-library/src/assets/fonts/MayoClinicSans-BoldCondensed.ttf] [1m[32m[copied][39m[22m
+asset [1m[32mMayoClinicSans-Bold.ttf[39m[22m 122 KiB ({[1m[33m869[39m[22m}) [1m[32m[emitted][39m[22m [from: /Users/mckerracher.joshua/Code/mcs-products-mono-ui/assets/fonts/MayoClinicSans-Bold.ttf] (auxiliary name: styles)
+asset [1m[32massets/fonts/MayoClinicSans-Bold.ttf[39m[22m 122 KiB [1m[32m[emitted][39m[22m [from: libs/shared/pattern-library/src/assets/fonts/MayoClinicSans-Bold.ttf] [1m[32m[copied][39m[22m
+asset [1m[32mMayoClinicSans-Black.ttf[39m[22m 119 KiB ({[1m[33m869[39m[22m}) [1m[32m[emitted][39m[22m [from: /Users/mckerracher.joshua/Code/mcs-products-mono-ui/assets/fonts/MayoClinicSans-Black.ttf] (auxiliary name: styles)
+asset [1m[32massets/fonts/MayoClinicSans-Black.ttf[39m[22m 119 KiB [1m[32m[emitted][39m[22m [from: libs/shared/pattern-library/src/assets/fonts/MayoClinicSans-Black.ttf] [1m[32m[copied][39m[22m
+asset [1m[32mMayoClinicSans-Light.ttf[39m[22m 111 KiB ({[1m[33m869[39m[22m}) [1m[32m[emitted][39m[22m [from: /Users/mckerracher.joshua/Code/mcs-products-mono-ui/assets/fonts/MayoClinicSans-Light.ttf] (auxiliary name: styles)
+asset [1m[32massets/fonts/MayoClinicSans-Light.ttf[39m[22m 111 KiB [1m[32m[emitted][39m[22m [from: libs/shared/pattern-library/src/assets/fonts/MayoClinicSans-Light.ttf] [1m[32m[copied][39m[22m
++ 1413 assets
+Entrypoint [1mpolyfills[39m[22m 4.84 MiB = [1m[32mruntime.js[39m[22m 27.9 KiB [1m[32mpolyfills.js[39m[22m 4.82 MiB
+Entrypoint [1mcypress-entry[39m[22m 444 KiB = [1m[32mruntime.js[39m[22m 27.9 KiB [1m[32mcypress-entry.js[39m[22m 416 KiB
+Entrypoint [1mstyles[39m[22m 530 KiB (3.17 MiB) = [1m[32mruntime.js[39m[22m 27.9 KiB [1m[32mstyles.css[39m[22m 91.9 KiB [1m[32mstyles.js[39m[22m 410 KiB 49 auxiliary assets
+chunk {[1m[33m121[39m[22m} (runtime: runtime) [1m[32mruntime.js[39m[22m (runtime) 7.59 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+chunk {[1m[33m461[39m[22m} (runtime: runtime) [1m[32mpolyfills.js[39m[22m (polyfills) 1.27 MiB [1m[33m[initial][39m[22m
+chunk {[1m[33m769[39m[22m} (runtime: runtime) [1m[32mcypress-support-file.js[39m[22m (cypress-support-file) 9.06 MiB [1m[32m[rendered][39m[22m
+chunk {[1m[33m859[39m[22m} (runtime: runtime) [1m[32mcypress-entry.js[39m[22m (cypress-entry) 112 KiB [1m[33m[initial][39m[22m [1m[32m[rendered][39m[22m
+chunk {[1m[33m869[39m[22m} (runtime: runtime) [1m[32mstyles.css[39m[22m, [1m[32mstyles.js[39m[22m (styles) 110 KiB (javascript) 88 KiB (css/mini-extract) [1m[33m[initial][39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.cy.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/index.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/services/triage-filter.service.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/shared/ui/design-system/src/testing.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/shared/ui/design-system/src/testing/index.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/shared/ui/design-system/src/testing/locators.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/shared/ui/design-system/src/testing/test-harnesses/column-customization.component.test-harness.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/shared/ui/design-system/src/testing/test-harnesses/datepicker.component.test-harness.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/shared/ui/design-system/src/testing/test-harnesses/form-wrapper.component.test-harness.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/shared/ui/design-system/src/testing/test-harnesses/input-wrapper-projection.component.test-harness.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/shared/ui/design-system/src/testing/test-harnesses/input.component.test-harness.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARN
+ING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/shared/ui/design-system/src/testing/test-harnesses/multi-select.component.test-harness.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/shared/ui/design-system/src/testing/test-harnesses/primemcs-table.component.test-harness.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/shared/ui/design-system/src/testing/test-harnesses/select.component.test-harness.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+[1m[33mWARNING[39m[22m in [1m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/shared/ui/design-system/src/testing/test-harnesses/sidebar.test-harness.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.[39m[22m
+2026-02-23 [1m01:11:18[39m[22m: webpack compiled in 4483 ms (569e0e1f86d4ecc2)
+[32m✔[39m Browser application bundle generation complete.
+asset [1m[32m725.js[39m[22m 26.7 MiB {[1m[33m725[39m[22m} [1m[32m[emitted][39m[22m (id hint: default)
+asset [1m[32mcypress-support-file.js[39m[22m 6.53 MiB {[1m[33m769[39m[22m} [1m[32m[emitted][39m[22m (name: cypress-support-file)
+asset [1m[32mpolyfills.js[39m[22m 4.82 MiB {[1m[33m461[39m[22m} [1m[32m[cached][39m[22m (name: polyfills)
+asset [1m[32mspec-0.js[39m[22m 449 KiB {[1m[33m193[39m[22m} [1m[32m[emitted][39m[22m (name: spec-0)
+asset [1m[32mcypress-entry.js[39m[22m 418 KiB {[1m[33m859[39m[22m} [1m[32m[emitted][39m[22m (name: cypress-entry)
+asset [1m[32mstyles.js[39m[22m 410 KiB {[1m[33m869[39m[22m} [1m[32m[cached][39m[22m (name: styles)
+asset [1m[32mprimeicons.svg[39m[22m 334 KiB ({[1m[33m869[39m[22m}) [1m[32m[cached][39m[22m [from: /Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/primeicons/fonts/primeicons.svg] (auxiliary name: styles)
+asset [1m[32massets/wrench/wrench.ai[39m[22m 163 KiB [1m[32m[cached][39m[22m [from: node_modules/@mayoclinic/icons/production/wrench/wrench.ai] [1m[32m[copied][39m[22m
+asset [1m[32mMayoClinicSans-BoldCondensed.ttf[39m[22m 123 KiB ({[1m[33m869[39m[22m}) [1m[32m[cached][39m[22m [from: /Users/mckerracher.joshua/Code/mcs-products-mono-ui/assets/fonts/MayoClinicSans-BoldCondensed.ttf] (auxiliary name: styles)
+asset [1m[32massets/fonts/MayoClinicSans-BoldCondensed.ttf[39m[22m 123 KiB [1m[32m[cached][39m[22m [from: libs/shared/pattern-library/src/assets/fonts/MayoClinicSans-BoldCondensed.ttf] [1m[32m[copied][39m[22m
+asset [1m[32mMayoClinicSans-Bold.ttf[39m[22m 122 KiB ({[1m[33m869[39m[22m}) [1m[32m[cached][39m[22m [from: /Users/mckerracher.joshua/Code/mcs-products-mono-ui/assets/fonts/MayoClinicSans-Bold.ttf] (auxiliary name: styles)
+asset [1m[32massets/fonts/MayoClinicSans-Bold.ttf[39m[22m 122 KiB [1m[32m[cached][39m[22m [from: libs/shared/pattern-library/src/assets/fonts/MayoClinicSans-Bold.ttf] [1m[32m[copied][39m[22m
+asset [1m[32mMayoClinicSans-Black.ttf[39m[22m 119 KiB ({[1m[33m869[39m[22m}) [1m[32m[cached][39m[22m [from: /Users/mckerracher.joshua/Code/mcs-products-mono-ui/assets/fonts/MayoClinicSans-Black.ttf] (auxiliary name: styles)
+asset [1m[32massets/fonts/MayoClinicSans-Black.ttf[39m[22m 119 KiB [1m[32m[cached][39m[22m [from: libs/shared/pattern-library/src/assets/fonts/MayoClinicSans-Black.ttf] [1m[32m[copied][39m[22m
++ 1415 assets
+Entrypoint [1mpolyfills[39m[22m 4.84 MiB = [1m[32mruntime.js[39m[22m 28.1 KiB [1m[32mpolyfills.js[39m[22m 4.82 MiB
+Entrypoint [1mcypress-entry[39m[22m 446 KiB = [1m[32mruntime.js[39m[22m 28.1 KiB [1m[32mcypress-entry.js[39m[22m 418 KiB
+Entrypoint [1mstyles[39m[22m 530 KiB (3.17 MiB) = [1m[32mruntime.js[39m[22m 28.1 KiB [1m[32mstyles.css[39m[22m 91.9 KiB [1m[32mstyles.js[39m[22m 410 KiB 49 auxiliary assets
+chunk {[1m[33m121[39m[22m} (runtime: runtime) [1m[32mruntime.js[39m[22m (runtime) 7.63 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+chunk {[1m[33m193[39m[22m} (runtime: runtime) [1m[32mspec-0.js[39m[22m (spec-0) 115 KiB
+chunk {[1m[33m461[39m[22m} (runtime: runtime) [1m[32mpolyfills.js[39m[22m (polyfills) 1.27 MiB [1m[33m[initial][39m[22m
+chunk {[1m[33m725[39m[22m} (runtime: runtime) [1m[32m725.js[39m[22m (id hint: default) 7.37 MiB [1m[33msplit chunk (cache group: default)[39m[22m
+chunk {[1m[33m769[39m[22m} (runtime: runtime) [1m[32mcypress-support-file.js[39m[22m (cypress-support-file) 1.69 MiB [1m[32m[rendered][39m[22m
+chunk {[1m[33m859[39m[22m} (runtime: runtime) [1m[32mcypress-entry.js[39m[22m (cypress-entry) 113 KiB [1m[33m[initial][39m[22m [1m[32m[rendered][39m[22m
+chunk {[1m[33m869[39m[22m} (runtime: runtime) [1m[32mstyles.css[39m[22m, [1m[32mstyles.js[39m[22m (styles) 110 KiB (javascript) 88 KiB (css/mini-extract) [1m[33m[initial][39m[22m
+2026-02-23 [1m01:11:19[39m[22m: webpack compiled in 711 ms (46cd6c8043a96338)
+[0m[0m
+[0m[0m
+[0m  TriageWorklistFeatComponent[0m
+[0m  TriageWorklistFeatComponent[0m
+  [32m  ✓[0m[90m should display triage header[0m
+  [32m  ✓[0m[90m should display triage header[0m
+  [32m  ✓[0m[90m should display triage reason options when dropdown opens[0m[31m (327ms)[0m
+  [32m  ✓[0m[90m should display triage reason options when dropdown opens[0m[31m (327ms)[0m
+  [32m  ✓[0m[90m should filter options when typing in search[0m[31m (593ms)[0m
+  [32m  ✓[0m[90m should filter options when typing in search[0m[31m (593ms)[0m
+  [32m  ✓[0m[90m should show selected count when multiple options chosen[0m
+  [32m  ✓[0m[90m should show selected count when multiple options chosen[0m
+  [32m  ✓[0m[90m should persist selected filters in sessionStorage and restore on remount[0m[33m (244ms)[0m
+  [32m  ✓[0m[90m should persist selected filters in sessionStorage and restore on remount[0m[33m (244ms)[0m
+[92m [0m[32m 5 passing[0m[90m (2s)[0m
+[92m [0m[32m 5 passing[0m[90m (2s)[0m
+[32m  ([4m[1mResults[22m[24m)[39m
+[90m  ┌[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┐[39m
+[90m  │[39m [90mTests:[39m        [32m5[39m                                                                                [90m│[39m
+[90m  │[39m [90mPassing:[39m      [32m5[39m                                                                                [90m│[39m
+[90m  │[39m [90mFailing:[39m      [32m0[39m                                                                                [90m│[39m
+[90m  │[39m [90mPending:[39m      [32m0[39m                                                                                [90m│[39m
+[90m  │[39m [90mSkipped:[39m      [32m0[39m                                                                                [90m│[39m
+[90m  │[39m [90mScreenshots:[39m  [32m0[39m                                                                                [90m│[39m
+[90m  │[39m [90mVideo:[39m        [32mtrue[39m                                                                             [90m│[39m
+[90m  │[39m [90mDuration:[39m     [32m1 second[39m                                                                         [90m│[39m
+[90m  │[39m [90mSpec Ran:[39m     [32m[32mtriage-worklist-feat.component.cy.ts[32m[39m                                             [90m│[39m
+[90m  └[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┘[39m
+[36m  ([4m[1mVideo[22m[24m)[39m
+  -  Video output: [36m/Users/mckerracher.joshua/Code/mcs-products-mono-ui/dist/cypress/libs/pearls/specimen-accessioning/features/triage-worklist-feat/videos/triage-worklist-feat.component.cy.ts.mp4[39m
+[90m====================================================================================================[39m
+[0m  ([4m[1mRun Finished[22m[24m)[0m
+[90m   [39m    [90mSpec[39m                                              [90mTests[39m  [90mPassing[39m  [90mFailing[39m  [90mPending[39m  [90mSkipped[39m [90m [39m
+[90m  ┌[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┐[39m
+[90m  │[39m [32m✔[39m  [0mtriage-worklist-feat.component.cy.t[0m      [90m00:01[39m        [0m5[0m        [32m5[39m        [90m-[39m        [90m-[39m        [90m-[39m [90m│[39m
+[90m  │[39m    [0ms[0m                                                                                           [90m│[39m
+[90m  └[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┘[39m
+[90m   [39m [32m✔[39m  [32mAll specs passed![39m                        [90m00:01[39m        [0m5[0m        [32m5[39m        [90m-[39m        [90m-[39m        [90m-[39m [90m [39m
+
+
+
+ NX   Successfully ran target component-test for project specimen-accessioning-triage-worklist-feat
+
+

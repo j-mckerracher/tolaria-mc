@@ -1,0 +1,169 @@
+evaluation_id: "eval-tasks-WI4963559-k1"
+artifact_evaluated: "tasks.yaml"
+attempt_number: 1
+overall_result: "pass"
+score: 88
+
+programmatic_gates:
+  schema_valid: true
+  ac_coverage_complete: true
+  dependency_graph_valid: true
+  task_count_in_range: true
+  all_gates_passed: true
+  details:
+    schema_notes: "All 4 tasks have required fields: task_id, title, description, acceptance_criteria_mapped, dependencies, priority, estimated_complexity, definition_of_done. Top-level fields story_id, title, tasks, ac_coverage_matrix all present."
+    ac_coverage_notes: "AC1 mapped to [T1, T2, T4]. AC2 mapped to [T3, T4]. All story ACs covered in both task fields and coverage matrix."
+    dependency_notes: "Topological sort: T1 → T2 → T3, T4. No cycles. No unknown task references."
+    task_count_notes: "4 tasks — within [2, 15] range."
+
+rubric_results:
+  ac_coverage:
+    result: "warn"
+    details: >
+      Both ACs are formally mapped to tasks. AC1 has strong multi-layered coverage
+      (utility function T1, middleware integration T2, Cypress UI test T4). However,
+      AC2 coverage has a structural weakness: T3 is primarily an investigation task
+      with contingent outcomes rather than a guaranteed implementation task. Its DoD
+      uses OR-conditions ("documented verification" OR "frontend-side logging" OR
+      "manual QA scenario"), which means AC2 could be marked "done" with only
+      documentation and no actual code-level guarantee. T4 maps to AC2 but its
+      Cypress test description focuses on UI clearing behavior, not audit log
+      verification — it does not actually test that the log retains triage reasons.
+    missing_acs: []
+    warnings:
+      - "T3 DoD allows AC2 to pass with only documentation — no mandatory code-level verification of audit log retention"
+      - "T4 claims AC2 mapping but its test cases verify clearing behavior, not log retention"
+
+  dependency_correctness:
+    result: "pass"
+    details: >
+      Dependencies form a clean DAG: T1 (no deps) → T2 (depends on T1) → T3 (depends
+      on T2). T4 depends on T1 and T2. Topological order is valid. The T3→T2
+      dependency is logically correct: T3 needs the save-flow integration in place
+      to verify what the backend receives. T4's dual dependency on T1 and T2 is
+      correct as it tests integrated behavior.
+    cycles_detected: []
+    ordering_issues: []
+
+  granularity:
+    result: "pass"
+    details: >
+      4 tasks covering logical phases: (1) utility creation, (2) middleware integration,
+      (3) audit verification/AC2, (4) UI-level integration tests. This is well within
+      the 3-8 ideal range. Tasks represent distinct implementation stages, not micro-steps.
+      Each task is independently testable and deliverable.
+    task_count: 4
+    micro_step_violations: []
+
+  clarity:
+    result: "pass"
+    details: >
+      All tasks have detailed descriptions with specific file paths, function names,
+      and integration points. Implementation hints include exact files to modify/create
+      and key references. Test cases are enumerated explicitly in T1 and T2. The notes
+      section documents 5 key design decisions including case-sensitivity handling and
+      the AC2 risk. T3's investigative nature is well-documented with branching outcomes.
+      DoD items are concrete and verifiable.
+    vague_tasks: []
+
+issues:
+  - issue_id: "ISS-001"
+    severity: "medium"
+    category: "ac_coverage"
+    description: >
+      T3's Definition of Done uses OR-conditions that allow AC2 to be marked complete
+      with only documentation and no code-level guarantee. The three OR branches are:
+      (1) documented verification of backend audit, (2) frontend-side logging, or
+      (3) manual QA scenario. Branch (1) alone produces no testable artifact. Branch (3)
+      alone is a manual process with no automated verification.
+    location: "T3"
+    actionable_fix: >
+      Strengthen T3's DoD to require at minimum ONE of: (a) a Jest/integration test that
+      asserts the order payload sent to updateOrder() still contains the original triage
+      reason values at the time of the API call (verifying the backend receives the data
+      it needs for audit), OR (b) if frontend clearing happens before the API call, add a
+      mandatory code artifact that captures pre-clear triage reasons (e.g., a console.warn
+      or a structured log entry in the save middleware). The "documented verification" and
+      "manual QA scenario" branches should remain as supplementary, not primary DoD items.
+
+  - issue_id: "ISS-002"
+    severity: "medium"
+    category: "ac_coverage"
+    description: >
+      T4 maps to AC2 in the ac_coverage_matrix but its actual test cases only verify
+      triage clearing behavior (AC1 scenarios). None of T4's described test cases verify
+      that triage reasons persist in any log or audit trail. This is a mapping inaccuracy
+      that inflates AC2 coverage.
+    location: "T4 / ac_coverage_matrix"
+    actionable_fix: >
+      Either (a) remove AC2 from T4's acceptance_criteria_mapped and from ac_coverage_matrix
+      entry for AC2, since T4 does not actually test audit log retention, OR (b) add a
+      specific Cypress test case to T4 that verifies the audit/log behavior — e.g., asserting
+      that a cy.spy() on console.warn or an intercepted API call contains the pre-clear
+      triage reasons. Option (a) is simpler and more honest; T3 should be the sole owner of AC2.
+
+  - issue_id: "ISS-003"
+    severity: "low"
+    category: "dependency"
+    description: >
+      T3 depends on T2, but the investigation portion of T3 (reviewing AuditHistoryComponent,
+      audit.service.ts, understanding the backend audit mechanism) could begin in parallel
+      with T1 and T2. Only the verification step (confirming what the backend receives
+      post-clearing) truly requires T2 to be complete. This creates an unnecessarily
+      sequential critical path: T1 → T2 → T3 → done.
+    location: "T3"
+    actionable_fix: >
+      Consider splitting T3 into an investigation phase (no dependencies, can run in parallel
+      with T1) and a verification phase (depends on T2). However, this is a minor optimization
+      and NOT required for pass — the current sequential ordering is safe and correct, just
+      not maximally parallel. No action required unless execution schedule optimization
+      is a goal.
+
+  - issue_id: "ISS-004"
+    severity: "low"
+    category: "clarity"
+    description: >
+      The plan's notes section (decision #4) correctly identifies the AC2 risk — that
+      frontend clearing before the API call may prevent the backend from seeing the original
+      triage reasons. However, the codebase contains an important comment in orders.store.ts
+      (lines 630-631) stating that consumer-api retrieves the 'original' order internally
+      and computes diffs server-side. This existing evidence should be referenced in the
+      plan to reduce investigation scope in T3.
+    location: "T3 / notes section"
+    actionable_fix: >
+      Add to T3's description or implementation_hints a reference to the code comment in
+      orders.store.ts (lines 630-631): "Note the consumer-api will make an internal request
+      to retrieve the 'original' order from orders-orch. Consumer-api will then sort out
+      what changed..." This suggests the backend already computes diffs and would detect
+      triage reason clearing. T3's investigation should start here and verify this assumption
+      rather than exploring from scratch.
+
+actionable_fixes_summary:
+  - "ISS-001: Strengthen T3 DoD — require at least one code-level artifact (test or log statement) proving audit trail captures pre-clear triage reasons. Documentation-only should not be sufficient."
+  - "ISS-002: Remove AC2 from T4's acceptance_criteria_mapped and ac_coverage_matrix, since T4 tests clearing (AC1), not log retention (AC2). T3 should be sole AC2 owner."
+  - "ISS-003 (optional): Consider allowing T3 investigation phase to start in parallel with T1/T2 for schedule optimization."
+  - "ISS-004 (optional): Add reference to orders.store.ts line 630-631 code comment in T3 hints to accelerate AC2 investigation."
+
+escalation_recommendation:
+  required: false
+  reason: null
+
+notes: >
+  This is a well-structured task plan with 4 logically decomposed tasks covering
+  both ACs. The primary strength is the thorough TDD approach (tests enumerated
+  before implementation in T1 and T2) and the detailed implementation hints with
+  exact file paths and function names. The AC2 risk is correctly identified and
+  the contingency approach in T3 is reasonable.
+
+  The main area for improvement is AC2 assurance: the current plan allows AC2 to
+  be "satisfied" through documentation alone (T3) or through an inaccurate mapping
+  (T4). Tightening T3's DoD to require at least one testable code artifact and
+  correcting T4's AC mapping would raise confidence significantly.
+
+  Codebase investigation confirmed that the backend's consumer-api computes diffs
+  server-side (per orders.store.ts comment), which strongly suggests the existing
+  audit trail WILL capture triage reason clearing. This de-risks T3 substantially
+  but should still be verified during implementation.
+
+  Overall: PASS with medium-severity improvement recommendations. No blockers
+  to proceeding with implementation.

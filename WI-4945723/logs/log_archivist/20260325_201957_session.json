@@ -1,0 +1,43 @@
+{
+  "log_type": "agent_session",
+  "timestamp": "2026-03-25T20:19:57Z",
+  "change_id": "WI-4945723",
+  "agent": "obsidian-log-archivist",
+  "iteration": 2,
+  "session_summary": "Re-ran Obsidian archival for WI-4945723. Used generate-obsidian-archive.py as baseline, then enriched all three output files with full intake context (story title, scope summary, constraints, test case table, open questions), UoW spec details (test-to-endpoint mapping, reference patterns, DoD table), and prior archivist findings (DoD discrepancy re: _apiUrls.ts import). Removed dead wikilinks to non-existent agent logs (Task Generator, Task Assigner, QA) and replaced with [!info] callouts noting those phases were not exercised.",
+  "input_artifacts": [
+    "WI-4945723/intake/e2e_request.yaml",
+    "WI-4945723/intake/constraints.md",
+    "WI-4945723/intake/test_case_4977461.yaml",
+    "WI-4945723/intake/test_case_4977463.yaml",
+    "WI-4945723/intake/test_case_4977465.yaml",
+    "WI-4945723/execution/E2E-UOW-001/uow_spec.yaml",
+    "WI-4945723/execution/E2E-UOW-001/impl_report.yaml",
+    "WI-4945723/logs/log_archivist/20260324_173930_session.json"
+  ],
+  "output_artifacts": [
+    "/Users/mckerracher.joshua/Library/CloudStorage/OneDrive-MayoClinic/main/Workflows/WI-4945723/WI-4945723-MOC.md",
+    "/Users/mckerracher.joshua/Library/CloudStorage/OneDrive-MayoClinic/main/Workflows/WI-4945723/WI-4945723-E2E-UOW-001-Execution.md",
+    "/Users/mckerracher.joshua/Library/CloudStorage/OneDrive-MayoClinic/main/Workflows/WI-4945723/WI-4945723-Log-Archivist-Logs.md"
+  ],
+  "decisions_made": [
+    {
+      "decision": "Enriched MOC with full intake context",
+      "rationale": "Script-generated MOC had generic title and no description. Added story title, scope summary, test case table, constraints, and open questions from e2e_request.yaml and constraints.md."
+    },
+    {
+      "decision": "Replaced dead wikilinks with informational callouts",
+      "rationale": "MOC linked to Task-Generator-Logs, Task-Assigner-Logs, and QA-Report which don't exist. Replaced with [!info] callouts explaining those phases were not part of this E2E orchestration run."
+    },
+    {
+      "decision": "Added full DoD table and UoW spec to execution note",
+      "rationale": "Script-generated execution note only had a summary paragraph. Added test-case-to-endpoint mapping table, reference patterns, DoD status table with evidence, and the prior archivist's DoD discrepancy finding."
+    },
+    {
+      "decision": "Preserved prior archivist's DoD discrepancy as [!bug] callout",
+      "rationale": "Prior session (iteration 1) identified that impl_report claims no _apiUrls.ts import but actual spec may contain one. Surfaced in both MOC and execution note for human review."
+    }
+  ],
+  "issues_encountered": [],
+  "notes": "No planning, QA, summary, or lessons optimizer artifacts present. All available artifacts fully archived and enriched."
+}

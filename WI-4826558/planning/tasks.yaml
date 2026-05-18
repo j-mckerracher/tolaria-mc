@@ -1,0 +1,175 @@
+change_id: "WI-4826558"
+
+librarian_queries:
+  - query: "Existing linkedSignal patterns in test-pill-common.component.ts"
+    confidence_received: "full"
+    answer_summary: >
+      Five linkedSignals exist: specimenNumberStyles (preferred comparison), specimenTypeStyles,
+      containerStyles, temperatureStyles (all preferred comparison), triageReasonStyles (boolean-only).
+      Neither specimenAttributeStyles nor triageResolutionStyles exist yet.
+  - query: "Template bindings for labelOverride and nonPreferredStyles in test-pill-common.component.html"
+    confidence_received: "full"
+    answer_summary: >
+      Four labelOverride bindings exist for specimenType, container, temperature, triageReasons.
+      Five nonPreferredStyles bindings exist (specimenNumber, specimenType, container, temperature, triageReasons).
+      Neither specimenAttributes nor triageResolution have these bindings.
+  - query: "Fixture data for Cypress test specimens"
+    confidence_received: "full"
+    answer_summary: >
+      Fixture has 3 specimens. Specimen 2 (makeNonDefaultSpecimen) differs from 1 and 3:
+      specimenAttributes=[] vs ['L -Specimen in Bag...','L -Specimen Leaked...'],
+      triageResolution='' vs 'Case created'. Data already supports Multiple detection.
+  - query: "Input types for lib-multiselect and lib-select labelOverride/nonPreferredStyles"
+    confidence_received: "full"
+    answer_summary: >
+      labelOverride: input<string | undefined>(undefined). nonPreferredStyles: input(false) → boolean.
+
+librarian_exploration_summaries: []
+
+tasks:
+  - id: "TASK-001"
+    title: "Add 'Multiple' indicator for Specimen Attributes"
+    description: >
+      Extend the existing Multiple indicator pattern to the Specimen Attributes field.
+      When a parent test pill has >1 specimen with differing specimenAttributes values,
+      the <lib-multiselect> should display "Multiple" with bold text and gold highlight.
+
+      Implementation (follow triageReasonStyles boolean-only pattern since there is no
+      preferred value for specimenAttributes):
+
+      1. In test-pill-common.component.ts — add linkedSignal near line ~417 (after triageReasonStyles):
+         readonly specimenAttributeStyles = linkedSignal(() => {
+           if (this.multiple('specimenAttributes')()) return true;
+           return false;
+         });
+
+      2. In test-pill-common.component.html — add two attributes to the <lib-multiselect>
+         at line ~94 (the one with data-test-id="tp-sa-multiselect"):
+         [labelOverride]="multiple('specimenAttributes')()"
+         [nonPreferredStyles]="specimenAttributeStyles()"
+
+      No middleware changes needed — hasMultiple() already works generically with any
+      keyof SpecimenModel. No CSS changes needed — .non-preferred class already exists.
+
+      CRITICAL: specimenAttributes is a string[] array field. The existing hasMultiple()
+      uses Ramda pluck + uniq which compares by reference for arrays. This works because
+      the test compares across specimens (each specimen has its own array), and uniq
+      will correctly detect differences when array contents differ.
+    ac_mapping: ["AC1", "AC3"]
+    files_likely_modified:
+      - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts"
+      - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html"
+      - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts"
+      - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.spec.ts"
+    estimated_complexity: "low"
+    dependencies: []
+    definition_of_done:
+      - "specimenAttributeStyles linkedSignal added to test-pill-common.component.ts"
+      - "[labelOverride] and [nonPreferredStyles] bindings added to the specimenAttributes <lib-multiselect> in HTML"
+      - "Parent test pill displays 'Multiple' when specimens have differing specimenAttributes values"
+      - "Child test pills still show individual specimen attribute values (no behavior change)"
+      - "'Multiple' text is bold with gold highlight box (via existing .non-preferred CSS class)"
+      - "Cypress component test added asserting 'Multiple' text appears in tp-sa-multiselect"
+      - "Cypress component test added asserting .non-preferred styling is applied"
+      - "Jest unit test added for hasMultiple(index, 'specimenAttributes') with differing values → true"
+      - "Jest unit test added for hasMultiple(index, 'specimenAttributes') with same values → false"
+      - "nx component-test and nx test pass with no failures"
+
+  - id: "TASK-002"
+    title: "Add 'Multiple' indicator for Triage Resolution"
+    description: >
+      Extend the existing Multiple indicator pattern to the Triage Resolution field.
+      When a parent test pill has >1 specimen with differing triageResolution values,
+      the <lib-select> should display "Multiple" with bold text and gold highlight.
+
+      CRITICAL: Target triageResolution (single-select <lib-select>, type TriageResolutionType),
+      NOT triageReasons (multi-select <lib-multiselect>). These are DIFFERENT fields.
+
+      Implementation (follow triageReasonStyles boolean-only pattern since there is no
+      preferred value for triageResolution):
+
+      1. In test-pill-common.component.ts — add linkedSignal (after specimenAttributeStyles
+         from TASK-001):
+         readonly triageResolutionStyles = linkedSignal(() => {
+           if (this.multiple('triageResolution')()) return true;
+           return false;
+         });
+
+      2. In test-pill-common.component.html — add two attributes to the <lib-select>
+         at line ~126 (the one with data-test-id="tp-tresolution-drp"):
+         [labelOverride]="multiple('triageResolution')()"
+         [nonPreferredStyles]="triageResolutionStyles()"
+
+      No middleware changes needed — hasMultiple() already works generically.
+      No CSS changes needed — .non-preferred class already exists.
+
+      The fixture data already supports this: specimen 2 has triageResolution='Case created'
+      while specimens 1 and 3 have triageResolution='' (empty string).
+    ac_mapping: ["AC2", "AC3"]
+    files_likely_modified:
+      - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts"
+      - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html"
+      - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts"
+      - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.spec.ts"
+    estimated_complexity: "low"
+    dependencies: ["TASK-001"]
+    definition_of_done:
+      - "triageResolutionStyles linkedSignal added to test-pill-common.component.ts"
+      - "[labelOverride] and [nonPreferredStyles] bindings added to the triageResolution <lib-select> in HTML"
+      - "Parent test pill displays 'Multiple' when specimens have differing triageResolution values"
+      - "Child test pills still show individual triage resolution values (no behavior change)"
+      - "'Multiple' text is bold with gold highlight box (via existing .non-preferred CSS class)"
+      - "Cypress component test added asserting 'Multiple' text appears in tp-tresolution-drp"
+      - "Cypress component test added asserting .non-preferred styling is applied"
+      - "Jest unit test added for hasMultiple(index, 'triageResolution') with differing values → true"
+      - "Jest unit test added for hasMultiple(index, 'triageResolution') with same values → false"
+      - "nx component-test and nx test pass with no failures"
+
+ac_coverage_matrix:
+  AC1: ["TASK-001"]
+  AC2: ["TASK-002"]
+  AC3: ["TASK-001", "TASK-002"]
+
+notes: >
+  This is a surgical pattern-extension change. The generic hasMultiple() middleware and
+  multiple() component function already handle any keyof SpecimenModel. The .non-preferred
+  CSS class already provides bold text + gold highlight. The only work is:
+  (1) adding two linkedSignals in the component TS (boolean-only pattern, like triageReasonStyles),
+  (2) adding four template attributes in the component HTML (two per field),
+  (3) adding Cypress tests to verify "Multiple" text and .non-preferred styling,
+  (4) adding Jest tests to verify hasMultiple works with the new property keys.
+
+  The existing Cypress fixture data already has differing values across specimens for both
+  specimenAttributes and triageResolution, so no fixture modifications are needed.
+
+  TASK-002 depends on TASK-001 because they modify the same files — sequencing prevents
+  merge conflicts.
+
+  PRIOR ATTEMPT CORRECTIONS APPLIED:
+  - "Different selections" correctly interpreted as cross-specimen comparison, not multi-select count
+  - Targeting triageResolution (not triageReasons) — these are different fields
+  - Using "Multiple" text (not "VARIES" or other terms)
+
+metacognitive_context:
+  decision_rationale: >
+    Two tasks split by field (specimenAttributes vs triageResolution) because each maps
+    to a distinct AC (AC1 vs AC2) and could be independently verified. Both are low
+    complexity since they follow an established pattern exactly. AC3 (styling) is covered
+    by both tasks since the existing .non-preferred CSS class handles bold + gold highlight
+    automatically. Testing is included in each task's DoD rather than as a separate task.
+  alternatives_discarded:
+    - approach: "Single task for both fields"
+      reason_rejected: >
+        Two tasks provides clearer AC traceability (AC1→TASK-001, AC2→TASK-002) and
+        allows independent verification. The tasks are small enough that combining
+        would not meaningfully reduce overhead.
+    - approach: "Separate testing tasks"
+      reason_rejected: >
+        Testing must be part of component task DoD per project conventions. Cypress and
+        Jest tests belong with their corresponding implementation tasks.
+    - approach: "Add middleware hasMultiple tests as a separate task"
+      reason_rejected: >
+        hasMultiple() already works generically — the Jest tests are simple property-key
+        verification that naturally belongs with the corresponding field task.
+  knowledge_gaps: []
+  tool_anomalies: []

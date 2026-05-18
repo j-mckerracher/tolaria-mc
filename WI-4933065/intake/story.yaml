@@ -1,0 +1,56 @@
+change_id: "WI-4933065"
+title: "Statuses - Can't Unreceipt"
+description: "As a test, I cannot be altered if I am in certain states."
+acceptance_criteria:
+  - id: "AC1"
+    description: "If a test is Revised, it cannot be unreceipted"
+    testable: true
+    notes: "Unreceipt action should be blocked/hidden when test status is Revised"
+  - id: "AC2"
+    description: "If a test is Partial, it cannot be unreceipted"
+    testable: true
+    notes: "Unreceipt action should be blocked/hidden when test status is Partial"
+  - id: "AC3"
+    description: "If a test is Final, it cannot be unreceipted"
+    testable: true
+    notes: "Unreceipt action should be blocked/hidden when test status is Final"
+  - id: "AC4"
+    description: "If a test is Canceled, it CAN be unreceipted"
+    testable: true
+    notes: "Unreceipt action must remain available when test status is Canceled"
+examples: []
+constraints: []
+non_functional_requirements: []
+raw_input: |
+  As a test, I cannot be altered if I am in certain states.
+
+  AC - If a test is Revised, it cannot be unreceipted
+  AC - If a test is Partial, it cannot be unreceipted
+  AC - If a test is Final, it cannot be unreceipted
+  AC - If a test is Canceled, it CAN be unreceipted
+ado_provenance:
+  work_item_id: 4933065
+  organization: "https://dev.azure.com/mclm"
+  project: "Mayo Collaborative Services"
+  fields_auto_filled:
+    - field: "story.title"
+      ado_source: "System.Title"
+    - field: "story.description"
+      ado_source: "System.Description"
+    - field: "story.acceptance_criteria_raw"
+      ado_source: "System.Description"
+      note: "ACs were embedded in System.Description using 'AC -' prefix; no separate AcceptanceCriteria field present"
+planning_docs: []
+metacognitive_context:
+  decision_rationale: >
+    ACs were extracted from AC-prefixed lines in the description field. The description
+    clearly separates the story statement from acceptance criteria using 'AC -' prefix.
+    AC4 is a positive case (CAN be unreceipted) while AC1-3 are restrictions.
+  alternatives_discarded:
+    - approach: "Treat all ACs as restrictions (cannot unreceipt)"
+      reason_rejected: "AC4 explicitly says 'CAN be unreceipted' — it is a positive/allowed case for Canceled status"
+  knowledge_gaps:
+    - "Unknown which UI component controls the unreceipt action"
+    - "Unknown what statuses exist beyond Revised, Partial, Final, Canceled"
+    - "Unknown whether 'blocked' means hiding the button, disabling it, or showing an error"
+  tool_anomalies: []

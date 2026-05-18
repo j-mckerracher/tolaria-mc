@@ -1,0 +1,81 @@
+{
+  "change_id": "4366464",
+  "title": "Notes and History disabled if no test is added",
+  "generated_at": "2026-01-30T21:12:05Z",
+  "tasks": [
+    {
+      "task_id": "TASK-001",
+      "title": "Add hasNoTests computed signal to OrdersStore",
+      "description": "Create a computed signal in the OrdersStore that returns true when the order has no tests (tests array is empty or undefined). This signal will be used by UI components to disable functionality when no tests exist.",
+      "acceptance_criteria_mapping": ["AC1", "AC2"],
+      "implementation_notes": "Add a computed signal: hasNoTests = computed(() => !this.order()?.tests?.length)",
+      "estimated_files": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/orders.store.ts"
+      ],
+      "dependencies": [],
+      "priority": 1
+    },
+    {
+      "task_id": "TASK-002",
+      "title": "Expose hasNoTests signal in SpecAccFooterComponent",
+      "description": "Add hasNoTests as a property in SpecAccFooterComponent by injecting from the OrdersStore, similar to how isUnreceipted and isPendingCanceled are exposed.",
+      "acceptance_criteria_mapping": ["AC1", "AC2"],
+      "implementation_notes": "Add: hasNoTests = this.store.hasNoTests;",
+      "estimated_files": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/spec-acc-footer/spec-acc-footer.component.ts"
+      ],
+      "dependencies": ["TASK-001"],
+      "priority": 2
+    },
+    {
+      "task_id": "TASK-003",
+      "title": "Update Notes and History button disabled logic",
+      "description": "Modify the [disabled] binding on the Notes and History buttons to include hasNoTests() in the condition. The new logic should be: hasNoTests() || isUnreceipted() || errorActive() || isPendingCanceled()",
+      "acceptance_criteria_mapping": ["AC1", "AC2"],
+      "implementation_notes": "Update lines 49 and 82 in spec-acc-footer.component.html to add hasNoTests() to the disabled condition",
+      "estimated_files": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/spec-acc-footer/spec-acc-footer.component.html"
+      ],
+      "dependencies": ["TASK-002"],
+      "priority": 3
+    },
+    {
+      "task_id": "TASK-004",
+      "title": "Write unit tests for hasNoTests signal",
+      "description": "Add unit tests for the new hasNoTests computed signal in OrdersStore to verify it correctly returns true when tests array is empty/undefined and false when tests exist.",
+      "acceptance_criteria_mapping": ["AC1", "AC2"],
+      "implementation_notes": "Test scenarios: order undefined, tests undefined, tests empty array, tests with items",
+      "estimated_files": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/orders.store.spec.ts"
+      ],
+      "dependencies": ["TASK-001"],
+      "priority": 4
+    },
+    {
+      "task_id": "TASK-005",
+      "title": "Write component tests for disabled button state",
+      "description": "Add Cypress component tests for SpecAccFooterComponent to verify Notes and History buttons are disabled when no tests exist on the order.",
+      "acceptance_criteria_mapping": ["AC1", "AC2"],
+      "implementation_notes": "Test scenarios: order with no tests should have disabled buttons, order with tests should have enabled buttons (when other conditions met)",
+      "estimated_files": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/spec-acc-footer/spec-acc-footer.component.cy.ts"
+      ],
+      "dependencies": ["TASK-003"],
+      "priority": 5
+    }
+  ],
+  "definition_of_done": [
+    "hasNoTests computed signal exists in OrdersStore",
+    "Notes button is disabled when order has no tests",
+    "History button is disabled when order has no tests",
+    "Buttons become enabled when a test is added to the order",
+    "Existing disable logic (isUnreceipted, errorActive, isPendingCanceled) still works",
+    "Unit tests pass for hasNoTests signal",
+    "Component tests pass for disabled button behavior"
+  ],
+  "risk_assessment": {
+    "scope": "low",
+    "complexity": "low",
+    "notes": "Simple addition of a computed signal and updating template bindings. No breaking changes to existing functionality."
+  }
+}

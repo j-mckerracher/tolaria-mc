@@ -1,0 +1,72 @@
+{
+  "evaluation_id": "eval-impl-uow001-attempt1",
+  "artifact_evaluated": "impl_report.yaml",
+  "uow_id": "UOW-001",
+  "attempt_number": 1,
+  "overall_result": "pass",
+  "score": 10,
+  "rubric_results": {
+    "dod_completion": {
+      "result": "pass",
+      "details": "All five Definition of Done items are fully met with concrete evidence from the diff and test output.",
+      "dod_item_status": {
+        "receiptedOnUtc guard no longer blocks when zeroSpecimens === true": {
+          "met": true,
+          "evidence": "save.middleware.ts line 315 changed from 'if (selectedTest.receiptedOnUtc === undefined) return;' to 'if (selectedTest.receiptedOnUtc === undefined && selectedTest.zeroSpecimens !== true) return;'. The compound guard allows execution to proceed when zeroSpecimens is true, regardless of receiptedOnUtc."
+        },
+        "New spec test with zeroSpecimens: true, receiptedOnUtc: undefined asserts label printing IS called": {
+          "met": true,
+          "evidence": "New test at spec line 1083: 'should call label print service to auto print labels for zero-specimen test when saving an order'. Fixture has {zeroSpecimens: true, receiptedOnUtc: undefined, selected: true, isReceipted: true}. Asserts autoPrintLabelsForReceiptedTest toHaveBeenCalledTimes(1) and toHaveBeenCalledWith matching order and test objects."
+        },
+        "Existing negative test includes zeroSpecimens: false and still asserts NOT called": {
+          "met": true,
+          "evidence": "Test at spec line 1051 ('should not call label print service to auto print labels if selected test is not receipted') updated: zeroSpecimens: false added to fixture at line 1058. Assertion at line 1080 still verifies autoPrintSpy not.toHaveBeenCalled()."
+        },
+        "All existing tests pass (no regressions)": {
+          "met": true,
+          "evidence": "npx nx test specimen-accessioning-orders-ui --skip-nx-cache --testPathPattern=save.middleware: 47 tests passed, 0 failed, 1 test suite passed. Independently verified by evaluator."
+        },
+        "No imports of private/internal functions from LabelRulesService": {
+          "met": true,
+          "evidence": "Diff shows no new import statements in either file. The guard uses selectedTest.zeroSpecimens which is a public optional boolean property on TestModel (testModel.ts line 36: 'zeroSpecimens?: boolean')."
+        }
+      }
+    },
+    "scope_control": {
+      "result": "pass",
+      "details": "Only the two files specified in the UoW were modified. git diff --name-only confirms changes limited to save.middleware.ts (1 line changed) and save.middleware.spec.ts (41 lines added, 1 line changed). No unrelated formatting, refactoring, or dependency changes.",
+      "out_of_scope_changes": []
+    },
+    "breaking_change_risk": {
+      "result": "none",
+      "details": "The guard modification is additive — it relaxes an existing precondition for a specific case (zeroSpecimens === true) while preserving all existing behavior. Tests with zeroSpecimens undefined/false/not-set continue to hit the early return as before. The private method autoPrintLabelsForReceiptedTest is not part of any external API.",
+      "breaking_changes": []
+    },
+    "code_quality": {
+      "result": "pass",
+      "details": "The production change is a minimal, single-line guard modification that follows the existing pattern of sequential guard clauses in autoPrintLabelsForReceiptedTest. Using '!== true' is the correct idiom for an optional boolean (zeroSpecimens?: boolean) — it safely handles undefined/null/false cases. The new test follows the exact structure and mocking patterns of the adjacent existing tests in the same describe block (same mock setup, same fakeAsync/tick pattern, same assertion style).",
+      "concerns": []
+    },
+    "documentation_first": {
+      "result": "pass",
+      "details": "The implementation uses the existing public zeroSpecimens boolean property on TestModel (already present at testModel.ts:36). No custom utilities or components were created. The approach is the simplest possible — a single guard condition change using an existing model property.",
+      "library_research_present": false,
+      "missed_library_features": []
+    }
+  },
+  "programmatic_gates": {
+    "dotnet_build_passed": true,
+    "dotnet_test_passed": true,
+    "schema_valid": true,
+    "all_dod_items_met": true,
+    "all_gates_passed": true
+  },
+  "issues": [],
+  "actionable_fixes_summary": [],
+  "escalation_recommendation": {
+    "required": false,
+    "reason": null,
+    "blocking": false
+  },
+  "notes": "Clean implementation. The single-line guard change correctly implements AC1 by allowing the label print pipeline to fire for zero-specimen tests. The compound condition (receiptedOnUtc === undefined && zeroSpecimens !== true) preserves backward compatibility — existing non-zero-specimen tests with no receiptedOnUtc still short-circuit as before. Test coverage is thorough: the new positive test proves zero-specimen tests trigger label printing, and the updated negative test (with explicit zeroSpecimens: false) proves non-zero-specimen tests without receiptedOnUtc still do NOT trigger printing. All 47 tests pass with no regressions."
+}

@@ -1,0 +1,80 @@
+npm warn Unknown project config "always-auth". This will stop working in the next major version of npm.
+
+> nx run specimen-accessioning-orders-ui:test --testPathPattern=save.middleware
+
+[33m[1m[1m●[22m[1m Validation Warning[22m:[39m
+[33m[39m
+[33m  Unknown option [1m"reporters"[22m with value [1m["default", ["/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-junit/index.js", {"outputDirectory": "reports/libs/pearls/specimen-accessioning/ui/orders-ui"}]][22m was found.[39m
+[33m  This is probably a typing mistake. Fixing it will remove this message.[39m
+[33m[39m
+[33m  [1mConfiguration Documentation:[22m[39m
+[33m  https://jestjs.io/docs/configuration[39m
+[33m[39m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-orders-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/[22m[1msave.middleware.spec.ts[22m
+  SaveMiddleware
+    [32m✓[39m [2mshould be created (2 ms)[22m
+    base tests
+      [32m✓[39m [2mshould use specimen accessioning error service[22m
+      [32m✓[39m [2mshould call to the store to setShowOverlay (1 ms)[22m
+      [32m✓[39m [2mshould call saveUserPreference and update browser storage[22m
+      [32m✓[39m [2mshould return correct selectedSaveOption for SaveAndExit preference (1 ms)[22m
+      [32m✓[39m [2mshould return correct selectedSaveOption for SaveAndRetain preference[22m
+      [32m✓[39m [2mshould execute SaveButtonOptions first command correctly (2 ms)[22m
+      [32m✓[39m [2mshould execute SaveButtonOptions second command correctly (1 ms)[22m
+      [32m✓[39m [2mshould return the total notes count from getTotalCountOfNotes[22m
+      [32m✓[39m [2mshould return 0 if order is undefined[22m
+    unansweredAoeQuestionsCount
+      [32m✓[39m [2mshould return correct unansweredAoeQuestionsCount when order exists[22m
+      [32m✓[39m [2mshould return 0 for unansweredAoeQuestionsCount when order is undefined[22m
+      [32m✓[39m [2mshould return 0 for unansweredAoeQuestionsCount when order is null (1 ms)[22m
+    saveOrder
+      [32m✓[39m [2mshould open AOE sidebar if conditions are met when calling save order[22m
+      [32m✓[39m [2mshould not open AOE sidebar if hasAoeSidebarBeenOpened returns true (1 ms)[22m
+      [32m✓[39m [2mshould not open AOE sidebar when no tests are receipted in session (3 ms)[22m
+      [32m✓[39m [2mshould not open AOE sidebar when AOE questions are all answered[22m
+      [32m✓[39m [2mshould not open AOE sidebar if hasAtLeastOneTestThatIsNotCanceled returns false (1 ms)[22m
+      [32m✓[39m [2mshould call to save and retain when that is the selected preference and conditions are not met for opening AOE sidebar (1 ms)[22m
+      [32m✓[39m [2mshould call to save and clear when that is the selected preference and conditions are not met for opening AOE sidebar[22m
+      [32m✓[39m [2mshould use default SaveMode.SaveAndRetain when currentPreferences is null in saveOrder (1 ms)[22m
+      [32m✓[39m [2mshould use default SaveMode.SaveAndRetain when saveMode is undefined in saveOrder (1 ms)[22m
+      [32m✓[39m [2mshould handle null order tests[22m
+      [32m✓[39m [2mshould set hasAoe to true when unansweredAoeByTest returns true for receipted tests (1 ms)[22m
+      [32m✓[39m [2mshould set isSaving to true at start of saveOrder[22m
+    saveAndRetain
+      [32m✓[39m [2mshould save and retain when order has changed - with element to focus on (1 ms)[22m
+      [32m✓[39m [2mshould save and retain when order has changed - with no element to focus on (1 ms)[22m
+      [32m✓[39m [2mshould not save and retain when order has not changed[22m
+      [32m✓[39m [2mshould not save and retain when order is undefined[22m
+      [32m✓[39m [2mshould handle error and still call finally block (4 ms)[22m
+    saveAndClear
+      [32m✓[39m [2mshould handle error in and still call finally block (1 ms)[22m
+      [32m✓[39m [2mshould handle missing search field element[22m
+      [32m✓[39m [2mshould not save and clear when order has not changed and order is undefined[22m
+      [32m✓[39m [2mshould focus search field when order has not changed (1 ms)[22m
+      [32m✓[39m [2mshould save and clear when order has changed[22m
+    completeSaveActions
+      [32m✓[39m [2mshould create new order in completeSaveActions when isNewOrder is true[22m
+      [32m✓[39m [2mshould update existing order in completeSaveActions when isNewOrder is false[22m
+    confirmAndCloseOrder
+      [32m✓[39m [2mshould set notify pending changes to true if order has changed (1 ms)[22m
+      [32m✓[39m [2mshould set pending handler type to "pendingOrder" if order has changed[22m
+      [32m✓[39m [2mshould call to clear and close the order if order has not changed[22m
+      [32m✓[39m [2mshould set notify pending changes to false if order has not changed[22m
+    autoPrintLabelsForReceiptedTests
+      [32m✓[39m [2mshould not call label print service to auto print labels if no changes to a test were made (1 ms)[22m
+      [32m✓[39m [2mshould not call label print service to auto print labels if changes were made to non-test related values[22m
+      [32m✓[39m [2mshould not call label print service to auto print labels if selected test is canceled (1 ms)[22m
+      [32m✓[39m [2mshould not call label print service to auto print labels if selected test is not receipted[22m
+      [32m✓[39m [2mshould call label print service to auto print labels for zero-specimen test when saving an order[22m
+      [32m✓[39m [2mshould call label print service to auto print labels for selected receipted test when saving an order (1 ms)[22m
+[1mTest Suites: [22m[1m[32m1 passed[39m[22m, 1 total
+[1mTests:       [22m[1m[32m47 passed[39m[22m, 47 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        2.653 s, estimated 3 s
+[2mRan all test suites[22m[2m matching [22m/save.middleware/i[2m.[22m
+
+
+
+ NX   Successfully ran target test for project specimen-accessioning-orders-ui
+
+

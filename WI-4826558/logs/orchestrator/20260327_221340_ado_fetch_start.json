@@ -1,0 +1,21 @@
+{
+  "log_type": "orchestrator",
+  "event_type": "ado_fetch_start",
+  "timestamp": "2026-03-27T22:13:40Z",
+  "change_id": "WI-4826558",
+  "workflow_state": {
+    "current_state": "KICKOFF",
+    "previous_state": null,
+    "iteration_counts": {}
+  },
+  "event_details": {
+    "organization": "https://dev.azure.com/mclm",
+    "project": "Mayo Collaborative Services",
+    "work_item_id": 4826558,
+    "method": "ado-wit_get_work_item with expand=relations"
+  },
+  "next_action": "Parse work item fields and prepare partial YAML",
+  "notes": null,
+  "execution_blockers": [],
+  "context_confidence_score": 9
+}

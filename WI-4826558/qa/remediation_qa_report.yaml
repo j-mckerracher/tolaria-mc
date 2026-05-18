@@ -1,0 +1,164 @@
+qa_type: "remediation"
+feedback_issue_id: "FB-001-01"
+verdict: "FAIL"
+timestamp: "2026-03-31T14:15:00Z"
+
+summary: |
+  The middleware fix to hasMultiple() is CORRECT — it properly filters empty/nil values
+  before checking uniqueness, which resolves the root cause of FB-001-01. However, the
+  implementation is INCOMPLETE because 7 Cypress component tests were NOT updated to
+  reflect the corrected behavior. These tests still use test data with the old pattern
+  (empty + non-empty = "Multiple") and assert the old buggy behavior. The Cypress tests
+  need their test data updated to use genuinely different non-empty values.
+
+code_review:
+  middleware_fix:
+    file: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.ts"
+    status: "CORRECT"
+    details: |
+      Lines 93-96: Added `const nonEmptyValues = values.filter(notNilOrEmpty);` before
+      `const foundDiff = uniq(nonEmptyValues).length > 1;`. The `notNilOrEmpty` utility
+      (from @rls/core) uses Ramda's `allPass([isNotEmpty, isNotNil])` which correctly
+      filters out '' (empty string), [] (empty array), null, and undefined. The comment
+      on line 93 properly references WI-4826558/FB-001-01.
+  jest_tests:
+    file: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.spec.ts"
+    status: "CORRECT"
+    details: |
+      All 12 hasMultiple tests are well-structured:
+      - 2 updated tests: specimenAttributes [[], ['value'], []] → false; triageResolution ['', 'Case created', ''] → false
+      - 3 new tests: genuinely different specimenAttributes → true; genuinely different triageResolution → true; mixed-empty specimenType with same non-empty → false
+      - 7 unchanged existing tests all still pass
+  cypress_tests:
+    status: "NOT UPDATED"
+    details: |
+      The Cypress component tests were NOT updated to reflect the corrected behavior.
+      7 tests in 2 files still assert the old buggy behavior where empty values counted
+      as "different" from non-empty values. These tests need their mock data updated.
+
+ac_verification:
+  AC1:
+    status: "PASS"
+    evidence: |
+      MIDDLEWARE: hasMultiple() now filters with notNilOrEmpty before uniq(). For specimenAttributes
+      where specimens have [[], ['LKBAG'], []], only ['LKBAG'] survives the filter → uniq length 1 →
+      hasMultiple returns false → parent pill shows the single value, NOT "Multiple".
+
+      JEST EVIDENCE (all pass):
+        - "should return false when only one specimen has a non-empty specimenAttribute" (line 249): ✓
+          specimens: [{specimenAttributes:[]}, {specimenAttributes:['L -Specimen in Bag...']}, {specimenAttributes:[]}]
+          → result: false (CORRECT — only one non-empty value)
+        - "should return true when specimens have genuinely different non-empty specimenAttributes" (line 269): ✓
+          specimens: [{specimenAttributes:['LKBAG']}, {specimenAttributes:['L -Specimen in Bag...']}, {specimenAttributes:[]}]
+          → result: true (CORRECT — two different non-empty values)
+
+  AC2:
+    status: "PASS"
+    evidence: |
+      MIDDLEWARE: Same hasMultiple() fix applies to triageResolution. For specimens with
+      ['', 'Case created', ''], only 'Case created' survives the filter → uniq length 1 →
+      hasMultiple returns false → parent pill shows the single value, NOT "Multiple".
+
+      JEST EVIDENCE (all pass):
+        - "should return false when only one specimen has a non-empty triageResolution" (line 323): ✓
+          specimens: [{triageResolution:''}, {triageResolution:'Case created'}, {triageResolution:''}]
+          → result: false (CORRECT — only one non-empty value)
+        - "should return true when specimens have genuinely different non-empty triageResolution" (line 341): ✓
+          specimens: [{triageResolution:'Case created'}, {triageResolution:'Issue resolved'}, {triageResolution:''}]
+          → result: true (CORRECT — two different non-empty values)
+
+  AC3:
+    status: "PARTIAL"
+    evidence: |
+      The styling logic itself is unchanged — bold font and yellow border still apply when
+      hasMultiple() returns true. However, 3 of the 7 failing Cypress tests are the AC3
+      styling tests:
+        - "parent pill specimen attributes (Multiple) has non-preferred border" — FAILS because
+          hasMultiple now returns false for the test data (only one non-empty specimenAttribute value)
+        - "parent pill triage reason (Multiple) has non-preferred border" — same cause
+        - "parent pill triage resolution (Multiple) has non-preferred border" — same cause
+
+      The styling WORKS correctly when hasMultiple() returns true (verified by the passing
+      "parent pill specimen type (Multiple) has non-preferred border" and "parent pill container
+      (Multiple) has non-preferred border" tests which use genuinely different non-empty values).
+      The 3 failures are solely because the test data needs genuinely different non-empty values.
+
+test_results:
+  jest:
+    total: 1433
+    passed: 1427
+    failed: 0
+    skipped: 6
+    suites_total: 47
+    suites_passed: 47
+    details: |
+      All 47 test suites passed. 12/12 hasMultiple tests pass including 5 new/updated tests.
+      Run command: npx nx test specimen-accessioning-orders-ui --skip-nx-cache
+  cypress:
+    total: 556
+    passed: 542
+    failed: 7
+    pending: 7
+    details: |
+      7 failures across 2 test files. All failures are directly caused by the hasMultiple()
+      behavior change — the Cypress test data uses empty + non-empty patterns that previously
+      returned "Multiple" but now correctly do not.
+
+      Failed tests:
+      FILE 1: test-pill.component.cy.ts (1 failure)
+        1. "should show the word 'Multiple' in triage reasons if at least one specimen has
+           a different triage reason" — test data: triageReasons [] vs ['VERIFY SOURCE']
+           → with fix, only one non-empty value → hasMultiple=false → no "Multiple" shown
+
+      FILE 2: test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts (6 failures)
+        2. "specimen attributes is Multiple in parent pill" — test data: specimenAttributes
+           [] vs ['L -Specimen in Bag...'] → only one non-empty → no "Multiple"
+        3. "triage reason is Multiple in parent pill" — test data: triageReasons [] vs
+           ['AGE/DOB MISSING'] → only one non-empty → no "Multiple"
+        4. "triage resolution is Multiple in parent pill" — test data: triageResolution ''
+           vs 'Case created' → only one non-empty → no "Multiple"
+        5. "parent pill specimen attributes (Multiple) has non-preferred border" — styling
+           depends on hasMultiple=true, which no longer applies
+        6. "parent pill triage reason (Multiple) has non-preferred border" — same cause
+        7. "parent pill triage resolution (Multiple) has non-preferred border" — same cause
+
+regression_check:
+  status: "PASS"
+  details: |
+    Fields that use hasMultiple() but are NOT affected by the fix:
+    - specimenType: Tests with genuinely different values (URINE/SERUM, BODY FLUID/BONE BIOPSY)
+      continue to correctly show "Multiple". Cypress tests for specimenType pass.
+    - container: Tests with genuinely different values (QTBKIT/OTHER, OTHER/PINK TOP EDTA)
+      continue to correctly show "Multiple". Cypress tests for container pass.
+    - temperature: Tests with genuinely different values (FROZEN/AMBIENT) continue to correctly
+      show "Multiple". Cypress tests for temperature pass.
+    - triageReasons: Only 1 Cypress test ("should show Multiple in triage reasons") fails due
+      to test data using empty + non-empty pattern; this is NOT a regression but a test update needed.
+
+    The fix is narrowly scoped (1 line change + 1 new line in tests.middleware.ts) and only
+    affects the comparison logic. All other middleware functions, store operations, and component
+    bindings are unchanged.
+
+issues_found:
+  - issue_id: "FB-001-01-CY"
+    type: "test_update_needed"
+    severity: "high"
+    description: |
+      7 Cypress component tests were NOT updated to reflect the corrected hasMultiple() behavior.
+      These tests use mock specimen data where one specimen has a value and others are empty
+      (e.g., specimenAttributes: [] vs ['LKBAG']), then assert "Multiple" should appear.
+      With the fix, hasMultiple() correctly returns false for this pattern, causing the tests
+      to fail.
+    affected_files:
+      - "libs/.../test-pills/test-pill/test-pill.component.cy.ts (line ~1454)"
+      - "libs/.../test-pills/test-pill-common/test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts (lines 774-815, 1059+)"
+    recommended_action: |
+      Update the mock specimen data in these Cypress tests to use GENUINELY DIFFERENT
+      non-empty values for the "Multiple" assertion tests. For example:
+        - Instead of: specimen1({specimenAttributes: []}) + specimen1({specimenAttributes: ['LKBAG']})
+        - Use: specimen1({specimenAttributes: ['LKBAG']}) + specimen1({specimenAttributes: ['L -Specimen in Bag...']})
+        - Instead of: specimen1({triageResolution: ''}) + specimen1({triageResolution: 'Case created'})
+        - Use: specimen1({triageResolution: 'Case created'}) + specimen1({triageResolution: 'Issue resolved'})
+      Same pattern for triageReasons: use two different non-empty values.
+    remediation_complexity: "low"
+    requires_escalation: false

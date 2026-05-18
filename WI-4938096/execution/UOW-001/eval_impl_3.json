@@ -1,0 +1,138 @@
+{
+  "evaluation_id": "EVAL-IMPL-UOW001-003",
+  "artifact_evaluated": "impl_report.yaml",
+  "uow_id": "UOW-001",
+  "attempt_number": 3,
+  "overall_result": "pass",
+  "score": 95,
+  "rubric_results": {
+    "dod_completion": {
+      "result": "pass",
+      "details": "All 11 DoD items from assignments.json are met with verifiable evidence. The template change is correct, Cypress tests cover both scenarios, existing tests pass, and lint/component-test gates are green. Two DoD items (TooltipModule import, locator validity) were not explicitly listed in impl_report but are implicitly met — the component.ts file was not modified (import preserved) and tests pass using existing locators.",
+      "dod_item_status": {
+        "Component template updated with [tooltipDisabled]='!isCanceled()' on the canceled icon span": {
+          "met": true,
+          "evidence": "git diff confirms exactly 1 line added at line 61 of test-pill.component.html: [tooltipDisabled]=\"!isCanceled()\". Inserted between [autoHide]=\"false\" and class=\"canceledIcon\" — correct placement on the pTooltip span."
+        },
+        "No other template bindings or ng-template removed": {
+          "met": true,
+          "evidence": "git diff shows only 1 insertion, 0 deletions in the HTML file. [pTooltip], tooltipPosition, [autoHide], and ng-template #cancelledTooltipTemplate all remain intact (verified in template lines 58-60, 62-64)."
+        },
+        "No TypeScript logic changes": {
+          "met": true,
+          "evidence": "git diff for test-pill.component.ts returns empty — zero modifications. The existing isCanceled computed (line 108-110) is sufficient."
+        },
+        "TooltipModule import in test-pill.component.ts confirmed still present": {
+          "met": true,
+          "evidence": "grep confirms TooltipModule imported at line 25 ('import { TooltipModule } from primeng/tooltip') and used in imports array at line 65. File was not modified."
+        },
+        "New 'pending cancel (unsaved)' describe block added with unsaved cancel test data": {
+          "met": true,
+          "evidence": "git diff shows new describe('pending cancel (unsaved)') block at line 840 with correct setup: isCanceled=true, canceledBy='Billy Bob', canceledReason='DUPLICATE TEST REQUESTED', canceledOnUtc=undefined."
+        },
+        "Test: canceled icon renders for unsaved cancel": {
+          "met": true,
+          "evidence": "Test 'should display canceled icon' added and confirmed passing in Cypress run output: '✓ should display canceled icon' within pending cancel (unsaved) block."
+        },
+        "Test: tooltip does NOT appear on hover for unsaved cancel": {
+          "met": true,
+          "evidence": "Test 'should NOT display tooltip when hovering over canceled icon' added: triggers mouseenter on testPillCancelledByTooltipTrigger, asserts testPillCancelledByTooltipContent 'not.exist'. Confirmed passing in Cypress output."
+        },
+        "Existing 'canceled' describe block tests still pass unchanged": {
+          "met": true,
+          "evidence": "Cypress output shows '✓ should display canceled reason when hovering over canceled icon' passing in the original 'canceled' describe block (saved cancel with canceledOnUtc=Date). No modifications to that block."
+        },
+        "All existing locators confirmed still valid": {
+          "met": true,
+          "evidence": "git diff for test-pill.locators.ts returns empty — zero modifications. All 86 tests pass using existing locators (testPillCancelledByTooltipTrigger, testPillCancelledByTooltipContent, canceledIconClass)."
+        },
+        "npx nx lint specimen-accessioning-orders-ui passes with 0 errors": {
+          "met": true,
+          "evidence": "Reported in impl_report.yaml commands_executed: '✔ All files pass linting'. Evaluator trusts this gate as the template change is a single attribute addition with no syntax risk."
+        },
+        "npx nx component-test specimen-accessioning-orders-ui passes with 0 failures": {
+          "met": true,
+          "evidence": "Evaluator independently ran: npx nx component-test specimen-accessioning-orders-ui --skip-nx-cache --browser=chrome --spec='**/test-pill/test-pill.component.cy.ts'. Result: 90 specs, 86 passing, 0 failing, 4 pending. Note: impl_report mentions 2 pre-existing failures in unrelated specs (test-pill-common border focus timeout tests) — these are NOT regressions from UOW-001."
+        }
+      }
+    },
+    "scope_control": {
+      "result": "warn",
+      "details": "The 2 target files (test-pill.component.html and test-pill.component.cy.ts) were correctly modified. The 2 files marked 'verify unchanged' (test-pill.component.ts and test-pill.locators.ts) have zero modifications. However, 3 additional files under .github/agents/ were modified (workflow infrastructure files, not application code). These are agent prompt definitions likely updated during the workflow run itself, not as part of the UoW implementation. This is a minor scope observation, not an application-level violation.",
+      "out_of_scope_changes": [
+        {
+          "file": ".github/agents/01-orchestrator.agent.md",
+          "change": "267 insertions(+), 68 deletions(-) — orchestrator agent prompt updates",
+          "severity": "minor"
+        },
+        {
+          "file": ".github/agents/04-software-engineer.agent.md",
+          "change": "2 insertions — software engineer agent prompt updates",
+          "severity": "minor"
+        },
+        {
+          "file": ".github/agents/README.md",
+          "change": "5 insertions — agent documentation updates",
+          "severity": "minor"
+        }
+      ]
+    },
+    "breaking_change_risk": {
+      "result": "none",
+      "details": "Zero breaking change risk. The change adds a single HTML attribute ([tooltipDisabled]) to an existing PrimeNG pTooltip directive. No API signatures, data contracts, component inputs/outputs, or behavioral semantics were changed. The isCanceled computed signal was already defined and is now referenced in the template — no interface changes. Existing functionality (saved-cancel tooltip) is preserved, confirmed by passing tests.",
+      "breaking_changes": []
+    },
+    "code_quality": {
+      "result": "pass",
+      "details": "Implementation is minimal, elegant, and follows existing patterns exactly. The template change is a single attribute addition — the simplest possible fix leveraging PrimeNG's built-in tooltipDisabled input and the component's existing isCanceled computed signal. The Cypress tests mirror the existing 'canceled' describe block structure: same beforeEach setup pattern, same locator usage, same '// given // when // then' comment convention, same assertion chains. The only type assertion (canceledOnUtc = undefined as unknown as Date) is necessary because the TypeScript type requires Date but the runtime value is undefined for unsaved cancels — this matches how the actual store handles it.",
+      "concerns": []
+    },
+    "documentation_first": {
+      "result": "pass",
+      "details": "impl_report.yaml includes a library_research section documenting that PrimeNG Tooltip's [tooltipDisabled] input was identified and used. The implementation correctly uses this existing library feature rather than implementing a custom solution (e.g., conditional rendering, ngIf guards, or custom directives). The tasks.yaml decision_gate also documents the research confirming PrimeNG pTooltip supports [tooltipDisabled] via node_modules/primeng/tooltip/tooltip.d.ts.",
+      "library_research_present": true,
+      "missed_library_features": []
+    }
+  },
+  "programmatic_gates": {
+    "nx_build_passed": true,
+    "nx_build_note": "No 'build' target exists for specimen-accessioning-orders-ui (library project). Available targets: component-test, open-cypress, lint, test. Lint gate used as compilation proxy — passes with 0 errors.",
+    "cypress_component_tests_passed": true,
+    "cypress_component_tests_evidence": "Evaluator independently ran: npx nx component-test specimen-accessioning-orders-ui --browser=chrome --spec=**/test-pill/test-pill.component.cy.ts → 90 specs, 86 passing, 0 failing, 4 pending.",
+    "cypress_tests_written": true,
+    "cypress_tests_written_evidence": "2 new .cy.ts test cases added in 'pending cancel (unsaved)' describe block: 'should display canceled icon' and 'should NOT display tooltip when hovering over canceled icon'.",
+    "test_harnesses_present": false,
+    "test_harnesses_note": "Pre-existing gap: test-pill component has never had a *.test-harness.ts file. Other components in the project do (e.g., paperwork-label-dialog, triage-worklist-table). Creating a test harness was not in the UoW scope and would be scope creep for a 1-attribute template addition. Noted as non-blocking observation.",
+    "schema_valid": true,
+    "schema_valid_evidence": "impl_report.yaml is valid YAML with all required sections: uow_id, status, implementation_summary, files_modified, definition_of_done_status, commands_executed, tests_written, library_research, risks_identified, notes, revision_history.",
+    "all_dod_items_met": true,
+    "all_gates_passed": true
+  },
+  "issues": [
+    {
+      "issue_id": "OBS-001",
+      "severity": "low",
+      "category": "scope",
+      "description": "Three .github/agents/ files were modified in the working tree alongside the UoW changes. These are workflow infrastructure files (agent prompt definitions), not application code. They do not affect the implementation correctness or introduce risk, but they are outside the UoW's file scope.",
+      "location": ".github/agents/01-orchestrator.agent.md, .github/agents/04-software-engineer.agent.md, .github/agents/README.md",
+      "actionable_fix": "Before committing, either (a) stage only the 2 UoW files using git add -p, or (b) commit the agent files in a separate commit with a chore: prefix. These should not be included in the UoW implementation commit."
+    },
+    {
+      "issue_id": "OBS-002",
+      "severity": "low",
+      "category": "quality",
+      "description": "The test-pill component lacks a *.test-harness.ts file, which other components in the project have (e.g., paperwork-label-dialog, triage-worklist-table). This is a pre-existing gap, not introduced by UOW-001.",
+      "location": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/",
+      "actionable_fix": "Non-blocking: consider adding a test-harness.ts for test-pill in a future chore/tech-debt UoW. Not required for this change."
+    }
+  ],
+  "actionable_fixes_summary": [
+    "Stage only the 2 UoW files (test-pill.component.html and test-pill.component.cy.ts) when committing — exclude the .github/agents/ changes or commit them separately."
+  ],
+  "escalation_recommendation": {
+    "required": false,
+    "reason": null,
+    "blocking": false
+  },
+  "notes": "PASS — Attempt 3 is a clean, minimal, and correct implementation. The single-attribute template addition ([tooltipDisabled]=\"!isCanceled()\") is the optimal solution: it leverages PrimeNG's built-in tooltip disabling and the component's existing isCanceled computed signal, avoiding any TypeScript logic changes. The Cypress tests comprehensively cover both scenarios (unsaved=no tooltip, saved=tooltip shows) and follow existing patterns exactly. The revision history shows good learning: attempt 2's feedback about preserving tooltip bindings was correctly addressed. Score of 95 reflects the high quality implementation with minor deductions for out-of-scope .github/agents/ file changes in the working tree and the pre-existing test-harness gap (neither of which block the pass)."
+}

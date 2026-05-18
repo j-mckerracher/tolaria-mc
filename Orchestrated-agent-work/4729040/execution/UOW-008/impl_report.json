@@ -1,0 +1,70 @@
+{
+  "uow_id": "UOW-008",
+  "title": "Replace Receipted pTooltip with interactive-tooltip",
+  "status": "completed",
+  "summary": "Successfully replaced the pTooltip directive on the receipted info icon with mcs-interactive-tooltip containing the receiptedBy person ID as a clickable link.",
+  "files_modified": [
+    {
+      "file": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts",
+      "changes": [
+        "Added computed signal 'receiptedBy' to extract receiptedBy value from test model",
+        "Added computed signal 'receiptedOnUtc' to extract receiptedOnUtc value from test model"
+      ]
+    },
+    {
+      "file": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html",
+      "changes": [
+        "Removed pTooltip directive from receipt info icon span",
+        "Wrapped receipt info icon with mcs-interactive-tooltip component",
+        "Added trigger span with data-test-id 'tp-receipted-tooltip-trigger'",
+        "Added content div with data-test-id 'tp-receipted-tooltip-content'",
+        "Added mcs-person-id-link with personId binding and data-test-id 'tp-receipted-person-id-link'",
+        "Added data-test-id 'tp-receipted-tooltip-container' to the interactive-tooltip component",
+        "Formatted receiptedOnUtc with date pipe 'MM/dd/yyyy'"
+      ]
+    }
+  ],
+  "acceptance_criteria_addressed": [
+    {
+      "id": "AC1",
+      "description": "The tool tip stays open if I hover over it",
+      "how_addressed": "Using mcs-interactive-tooltip which has built-in hover-to-stay-open behavior"
+    },
+    {
+      "id": "AC2",
+      "description": "Display the person ID as a clickable link",
+      "how_addressed": "Using mcs-person-id-link component with [personId]='receiptedBy()' binding"
+    },
+    {
+      "id": "AC3",
+      "description": "Clicking the link opens a new tab with the quarterly page",
+      "how_addressed": "The mcs-person-id-link component handles opening the quarterly URL in a new tab"
+    },
+    {
+      "id": "AC6",
+      "description": "Person ID is clickable in Receipted",
+      "how_addressed": "The receiptedBy person ID is now rendered as a clickable mcs-person-id-link"
+    }
+  ],
+  "definition_of_done_checklist": {
+    "pTooltip_removed": true,
+    "mcs_interactive_tooltip_wraps_icon": true,
+    "trigger_attribute_added": true,
+    "content_with_mcs_person_id_link_added": true,
+    "data_test_ids_match_locators": {
+      "tp-receipted-tooltip-container": true,
+      "tp-receipted-tooltip-trigger": true,
+      "tp-receipted-tooltip-content": true,
+      "tp-receipted-person-id-link": true
+    },
+    "component_has_receiptedBy_and_receiptedOnUtc": true
+  },
+  "verification": {
+    "lint_passed": true,
+    "build_status": "Pre-existing unrelated TypeScript errors in test helpers and @mcs/quarterly-url dependency; lint passed successfully for the modified component"
+  },
+  "dependencies_verified": [
+    "UOW-002 (locators) - COMPLETED",
+    "UOW-007 (imports) - COMPLETED - InteractiveTooltipComponent and PersonIdLinkComponent already imported"
+  ]
+}

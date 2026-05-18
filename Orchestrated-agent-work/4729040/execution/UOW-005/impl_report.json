@@ -1,0 +1,37 @@
+{
+  "uow_id": "UOW-005",
+  "status": "complete",
+  "completed_at": "2025-07-17T16:30:00Z",
+  "files_created": [],
+  "files_modified": [
+    "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.ts",
+    "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.html"
+  ],
+  "definition_of_done_checklist": [
+    {
+      "item": "PersonIdLinkComponent imported in note.component.ts",
+      "status": "complete",
+      "details": "Added import from '@mcs/shared/components' and included in component imports array"
+    },
+    {
+      "item": "Actor field displays as mcs-person-id-link instead of plain text",
+      "status": "complete",
+      "details": "Replaced {{ note()?.actor }} with <mcs-person-id-link [personId]=\"note()?.actor ?? ''\" />"
+    },
+    {
+      "item": "Data-test-id='note-actor-link' attribute present",
+      "status": "complete",
+      "details": "Added wrapper span with data-test-id='note-actor-link' around the mcs-person-id-link component"
+    },
+    {
+      "item": "Existing layout/styles maintained",
+      "status": "complete",
+      "details": "Preserved existing note-actor span with class and data-test-id, only modified inner content"
+    },
+    {
+      "item": "Component compiles without errors",
+      "status": "complete",
+      "details": "Code follows Angular 19+ patterns with signals and correct import paths"
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "change_id": "4729040",
+  "generated_at": "2026-01-28T17:55:00Z",
+  "assignments": [
+    {
+      "assignment_id": "ASSIGN-001",
+      "uow_id": "UOW-001",
+      "agent": "software_engineer",
+      "model": "claude-opus-4.5",
+      "priority": 1,
+      "execution_group": 1,
+      "status": "pending",
+      "dependencies_met": true,
+      "context": {
+        "uow_title": "Implement Person ID Link Component",
+        "uow_description": "Create the mcs-person-id-link standalone component in libs/shared/ui/components that renders a person ID as a clickable hyperlink opening quarterly.mayo.edu in a new tab. Component accepts personId input signal and constructs the quarterly URL.",
+        "definition_of_done": [
+          "Component created with input signal for personId",
+          "Computed signal constructs URL: https://quarterly.mayo.edu/directoryui/personDetails/{personId}",
+          "Anchor tag has target='_blank' and rel='noopener noreferrer'",
+          "Component has data-test-id='person-id-link' attribute",
+          "Component exported from libs/shared/ui/components/src/index.ts",
+          "Component uses ChangeDetectionStrategy.OnPush"
+        ],
+        "files_to_read": [
+          "libs/shared/ui/components/src/index.ts"
+        ],
+        "files_to_create": [
+          "libs/shared/ui/components/src/lib/person-id-link/person-id-link.component.ts",
+          "libs/shared/ui/components/src/lib/person-id-link/person-id-link.component.html"
+        ],
+        "files_to_modify": [
+          "libs/shared/ui/components/src/index.ts"
+        ]
+      }
+    },
+    {
+      "assignment_id": "ASSIGN-002",
+      "uow_id": "UOW-002",
+      "agent": "unit_test_writer",
+      "model": "claude-opus-4.5",
+      "priority": 2,
+      "execution_group": 2,
+      "status": "pending",
+      "dependencies_met": false,
+      "context": {
+        "uow_title": "Write Person ID Link Component Tests",
+        "uow_description": "Create Cypress component tests for mcs-person-id-link verifying the link href, target attribute, and displayed text.",
+        "definition_of_done": [
+          "Test verifies personId is displayed as link text",
+          "Test verifies href contains correct quarterly URL with personId",
+          "Test verifies target='_blank' attribute is present",
+          "Test verifies rel='noopener noreferrer' attribute is present",
+          "All tests pass with npx nx run-many --target=component-test"
+        ],
+        "files_to_read": [
+          "libs/shared/ui/components/src/lib/person-id-link/person-id-link.component.ts",
+          "libs/shared/ui/components/src/lib/person-id-link/person-id-link.component.html"
+        ],
+        "files_to_create": [
+          "libs/shared/ui/components/src/lib/person-id-link/person-id-link.component.cy.ts"
+        ],
+        "files_to_modify": []
+      }
+    },
+    {
+      "assignment_id": "ASSIGN-003",
+      "uow_id": "UOW-003",
+      "agent": "software_engineer",
+      "model": "claude-opus-4.5",
+      "priority": 1,
+      "execution_group": 1,
+      "status": "pending",
+      "dependencies_met": true,
+      "context": {
+        "uow_title": "Implement Interactive Tooltip Component",
+        "uow_description": "Create the mcs-interactive-tooltip standalone component that stays open when user hovers over tooltip content. Uses ng-content for trigger and tooltip content projection with mouseenter/mouseleave with delay.",
+        "definition_of_done": [
+          "Component shows tooltip on mouseenter of trigger",
+          "Tooltip remains visible when mouse moves to tooltip content",
+          "Tooltip hides after delay (300-500ms) when mouse leaves both trigger and tooltip",
+          "Component uses signal-based state management",
+          "Component uses ChangeDetectionStrategy.OnPush",
+          "Component exported from index.ts",
+          "Data-test-id attributes present for trigger and tooltip content"
+        ],
+        "files_to_read": [
+          "libs/shared/ui/components/src/index.ts",
+          "libs/shared/ui/design-system/src/lib/overlays/tooltip-default.stories.ts"
+        ],
+        "files_to_create": [
+          "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.ts",
+          "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.html",
+          "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.scss"
+        ],
+        "files_to_modify": [
+          "libs/shared/ui/components/src/index.ts"
+        ]
+      }
+    },
+    {
+      "assignment_id": "ASSIGN-004",
+      "uow_id": "UOW-004",
+      "agent": "unit_test_writer",
+      "model": "claude-opus-4.5",
+      "priority": 2,
+      "execution_group": 2,
+      "status": "pending",
+      "dependencies_met": false,
+      "context": {
+        "uow_title": "Write Interactive Tooltip Component Tests",
+        "uow_description": "Create Cypress component tests for mcs-interactive-tooltip verifying hover-to-stay behavior and proper show/hide timing.",
+        "definition_of_done": [
+          "Test verifies tooltip appears on trigger hover",
+          "Test verifies tooltip stays open when mouse moves to tooltip content",
+          "Test verifies tooltip closes after delay when mouse leaves",
+          "Test verifies projected content is displayed correctly",
+          "All tests pass"
+        ],
+        "files_to_read": [
+          "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.ts",
+          "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.html"
+        ],
+        "files_to_create": [
+          "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.cy.ts"
+        ],
+        "files_to_modify": []
+      }
+    },
+    {
+      "assignment_id": "ASSIGN-005",
+      "uow_id": "UOW-005",
+      "agent": "software_engineer",
+      "model": "claude-opus-4.5",
+      "priority": 2,
+      "execution_group": 2,
+      "status": "pending",
+      "dependencies_met": false,
+      "context": {
+        "uow_title": "Update Notes Component with Person ID Link",
+        "uow_description": "Modify note.component to render the actor field as a clickable hyperlink using mcs-person-id-link component. Replace plain text {{ note()?.actor }} with the link component.",
+        "definition_of_done": [
+          "PersonIdLinkComponent imported in note.component.ts",
+          "Actor field displays as mcs-person-id-link instead of plain text",
+          "Data-test-id='note-actor-link' attribute present",
+          "Existing layout/styles maintained",
+          "Component compiles without errors"
+        ],
+        "files_to_read": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.ts",
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.html"
+        ],
+        "files_to_create": [],
+        "files_to_modify": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.ts",
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.html"
+        ]
+      }
+    },
+    {
+      "assignment_id": "ASSIGN-006",
+      "uow_id": "UOW-006",
+      "agent": "unit_test_writer",
+      "model": "claude-opus-4.5",
+      "priority": 3,
+      "execution_group": 3,
+      "status": "pending",
+      "dependencies_met": false,
+      "context": {
+        "uow_title": "Update Notes Component Tests",
+        "uow_description": "Update or add Cypress component tests in note.component.cy.ts to verify the actor field renders as a clickable quarterly link.",
+        "definition_of_done": [
+          "Test verifies actor displays as a link",
+          "Test verifies link href contains quarterly URL with actor ID",
+          "Test verifies link opens in new tab (target='_blank')",
+          "All existing tests still pass",
+          "New tests pass"
+        ],
+        "files_to_read": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.cy.ts",
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.ts"
+        ],
+        "files_to_create": [],
+        "files_to_modify": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.cy.ts"
+        ]
+      }
+    },
+    {
+      "assignment_id": "ASSIGN-007",
+      "uow_id": "UOW-007",
+      "agent": "software_engineer",
+      "model": "claude-opus-4.5",
+      "priority": 3,
+      "execution_group": 3,
+      "status": "pending",
+      "dependencies_met": false,
+      "context": {
+        "uow_title": "Update Receipted Tooltip with Person ID Link",
+        "uow_description": "Modify test-pill-common.component to use mcs-interactive-tooltip and mcs-person-id-link for the receipted tooltip. Replace pTooltip directive with interactive tooltip containing clickable person ID link.",
+        "definition_of_done": [
+          "InteractiveTooltipComponent and PersonIdLinkComponent imported",
+          "pTooltip for receipted replaced with mcs-interactive-tooltip",
+          "receiptedBy displays as mcs-person-id-link within tooltip",
+          "Tooltip format: '{personIdLink} on {formatted date}'",
+          "Data-test-id attributes present for testing",
+          "Component compiles without errors"
+        ],
+        "files_to_read": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts",
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html",
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.ts"
+        ],
+        "files_to_create": [],
+        "files_to_modify": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts",
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html"
+        ]
+      }
+    },
+    {
+      "assignment_id": "ASSIGN-008",
+      "uow_id": "UOW-008",
+      "agent": "unit_test_writer",
+      "model": "claude-opus-4.5",
+      "priority": 4,
+      "execution_group": 4,
+      "status": "pending",
+      "dependencies_met": false,
+      "context": {
+        "uow_title": "Write Receipted Tooltip Tests",
+        "uow_description": "Create or update Cypress component tests for test-pill-common to verify receipted tooltip integration with interactive tooltip and person ID link.",
+        "definition_of_done": [
+          "Test verifies receipted tooltip stays open on hover",
+          "Test verifies receiptedBy displays as clickable link",
+          "Test verifies link href contains quarterly URL",
+          "Test verifies tooltip content includes date",
+          "All tests pass"
+        ],
+        "files_to_read": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component_notDefaults_receipted.cy.ts",
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts"
+        ],
+        "files_to_create": [],
+        "files_to_modify": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component_notDefaults_receipted.cy.ts"
+        ]
+      }
+    },
+    {
+      "assignment_id": "ASSIGN-009",
+      "uow_id": "UOW-009",
+      "agent": "software_engineer",
+      "model": "claude-opus-4.5",
+      "priority": 3,
+      "execution_group": 3,
+      "status": "pending",
+      "dependencies_met": false,
+      "context": {
+        "uow_title": "Update Cancel Tooltip with Person ID Link",
+        "uow_description": "Modify test-pill.component to use mcs-interactive-tooltip and mcs-person-id-link for the cancel tooltip. Replace pTooltip with interactive tooltip showing 'Canceled by: {personIdLink} on {date}. Reason: {reason}'.",
+        "definition_of_done": [
+          "InteractiveTooltipComponent and PersonIdLinkComponent imported",
+          "pTooltip for cancel replaced with mcs-interactive-tooltip",
+          "canceledBy displays as mcs-person-id-link within tooltip",
+          "Tooltip format: 'Canceled by: {personIdLink} on {date}. Reason: {reason}'",
+          "Data-test-id attributes present for testing",
+          "Component compiles without errors"
+        ],
+        "files_to_read": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.ts",
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.html"
+        ],
+        "files_to_create": [],
+        "files_to_modify": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.ts",
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.html"
+        ]
+      }
+    },
+    {
+      "assignment_id": "ASSIGN-010",
+      "uow_id": "UOW-010",
+      "agent": "unit_test_writer",
+      "model": "claude-opus-4.5",
+      "priority": 4,
+      "execution_group": 4,
+      "status": "pending",
+      "dependencies_met": false,
+      "context": {
+        "uow_title": "Write Cancel Tooltip Tests",
+        "uow_description": "Create or update Cypress component tests for test-pill to verify cancel tooltip integration with interactive tooltip and person ID link.",
+        "definition_of_done": [
+          "Test verifies cancel tooltip stays open on hover",
+          "Test verifies canceledBy displays as clickable link",
+          "Test verifies link href contains quarterly URL",
+          "Test verifies tooltip content includes date and reason",
+          "All tests pass"
+        ],
+        "files_to_read": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.cy.ts",
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.ts"
+        ],
+        "files_to_create": [],
+        "files_to_modify": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.cy.ts"
+        ]
+      }
+    }
+  ],
+  "execution_order": [
+    "ASSIGN-001",
+    "ASSIGN-003",
+    "ASSIGN-002",
+    "ASSIGN-004",
+    "ASSIGN-005",
+    "ASSIGN-006",
+    "ASSIGN-007",
+    "ASSIGN-009",
+    "ASSIGN-008",
+    "ASSIGN-010"
+  ],
+  "execution_groups": {
+    "1": ["ASSIGN-001", "ASSIGN-003"],
+    "2": ["ASSIGN-002", "ASSIGN-004", "ASSIGN-005"],
+    "3": ["ASSIGN-006", "ASSIGN-007", "ASSIGN-009"],
+    "4": ["ASSIGN-008", "ASSIGN-010"]
+  }
+}

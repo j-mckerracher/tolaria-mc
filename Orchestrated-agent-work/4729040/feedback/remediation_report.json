@@ -1,0 +1,65 @@
+{
+  "changeId": "4729040",
+  "remediationDate": "2025-01-17T00:00:00Z",
+  "issues": [
+    {
+      "issueId": "REM-002",
+      "title": "Tooltip Styling Doesn't Match PrimeNG pTooltip",
+      "status": "FIXED",
+      "description": "The mcs-interactive-tooltip styling did not match the standard PrimeNG pTooltip styling. The tooltip had incorrect background color, padding, border-radius, and z-index.",
+      "rootCause": "The tooltip SCSS used CSS variables with fallbacks that didn't match PrimeNG's exact styling. The z-index was also potentially too low for some layered contexts.",
+      "fix": {
+        "file": "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.scss",
+        "changes": [
+          "Changed z-index from 1000 to 1100",
+          "Changed padding from 8px 12px to 0.75rem 1rem",
+          "Changed background-color from var(--surface-800, #333) to #323232",
+          "Changed color from var(--surface-0, #fff) to #fff",
+          "Changed border-radius from 4px to 6px"
+        ]
+      },
+      "verification": "Lint passed for components library"
+    },
+    {
+      "issueId": "REM-003",
+      "title": "Notes Person ID Link Not Working",
+      "status": "FIXED",
+      "description": "The person ID in order notes was not clickable. Users reported the actor name was plain text, not a link.",
+      "rootCause": "There are TWO separate note components: 1) The shared mcs-note component in libs/shared/ui/components which already has PersonIdLinkComponent, and 2) The lib-note component in libs/pearls/specimen-accessioning/ui/orders-ui which is used by order-notes. The orders-ui version was missing the PersonIdLinkComponent - it was just displaying the actor as plain text {{ note()?.actor }}.",
+      "fix": {
+        "files": [
+          {
+            "file": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.ts",
+            "changes": [
+              "Added import for PersonIdLinkComponent from @mcs/shared/components",
+              "Added PersonIdLinkComponent to imports array"
+            ]
+          },
+          {
+            "file": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.html",
+            "changes": [
+              "Replaced plain text {{ note()?.actor }} with mcs-person-id-link component",
+              "Added @if conditional to only render when actor exists",
+              "Added data-test-id='note-actor-link' for testing"
+            ]
+          }
+        ]
+      },
+      "verification": "Lint and unit tests passed for specimen-accessioning-orders-ui"
+    }
+  ],
+  "testResults": {
+    "linting": {
+      "components": "PASSED",
+      "specimen-accessioning-orders-ui": "PASSED"
+    },
+    "unitTests": {
+      "note.component.spec.ts": "PASSED (4 tests)"
+    }
+  },
+  "filesModified": [
+    "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.scss",
+    "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.ts",
+    "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.html"
+  ]
+}

@@ -1,0 +1,16 @@
+name: Open Work Loops
+icon: circle-dot
+color: red
+sort: "modified:desc"
+filters:
+  any:
+    - field: status
+      op: equals
+      value: Needs Review
+    - field: outcome
+      op: any_of
+      value:
+        - Partial
+        - Blocked
+        - Error
+

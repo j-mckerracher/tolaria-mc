@@ -1,0 +1,52 @@
+{
+  "change_id": "4729040",
+  "title": "Person ID is a hyperlink in Tool tips",
+  "description": "As a user I want to be able to look up a person in the quarterly using their person ID",
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "description": "The tool tip stays open if I hover over it",
+      "testable": true,
+      "notes": "Requires hover state management to keep tooltip open"
+    },
+    {
+      "id": "AC2",
+      "description": "Display the person ID as a clickable link",
+      "testable": true,
+      "notes": null
+    },
+    {
+      "id": "AC3",
+      "description": "Clicking the link opens a new tab with the quarterly page for that person",
+      "testable": true,
+      "notes": "URL pattern: https://quarterly.mayo.edu/directoryui/personDetails/{personID}"
+    },
+    {
+      "id": "AC4",
+      "description": "Person ID is clickable in Cancelled by field",
+      "testable": true,
+      "notes": null
+    },
+    {
+      "id": "AC5",
+      "description": "Person ID is clickable in Notes field",
+      "testable": true,
+      "notes": null
+    },
+    {
+      "id": "AC6",
+      "description": "Person ID is clickable in Receipted field",
+      "testable": true,
+      "notes": null
+    }
+  ],
+  "examples": [
+    {
+      "description": "Quarterly person page URL pattern",
+      "value": "https://quarterly.mayo.edu/directoryui/personDetails/{personID}"
+    }
+  ],
+  "constraints": [],
+  "non_functional_requirements": [],
+  "raw_input": "AC - The tool tip stays open if I hover over it\nAC - Display the person ID as a clickable link\nAC - Clicking the link opens a new tab with the quarterly page for that person\nAC - Person ID is clickable in Cancelled by\nAC - Person ID is clickable in Notes\nAC - Person ID is clickable in Receipted"
+}

@@ -1,0 +1,44 @@
+{
+  "uow_id": "UOW-013",
+  "title": "Write Notes Component Person ID Link Tests",
+  "status": "completed",
+  "type": "test-first",
+  "exit_criteria_met": true,
+  "summary": "Created Cypress component tests for note component to verify actor displays as clickable person ID link. Tests are in TDD red phase - all 5 new tests fail as expected since current implementation uses plain text span.",
+  "changes": [
+    {
+      "file": "libs/shared/ui/components/src/testing/components.locators.ts",
+      "description": "Added noteActorLink locator for the person-id-link inside note-actor element"
+    },
+    {
+      "file": "libs/shared/ui/components/src/lib/notes/notes-container/note/note.component.test-harness.ts",
+      "description": "Added getNoteActorLink method and 5 new assertion methods for actor link testing: shouldHaveActorAsLink, shouldHaveActorLinkText, shouldHaveActorLinkHref, shouldHaveActorLinkTargetBlank, shouldHaveActorLinkRelNoopenerNoreferrer"
+    },
+    {
+      "file": "libs/shared/ui/components/src/lib/notes/notes-container/note/note.component.cy.ts",
+      "description": "Added 5 new test cases in 'actor as person ID link' describe block to verify: actor displays as link, link has correct text, link has correct href, link has target=_blank, link has rel=noopener noreferrer"
+    }
+  ],
+  "test_results": {
+    "total": 8,
+    "passed": 3,
+    "failed": 5,
+    "failing_tests": [
+      "should display actor as a clickable link",
+      "should display actor text in the link",
+      "should have correct href to quarterly person details",
+      "should open link in new tab with target=\"_blank\"",
+      "should have rel=\"noopener noreferrer\" for security"
+    ],
+    "failure_reason": "Expected behavior - tests fail because current implementation uses <span class=\"note-actor\"> with plain text instead of mcs-person-id-link component"
+  },
+  "expected_implementation": {
+    "current_template_line": "<span class=\"note-actor\" data-test-id=\"note-actor\">{{ note()?.actor }}</span>",
+    "expected_replacement": "<span class=\"note-actor\" data-test-id=\"note-actor\"><mcs-person-id-link [personId]=\"note()?.actor\" /></span>"
+  },
+  "notes": [
+    "Pre-existing TypeScript errors in test file (extra index argument passed to harness methods) - not related to this change and not breaking tests",
+    "Test harness follows same pattern as person-id-link.component.test-harness.ts",
+    "Tests use the QuarterlyUrlService URL pattern: https://quarterly.mayo.edu/directoryui/personDetails/{personId}"
+  ]
+}

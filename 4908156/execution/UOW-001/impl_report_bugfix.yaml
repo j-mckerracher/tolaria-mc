@@ -1,0 +1,47 @@
+uow_id: 'UOW-001'
+status: 'complete'
+implementation_summary: >
+  Fixed pagination offset bug in TriageWorklistService._first linkedSignal.
+  The computation used `this.pageNumber() * this.pageSize()` but pageNumber
+  is 1-based (initialised to 1), so page 1 produced offset 5 instead of 0.
+  Changed to `(this.pageNumber() - 1) * this.pageSize()` so that
+  page 1 → first=0, page 2 → first=5, etc.
+
+files_modified:
+  - path: 'libs/shared/data-access/orders-data-access/src/lib/services/triage-worklist.service.ts'
+    change_type: 'modified'
+    change_summary: >
+      Line 102: changed `this.pageNumber() * this.pageSize()`
+      to `(this.pageNumber() - 1) * this.pageSize()` in the
+      _first linkedSignal computation.
+
+definition_of_done_status:
+  'Fix _first offset formula':
+    {
+      'met': true,
+      'evidence': 'Line 102 now reads (this.pageNumber() - 1) * this.pageSize() || 0'
+    }
+  'Lint passes':
+    {
+      'met': true,
+      'evidence': 'nx lint orders-data-access — All files pass linting'
+    }
+  'Tests pass':
+    {
+      'met': true,
+      'evidence': 'nx test orders-data-access — 108 passed, 9/9 suites, 0 failures'
+    }
+  'No unrelated changes': { 'met': true, 'evidence': 'Single-line change only' }
+
+commands_executed:
+  - command: 'npx nx lint orders-data-access'
+    result: 'pass'
+    output_summary: 'All files pass linting'
+  - command: 'npx nx test orders-data-access'
+    result: 'pass'
+    output_summary: '9 suites, 108 tests passed in 21s'
+
+risks_identified: []
+notes: >
+  Straightforward 1-line arithmetic fix. The fallback `|| 0` is retained
+  so that a zero result (page 1, any page size) still resolves correctly.

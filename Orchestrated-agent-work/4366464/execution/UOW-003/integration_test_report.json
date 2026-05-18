@@ -1,0 +1,38 @@
+{
+  "uow_id": "UOW-003",
+  "title": "Write component tests for disabled button behavior",
+  "status": "complete",
+  "completed_at": "2026-01-30T21:18:00Z",
+  "files_modified": [
+    {
+      "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/spec-acc-footer/spec-acc-footer.component.cy.ts",
+      "changes": [
+        "Added hasNoTests signal to test control signals",
+        "Added hasNoTests to mockOrdersStore",
+        "Added 'hasNoTests disabled state' describe block with 6 test cases"
+      ],
+      "lines_added": 75,
+      "lines_removed": 0
+    }
+  ],
+  "definition_of_done_verification": {
+    "DOD-009": {
+      "status": "pass",
+      "verification": "Test 'should disable Notes button when no tests are on the order' passes"
+    },
+    "DOD-010": {
+      "status": "pass",
+      "verification": "Test 'should disable History button when no tests are on the order' passes"
+    },
+    "DOD-011": {
+      "status": "pass",
+      "verification": "Tests for buttons enabled when tests exist and state transition tests pass"
+    }
+  },
+  "test_execution": {
+    "command": "npx nx component-test specimen-accessioning-orders-ui --spec='**/spec-acc-footer.component.cy.ts'",
+    "result": "31 passing, 0 failing",
+    "status": "pass",
+    "new_tests_added": 6
+  }
+}

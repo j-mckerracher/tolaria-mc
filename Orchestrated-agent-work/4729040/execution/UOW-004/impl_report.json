@@ -1,0 +1,89 @@
+{
+  "uow_id": "UOW-004",
+  "title": "Integrate Person ID Link in Receipted Tooltip",
+  "status": "completed",
+  "summary": "Successfully replaced pTooltip directive with interactive tooltip for receipted info and rendered receiptedBy as a clickable person link.",
+  "files_modified": [
+    {
+      "path": "libs/pearls/specimen-accessioning/common/src/testing/locators/test-pill.locators.ts",
+      "changes": "Added receipted tooltip locators: testPillReceiptedTooltipContainer, testPillReceiptedTooltipTrigger, testPillReceiptedTooltipContent, testPillReceiptedPersonIdLink"
+    },
+    {
+      "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts",
+      "changes": "Added imports for InteractiveTooltipComponent, PersonIdLinkComponent, DatePipe. Added computed signals: receiptedBy() and receiptedOnFormatted()"
+    },
+    {
+      "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html",
+      "changes": "Replaced pTooltip directive with mcs-interactive-tooltip component. Added mcs-person-id-link for receiptedBy. Tooltip content now shows '{link} on {date}' format"
+    },
+    {
+      "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.cy.ts",
+      "changes": "Updated receipted tooltip test to use new interactive tooltip locators instead of pToolTip"
+    }
+  ],
+  "files_created": [
+    {
+      "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-receipted-tooltip.test-harness.ts",
+      "description": "Test harness for receipted tooltip with methods for triggering hover, checking visibility, and asserting content"
+    },
+    {
+      "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component_receiptedTooltip.cy.ts",
+      "description": "Cypress component tests for receipted tooltip behavior including visibility, hover interactions, and link functionality"
+    }
+  ],
+  "definition_of_done_checklist": [
+    {
+      "item": "Receipted locators added to test-pill.locators.ts",
+      "status": "done"
+    },
+    {
+      "item": "Test harness created for receipted tooltip",
+      "status": "done"
+    },
+    {
+      "item": "test-pill-common.component imports InteractiveTooltipComponent and PersonIdLinkComponent",
+      "status": "done"
+    },
+    {
+      "item": "Receipted tooltip uses mcs-interactive-tooltip instead of pTooltip",
+      "status": "done"
+    },
+    {
+      "item": "receiptedBy person ID renders as mcs-person-id-link",
+      "status": "done"
+    },
+    {
+      "item": "Tooltip content shows: '{link} on {date}'",
+      "status": "done"
+    },
+    {
+      "item": "Tooltip stays open on hover",
+      "status": "done"
+    },
+    {
+      "item": "Cypress tests verify tooltip behavior and link functionality",
+      "status": "done"
+    },
+    {
+      "item": "All existing test-pill-common tests continue to pass",
+      "status": "done"
+    }
+  ],
+  "test_results": {
+    "test-pill-common.component_defaults_notReceipted.cy.ts": "8/8 passed",
+    "test-pill-common.component_notDefaults_receipted.cy.ts": "5/5 passed",
+    "test-pill-common.component_receiptedTooltip.cy.ts": "9/9 passed",
+    "test-pill.component.cy.ts": "70/74 passed (4 skipped)"
+  },
+  "implementation_notes": [
+    "Used existing InteractiveTooltipComponent and PersonIdLinkComponent from @mcs/shared/components",
+    "Added computed signals receiptedBy() and receiptedOnFormatted() to access test data",
+    "Interactive tooltip uses position='left' to match original pTooltip positioning",
+    "Person ID link opens in new tab with proper security attributes (target='_blank', rel='noopener noreferrer')",
+    "Formatted date uses toLocaleString() for user-friendly display"
+  ],
+  "dependencies_used": [
+    "UOW-001: PersonIdLinkComponent",
+    "UOW-002: InteractiveTooltipComponent"
+  ]
+}

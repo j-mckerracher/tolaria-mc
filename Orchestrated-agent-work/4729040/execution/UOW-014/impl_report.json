@@ -1,0 +1,42 @@
+{
+  "uow_id": "UOW-014",
+  "title": "Implement Notes Component with Person ID Link",
+  "status": "completed",
+  "timestamp": "2026-01-27T11:48:30Z",
+  "changes": {
+    "files_modified": [
+      {
+        "path": "libs/shared/ui/components/src/lib/notes/notes-container/note/note.component.ts",
+        "changes": [
+          "Added import for PersonIdLinkComponent from '../../../person-id-link/person-id-link.component'",
+          "Added PersonIdLinkComponent to component imports array"
+        ]
+      },
+      {
+        "path": "libs/shared/ui/components/src/lib/notes/notes-container/note/note.component.html",
+        "changes": [
+          "Replaced plain text '{{ note()?.actor }}' with <mcs-person-id-link> component",
+          "Added data-test-id='note-actor-link' attribute to the person-id-link component",
+          "Preserved existing note-actor class wrapper for CSS styling"
+        ]
+      }
+    ]
+  },
+  "test_results": {
+    "command": "npx cypress run --component --spec '**/note.component.cy.ts' --browser electron --project libs/shared/ui/components",
+    "passed": 8,
+    "failed": 0,
+    "tests": [
+      "should display the note text",
+      "should display the note date",
+      "should display the note actor",
+      "actor as person ID link > should display actor as a clickable link",
+      "actor as person ID link > should display actor text in the link",
+      "actor as person ID link > should have correct href to quarterly person details",
+      "actor as person ID link > should open link in new tab with target=\"_blank\"",
+      "actor as person ID link > should have rel=\"noopener noreferrer\" for security"
+    ]
+  },
+  "exit_criteria_met": true,
+  "notes": "All Cypress tests pass for note actor link. The implementation replaces the plain text actor display with the PersonIdLinkComponent while preserving the existing CSS styling through the note-actor class wrapper."
+}

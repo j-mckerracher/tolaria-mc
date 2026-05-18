@@ -1,0 +1,90 @@
+change_id: "WI-4826558"
+title: "Show Multiple in Specimen Attribute and Triage Resolution"
+description: |
+  As a user, I need the indicator for Specimen Attribute and Triage Resolution
+  to reflect the fact there are multiple settings for multiple specimens.
+acceptance_criteria:
+  - id: "AC1"
+    description: >
+      The Specimen Attribute shows "Multiple" if there are different selections.
+      "Different selection" means there is > 1 specimen for a test AND there is > 1
+      kind of Specimen Attribute used among the test's specimens.
+    testable: true
+    notes: >
+      CORRECTION from prior attempt: This is NOT about the dropdown having multiple items selected.
+      This is about comparing specimen attribute values ACROSS specimens for the same test.
+      If specimens have different Specimen Attribute values, show "Multiple".
+  - id: "AC2"
+    description: >
+      The Triage Resolution attribute shows "Multiple" if there are different selections.
+      "Different selection" means there is > 1 specimen for a test AND there is > 1
+      kind of Triage Resolution used among the test's specimens.
+    testable: true
+    notes: >
+      CORRECTION from prior attempt: The field is "Triage Resolution" NOT "Triage Reason".
+      These are different fields. Triage Resolution must be targeted specifically.
+  - id: "AC3"
+    description: >
+      The word "Multiple" is bold and the yellow highlight box is around it.
+    testable: true
+    notes: >
+      The existing pattern uses .non-preferred CSS class with gold border (#c08800)
+      and bold font (MayoClinicSans-Bold). Same styling should apply here.
+examples: []
+constraints:
+  - >
+    PRIOR ATTEMPT LESSON: The previous implementation incorrectly interpreted ACs.
+    It treated "different selections" as meaning the dropdown itself had multiple items
+    selected. The CORRECT interpretation is: compare values ACROSS specimens for the same
+    test — if specimens differ in their attribute value, show "Multiple".
+  - >
+    PRIOR ATTEMPT LESSON: The previous implementation modified "Triage Reason" (triageReasons)
+    instead of "Triage Resolution" (triageResolution). These are DIFFERENT fields.
+    Only "Triage Resolution" is in scope for this story.
+  - >
+    The word must be "Multiple" — not "VARIES" or any other term.
+  - >
+    The "Multiple" indicator only applies to parent test pills (isParentTestPill=true).
+    Child pills always show their individual specimen values.
+non_functional_requirements: []
+raw_input: |
+  As a user, I need the indicator for Specimen Attribute and Triage Reason to reflect the fact
+  there are multiple settings for multiple specimens.
+
+  AC1 - The Specimen Attribute shows Multiple if there are different selection.
+  "different selection" means there is > 1 specimen for a test AND there is > 1
+  kind of Specimen Attribute used among the test's specimens.
+
+  AC2 - The Triage Resolution attribute shows Multiple if there are different selections.
+  "different selection" means there is > 1 specimen for a test AND there is > 1
+  kind of Triage Resolution used among the test's specimens.
+
+  AC3 - The word Multiple is bold and the yellow highlight box is around it
+ado_provenance:
+  work_item_id: 4826558
+  organization: "https://dev.azure.com/mclm"
+  project: "Mayo Collaborative Services"
+  fields_auto_filled:
+    - field: "story.title"
+      ado_source: "System.Title"
+    - field: "story.description"
+      ado_source: "System.Description"
+    - field: "story.acceptance_criteria_raw"
+      ado_source: "System.Description (ACs embedded with 'AC -' prefix; no separate AcceptanceCriteria field)"
+planning_docs: []
+metacognitive_context:
+  decision_rationale: >
+    ACs extracted from Description field (no separate AcceptanceCriteria field on work item).
+    User explicitly corrected two misinterpretations from the prior attempt:
+    (1) "different selections" means different values across specimens, not multiple selections
+    in a single dropdown, and (2) the field is Triage Resolution, not Triage Reason.
+  alternatives_discarded:
+    - approach: "Reuse prior attempt's AC interpretation"
+      reason_rejected: "User confirmed it was incorrect — dropdown selection count vs cross-specimen comparison"
+    - approach: "Target triageReasons field as in prior attempt"
+      reason_rejected: "User confirmed the correct field is triageResolution, not triageReasons"
+  knowledge_gaps:
+    - "Exact component/template location for Specimen Attribute and Triage Resolution dropdowns"
+    - "Current data flow: how specimen attribute values and triage resolution values are accessed in parent test pills"
+    - "Whether existing hasMultiple() middleware already handles these fields or needs extension"
+  tool_anomalies: []

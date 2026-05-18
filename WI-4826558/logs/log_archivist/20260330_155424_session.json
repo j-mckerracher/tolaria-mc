@@ -1,0 +1,73 @@
+{
+  "log_type": "obsidian_log_archivist",
+  "timestamp": "2026-03-30T15:54:24Z",
+  "change_id": "WI-4826558",
+  "iteration": 1,
+  "session_summary": "Successfully archived all WI-4826558 workflow artifacts into Obsidian vault. Ran generate-obsidian-archive.py to produce 10 base files, then manually remediated QA Report (was empty — script missed qa_status field), enriched MOC with Started At, commit, branch, AC coverage table, test results table, and fixed Task-Assigner-Logs → Assignment-Logs wikilink. Fixed duplicate evaluator entry in UOW-001.",
+  "input_artifacts": [
+    "WI-4826558/intake/story.yaml",
+    "WI-4826558/intake/config.yaml",
+    "WI-4826558/intake/constraints.md",
+    "WI-4826558/planning/tasks.yaml",
+    "WI-4826558/planning/assignments.json",
+    "WI-4826558/planning/eval_tasks_1.json",
+    "WI-4826558/execution/UOW-001/impl_report.yaml",
+    "WI-4826558/execution/UOW-001/eval_impl_1.json",
+    "WI-4826558/execution/UOW-002/impl_report.yaml",
+    "WI-4826558/execution/UOW-002/eval_impl_1.json",
+    "WI-4826558/qa/qa_report.yaml",
+    "WI-4826558/summary/final_summary.md",
+    "WI-4826558/logs/orchestrator/*.json",
+    "WI-4826558/logs/task_generator/*.json",
+    "WI-4826558/logs/task_plan_evaluator/*.json",
+    "WI-4826558/logs/assignment/*.json",
+    "WI-4826558/logs/qa/*.json",
+    "WI-4826558/logs/reference_librarian/*.json"
+  ],
+  "output_artifacts": [
+    "Workflows/WI-4826558/WI-4826558-MOC.md",
+    "Workflows/WI-4826558/WI-4826558-UOW-001-Execution.md",
+    "Workflows/WI-4826558/WI-4826558-UOW-002-Execution.md",
+    "Workflows/WI-4826558/WI-4826558-QA-Report.md",
+    "Workflows/WI-4826558/WI-4826558-Task-Generator-Logs.md",
+    "Workflows/WI-4826558/WI-4826558-Task-Plan-Evaluator-Logs.md",
+    "Workflows/WI-4826558/WI-4826558-Assignment-Logs.md",
+    "Workflows/WI-4826558/WI-4826558-Orchestrator-Logs.md",
+    "Workflows/WI-4826558/WI-4826558-Reference-Librarian-Logs.md",
+    "Workflows/WI-4826558/WI-4826558-Qa-Logs.md"
+  ],
+  "decisions_made": [
+    {
+      "decision": "Used generate-obsidian-archive.py as primary transformation, then manually remediated",
+      "rationale": "Script produced correct structure but failed to render QA report content (qa_status field not recognized as result indicator) and produced duplicate evaluator entry in UOW-001"
+    },
+    {
+      "decision": "Rebuilt QA Report from scratch with full AC validation, test tables, edge case analysis, and release notes",
+      "rationale": "Script rendered QA Report as empty (N/A). All source content was in qa_report.yaml which was fully read during artifact ingestion."
+    },
+    {
+      "decision": "Fixed MOC to link [[WI-4826558-Assignment-Logs]] not [[WI-4826558-Task-Assigner-Logs]]",
+      "rationale": "Script names the generated file Assignment-Logs.md (from log directory name 'assignment') but MOC template used 'Task-Assigner-Logs'. Fixed to match actual generated file."
+    },
+    {
+      "decision": "Enriched MOC with Started At, commit, branch, AC table, test results table",
+      "rationale": "Script omitted these fields even though they were present in config.yaml and summary/final_summary.md. High-value Obsidian navigability improvement."
+    }
+  ],
+  "issues_encountered": [
+    {
+      "issue": "generate-obsidian-archive.py did not render qa_report.yaml content",
+      "root_cause": "Script looks for a 'result' or 'status' key at root of QA YAML; file uses 'qa_status'. Script fell through to N/A.",
+      "resolution": "Manually rebuilt QA Report from source content."
+    },
+    {
+      "issue": "UOW-001 showed duplicate Attempt 1 and Attempt 2 evaluator entries",
+      "root_cause": "Only one eval_impl_1.json file exists; script appears to have iterated twice. Likely a glob pattern issue.",
+      "resolution": "Removed duplicate entry, kept single Attempt 1."
+    }
+  ],
+  "vault_root": "/Users/mckerracher.joshua/Library/CloudStorage/OneDrive-MayoClinic/main/Workflows/WI-4826558",
+  "files_created": 10,
+  "files_patched": 4,
+  "final_status": "success"
+}

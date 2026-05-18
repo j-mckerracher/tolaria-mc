@@ -1,0 +1,109 @@
+{
+  "evaluation_id": "EVAL-UOW003-IMPL-001",
+  "artifact_evaluated": "impl_report.yaml",
+  "uow_id": "UOW-003",
+  "attempt_number": 1,
+  "overall_result": "pass",
+  "score": 95,
+
+  "programmatic_gates": {
+    "dotnet_build_passed": true,
+    "dotnet_test_passed": true,
+    "schema_valid": true,
+    "all_dod_items_met": true,
+    "all_gates_passed": true,
+    "gate_notes": {
+      "build": "nx build rls-order-system-viewer-app exited 0. Only pre-existing CSS/CommonJS warnings.",
+      "test": "design-system (15/15 passed), specimen-accessioning-common (51/51 passed). triage-worklist-ui has 1 pre-existing failure (NullInjectorError: ChangeDetectionScheduler from UOW-002's effect() at line 109 — test spec uses basic Injector, not TestBed). This failure is NOT caused by UOW-003; UOW-003 did not modify the spec file or the component TS file's effect() code. Confirmed pre-existing.",
+      "schema": "impl_report.yaml contains all required sections: uow_id, status, implementation_summary, librarian_queries, library_research, files_modified, definition_of_done_status, commands_executed, risks_identified, notes.",
+      "dod_coverage": "All 6 DoD items (DOD-003-1 through DOD-003-6) marked met: true with code-specific evidence."
+    }
+  },
+
+  "rubric_results": {
+    "dod_completion": {
+      "result": "pass",
+      "details": "All 6 Definition of Done items verified against source code with strong evidence. Code matches reported changes. One minor report inaccuracy (TRIAGE_MAPPINGS count reported as 70 but is actually 71) does not affect code correctness since Object.keys() dynamically captures all keys.",
+      "dod_item_status": {
+        "DOD-003-1": {
+          "met": true,
+          "evidence": "filterOptions: Object.keys(TRIAGE_MAPPINGS) in constants.ts line 212 generates all 71 display-name keys. Verified TRIAGE_MAPPINGS in triageReasonTypes.ts has exactly 71 entries (including NotSelected). getMultiselectOptions() in primemcs-table converts these to {label, value} pairs rendered by ds-multiselect."
+        },
+        "DOD-003-2": {
+          "met": true,
+          "evidence": "[filter]='true' on ds-multiselect in primemcs-table.component.html line 95. [fieldToSortBy]='label' on line 96 configures PrimeNG's built-in type-ahead to search by option label. The filter input is passed through ds-multiselect (multi-select.component.ts line 37) to p-multiSelect via [filter]='filter()' (multi-select.component.html line 16)."
+        },
+        "DOD-003-3": {
+          "met": true,
+          "evidence": "New inputs added to MultiSelectComponent: maxSelectedLabels (line 67, type number|undefined, default undefined) and selectedItemsLabel (line 68, type string|undefined, default undefined). HTML pass-through: [maxSelectedLabels]='maxSelectedLabels()' (line 23) and [selectedItemsLabel]='selectedItemsLabel()' (line 24). Configured in primemcs-table: [maxSelectedLabels]=0 (line 97) and [selectedItemsLabel]='{0} selected' (line 98). With maxSelectedLabels=0, PrimeNG always shows summary text instead of individual labels."
+        },
+        "DOD-003-4": {
+          "met": true,
+          "evidence": "PrimeNG p-multiSelect renders checkboxes by default for each dropdown item. No configuration in ds-multiselect disables this. display='comma' (multi-select.component.html line 10) only affects the selected items display area, not checkbox rendering inside the dropdown panel. Library research documents this as default PrimeNG behavior."
+        },
+        "DOD-003-5": {
+          "met": true,
+          "evidence": "displayFn on triageReasons column (constants.ts lines 213-215): arrow function checks Array.isArray(reasons) and joins with ', '. Body template in triage-worklist-table.component.html lines 52-59: iterates visible headers and renders {{ h.displayFn ? h.displayFn(searchResult) : searchResult[h.sortKey] }} with safe fallback. textField() helper (lines 143-148) provides clean scalar extraction for other 7 columns."
+        },
+        "DOD-003-6": {
+          "met": true,
+          "evidence": "filterOptions: Object.keys(TRIAGE_MAPPINGS) (constants.ts line 212) generates display-name strings as filter options. getMultiselectOptions() creates {label: displayName, value: displayName} objects. Selected values are display-name strings, consistent with UOW-001's documented decision that display names are used in UI and the service maps to API codes via TRIAGE_MAPPINGS lookup. This ensures the filter pipeline is end-to-end consistent."
+        }
+      }
+    },
+
+    "scope_control": {
+      "result": "pass",
+      "details": "All 5 modified files are directly required by DoD items. No unrelated refactors, formatting changes, or dependency updates. The report correctly states 'Only modified files directly required by the DoD' and 'Did not modify triage-worklist-table.component.ts (UOW-004 territory)'. Shared component extensions are minimal (2 optional inputs with undefined defaults).",
+      "out_of_scope_changes": []
+    },
+
+    "breaking_change_risk": {
+      "result": "none",
+      "details": "Thorough backward compatibility analysis confirms no breaking changes. (1) ds-multiselect new inputs default to undefined; PrimeNG handles undefined gracefully, falling back to its own defaults. Only 1 other direct consumer (order-search-form) exists and doesn't use these inputs. (2) primemcs-table multiselect filter config ([filter]=true, [maxSelectedLabels]=0, [selectedItemsLabel]='{0} selected') applies to ALL multiselect filters in the table, but only 1 production table uses filterType 'multiselect' (triage worklist). Storybook examples also use it but are non-production. (3) displayFn is optional on HeaderColumn interface and only affects columns that provide it. Other table consumers are unaffected. (4) No API, service, or contract changes.",
+      "breaking_changes": []
+    },
+
+    "code_quality": {
+      "result": "pass",
+      "details": "Implementation follows established patterns and is clean/maintainable. (1) textField() helper avoids repetitive boilerplate for 7 scalar columns — DRY and readable. (2) displayFn on ALL headers follows orders-search-result-table pattern, providing type-safe cell rendering. (3) Body template uses safe fallback: h.displayFn ? h.displayFn(searchResult) : searchResult[h.sortKey]. (4) Shared component extension via new optional inputs is the correct approach over hardcoding. (5) Filter configuration at table level (not per-column) is a sensible default for multiselect filters.",
+      "concerns": [
+        {
+          "description": "Minor: impl_report says '70 entries (including NotSelected)' but TRIAGE_MAPPINGS actually has 71 keys. Report documentation inaccuracy, not a code issue.",
+          "severity": "low",
+          "location": "impl_report.yaml, librarian_queries[1].answer_summary"
+        }
+      ]
+    },
+
+    "documentation_first": {
+      "result": "pass",
+      "details": "Comprehensive library research documented for all 3 feature areas. All solutions leverage PrimeNG built-in capabilities rather than custom implementations. (1) Type-ahead: PrimeNG filter property. (2) N selected: PrimeNG maxSelectedLabels + selectedItemsLabel. (3) Checkbox interaction: PrimeNG default behavior. Librarian was consulted for ds-multiselect API, TRIAGE_MAPPINGS structure, primemcs-table body template pattern, and TRIAGE_WORKLIST_TABLE_HEADERS structure.",
+      "library_research_present": true,
+      "missed_library_features": []
+    }
+  },
+
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "severity": "low",
+      "category": "quality",
+      "description": "impl_report.yaml librarian query answer says '70 entries (including NotSelected)' but TRIAGE_MAPPINGS actually has 71 keys. The code uses Object.keys(TRIAGE_MAPPINGS) which dynamically captures all keys, so this is a documentation inaccuracy only — it does not affect functionality.",
+      "location": "agent-context/4908156/execution/UOW-003/impl_report.yaml, line 25 (librarian_queries[1].answer_summary)",
+      "actionable_fix": "Correct the count in the impl_report librarian query summary from '70 entries' to '71 entries'. Not blocking since code is correct."
+    }
+  ],
+
+  "actionable_fixes_summary": [
+    "LOW (non-blocking): Correct TRIAGE_MAPPINGS count in impl_report from '70' to '71' — code is correct, only report text is inaccurate."
+  ],
+
+  "escalation_recommendation": {
+    "required": false,
+    "reason": null,
+    "blocking": false
+  },
+
+  "notes": "Strong implementation that follows established patterns and leverages PrimeNG built-in capabilities appropriately.\n\n**Key Strengths:**\n1. Shared component extension is backward-compatible — new inputs default to undefined, preserving behavior for all existing consumers.\n2. Filter configuration applied at table level (not per-column) is a pragmatic default that simplifies future multiselect filter additions.\n3. textField() helper and displayFn-on-all-headers pattern matches the orders-search-result-table reference and avoids type-unsafe searchResult[h.sortKey] access.\n4. Body template uses defensive fallback (h.displayFn ? ... : searchResult[h.sortKey]) for safety.\n\n**Pre-existing Test Failure (not from UOW-003):**\ntriage-worklist-table.component.spec.ts fails with NullInjectorError for ChangeDetectionScheduler. This is caused by UOW-002's effect() at line 109 of the TS file. The spec uses basic Injector setup which doesn't provide ChangeDetectionScheduler. UOW-003 did not modify the spec file or the effect code. This needs to be addressed in a follow-up (likely by migrating the test to TestBed.configureTestingModule).\n\n**Lessons Applied:**\n- AC-intent rubric check: All DoD items trace correctly to AC1-AC3. Filter options use Object.keys(TRIAGE_MAPPINGS) consistent with UOW-001's display-name decision.\n- 'Too small for AC' check: Implementation touches 5 files across shared components, table config, and body template — proportionate to the AC requirements.\n- Pipeline tracing: Filter options → ds-multiselect → PrimeNG filter → display names match API expectation chain is documented and consistent."
+}

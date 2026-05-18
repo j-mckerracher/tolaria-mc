@@ -1,0 +1,61 @@
+uow_id: 'UOW-001'
+status: 'complete'
+implementation_summary: >
+  Modified the receiptedOnUtc guard in autoPrintLabelsForReceiptedTest to allow
+  zero-specimen tests (zeroSpecimens === true) to bypass the guard even without
+  a receiptedOnUtc value. Added a new positive test for zero-specimen label
+  printing and updated the existing negative test with explicit zeroSpecimens: false.
+  The saveOrder method at line 168-170 uses test.isReceipted which already captures
+  zero-specimen tests (fixture sets isReceipted: true), so no change was needed there.
+files_modified:
+  - path: 'libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.ts'
+    change_type: 'modified'
+    changes_summary: >
+      Changed guard at line 315 from
+      'if (selectedTest.receiptedOnUtc === undefined) return;' to
+      'if (selectedTest.receiptedOnUtc === undefined && selectedTest.zeroSpecimens !== true) return;'
+    lines_added: 1
+    lines_removed: 1
+  - path: 'libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.spec.ts'
+    change_type: 'modified'
+    changes_summary: >
+      1) Added new test 'should call label print service to auto print labels for
+      zero-specimen test when saving an order' with fixture {zeroSpecimens: true,
+      receiptedOnUtc: undefined, selected: true, isReceipted: true} asserting
+      autoPrintLabelsForReceiptedTest WAS called.
+      2) Updated existing negative test 'should not call label print service to auto
+      print labels if selected test is not receipted' to include explicit
+      zeroSpecimens: false in its test1() fixture.
+    lines_added: 37
+    lines_removed: 0
+tests_added: 1
+tests_modified: 1
+tests_passed: true
+test_output_summary: '47 tests passed, 0 failed. Test suite: 1 passed. Time: 21s.'
+definition_of_done_status:
+  'receiptedOnUtc guard no longer blocks when zeroSpecimens === true':
+    met: true
+    evidence: 'Guard changed to: if (selectedTest.receiptedOnUtc === undefined && selectedTest.zeroSpecimens !== true) return;'
+  'New spec test with zeroSpecimens: true, receiptedOnUtc: undefined asserts label printing IS called':
+    met: true
+    evidence: "Test 'should call label print service to auto print labels for zero-specimen test when saving an order' added and passes"
+  'Existing negative test includes zeroSpecimens: false and still asserts NOT called':
+    met: true
+    evidence: 'Test at line ~1051 updated with zeroSpecimens: false, still asserts not.toHaveBeenCalled()'
+  'All existing tests pass (no regressions)':
+    met: true
+    evidence: 'nx test specimen-accessioning-orders-ui --testPathPattern=save.middleware: 47 passed, 0 failed'
+  'No imports of private/internal functions from LabelRulesService':
+    met: true
+    evidence: 'No new imports added; only modified guard condition and test fixtures'
+commands_executed:
+  - command: 'npx nx test specimen-accessioning-orders-ui --skip-nx-cache --testPathPattern=save.middleware'
+    result: 'pass'
+    output_summary: '47 tests passed, 1 test suite passed, 0 failures'
+risks_identified: []
+notes: >
+  The saveOrder method (line 168-170) finds the selected test via
+  'test.selected && test.isReceipted'. Zero-specimen tests set isReceipted: true,
+  so this condition already captures them — no change was needed there.
+  The production change is a single-line guard modification using the existing
+  zeroSpecimens boolean property on TestModel.

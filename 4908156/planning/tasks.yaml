@@ -1,0 +1,384 @@
+story_id: "4908156"
+
+# =============================================================================
+# MANDATORY LESSON CONSTRAINT #1: AC Noun → Code Entity Mapping
+# =============================================================================
+ac_noun_mapping:
+  "Triage Reasons":
+    code_entities:
+      - symbol: "TRIAGE_MAPPINGS"
+        type: "const object (71 entries, display-name keys → API-code values)"
+        file: "libs/shared/data-access/orders-data-access/src/lib/types/triageReasonTypes.ts"
+      - symbol: "TriageMappingKey"
+        type: "type alias (keyof typeof TRIAGE_MAPPINGS)"
+        file: "libs/shared/data-access/orders-data-access/src/lib/types/triageReasonTypes.ts"
+      - symbol: "TriageMappingValue"
+        type: "type alias (value type of TRIAGE_MAPPINGS)"
+        file: "libs/shared/data-access/orders-data-access/src/lib/types/triageReasonTypes.ts"
+      - symbol: "triageReasons"
+        type: "property on SpecimenModel (array of TriageMappingKey display names)"
+        file: "libs/shared/data-access/orders-data-access/src/lib/models/specimenModel.ts"
+    note: "Keys are display names (e.g. 'DEFECT LABELS FELL OFF IN TRANSIT'), values are API codes (e.g. 'LABELS_FELL_OFF'). Filter UI shows display names; API requests may need API codes."
+
+  "Triage Worklist":
+    code_entities:
+      - symbol: "TriageWorklistFeatComponent"
+        type: "feature component (STUB — no service injection, no data wiring)"
+        file: "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.ts"
+      - symbol: "TriageWorklistTableComponent"
+        type: "UI component (wraps ds-primemcs-table, receives data via inputs)"
+        file: "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-worklist-table/triage-worklist-table.component.ts"
+      - symbol: "TriageHeaderComponent"
+        type: "header component (stub, renders label only)"
+        file: "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.ts"
+
+  "table header":
+    code_entities:
+      - symbol: "TRIAGE_WORKLIST_TABLE_HEADERS"
+        type: "HeaderColumn[] constant (8 columns, triageReasons already configured as filterType: 'multiselect')"
+        file: "libs/pearls/specimen-accessioning/common/src/lib/constants/constants.ts"
+      - symbol: "HeaderColumn"
+        type: "interface (sortKey, displayName, filterType, filterOptions, etc.)"
+        file: "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts"
+      - symbol: "PrimeMCSTableComponent"
+        type: "shared table component (wraps PrimeNG p-table, auto-renders filter row)"
+        file: "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts"
+
+  "filter" / "multi-select filter dropdown":
+    code_entities:
+      - symbol: "ds-multiselect"
+        type: "shared multi-select component (wraps PrimeNG p-multiSelect)"
+        file: "libs/shared/ui/design-system/src/lib/components/multiselect/multi-select.component.ts"
+      - symbol: "filterValues"
+        type: "signal<Record<string, string|null>> in PrimeMCSTableComponent"
+        file: "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts"
+      - symbol: "onDropdownFilterChange()"
+        type: "handler in PrimeMCSTableComponent (updates filterValues signal)"
+        file: "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts"
+    note: "Multiselect filter ALREADY renders in triageReasons column header. filterValues signal is maintained BUT NOT consumed by any parent component or service."
+
+  "type ahead":
+    code_entities:
+      - symbol: "ds-multiselect / p-multiSelect"
+        type: "PrimeNG p-multiSelect has built-in filter/type-ahead (filter property)"
+        file: "libs/shared/ui/design-system/src/lib/components/multiselect/multi-select.component.ts"
+    note: "Type-ahead is a built-in capability of the PrimeNG multiselect. Verify it is enabled via the 'filter' property (default true in PrimeNG)."
+
+  "pages" / "all pages" (AC4):
+    code_entities:
+      - symbol: "lazy input (default true)"
+        type: "PrimeMCSTableComponent input enabling server-side mode"
+        file: "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts"
+      - symbol: "TableLazyLoadEvent"
+        type: "PrimeNG event (first, rows, sortField, sortOrder, filters)"
+        file: "PrimeNG library"
+      - symbol: "lazyLoadFn"
+        type: "output event on PrimeMCSTableComponent (emits TableLazyLoadEvent)"
+        file: "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts"
+      - symbol: "PagedResult<T>"
+        type: "model { count, currentPage, pageSize, pages, data: T[] }"
+        file: "libs/shared/core/src/lib/models/paged-result.model.ts"
+      - symbol: "TRIAGE_RESULT_PAGE_SIZE"
+        type: "constant = 5"
+        file: "libs/pearls/specimen-accessioning/common/src/lib/constants/constants.ts"
+    note: "Server-side pagination is configured (lazy=true) but NO event handlers are bound. No (lazyLoadFn) or (searchResultPage) bindings exist on the triage table."
+
+# =============================================================================
+# MANDATORY LESSON CONSTRAINT #2: Pipeline Trace
+# =============================================================================
+pipeline_trace:
+  description: "End-to-end data flow for triage worklist filtering. RED = does not exist yet, GREEN = exists."
+  stages:
+    - stage: "API Endpoint"
+      status: "MISSING"
+      detail: "No triage worklist endpoint in EndpointUrl enum. Must be added (e.g., TRIAGE_WORKLIST_V1 = '/v1/triage-worklist' or similar)."
+      file: "libs/shared/core/src/lib/constants.ts"
+
+    - stage: "Data Service"
+      status: "MISSING"
+      detail: "No triage worklist data service exists. Must be created following OrdersSearchService pattern: @Injectable, signal-based params (filters, pagination, sort), rxResource for reactive fetching, buildQueryParameters for URL construction."
+      reference_pattern: "libs/shared/data-access/orders-data-access/src/lib/services/orders-search.service.ts"
+
+    - stage: "Feature Component"
+      status: "STUB"
+      detail: "TriageWorklistFeatComponent exists but is a stub with x=1 hack. No service injection, no signal reading, no event handling."
+      file: "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.ts"
+
+    - stage: "UI Table Component"
+      status: "PARTIAL"
+      detail: "TriageWorklistTableComponent renders ds-primemcs-table with inputs (searchResults, loading, totalRecords, first, rows) but has NO output event bindings for lazyLoadFn, searchResultPage, or filter changes."
+      file: "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-worklist-table/triage-worklist-table.component.ts"
+
+    - stage: "Shared Table Component"
+      status: "EXISTS"
+      detail: "PrimeMCSTableComponent (ds-primemcs-table) renders filter row with ds-multiselect for multiselect-typed columns. Maintains filterValues signal via onDropdownFilterChange(). Emits lazyLoadFn and searchResultPage events."
+      file: "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts"
+
+    - stage: "Multiselect Filter UI"
+      status: "EXISTS"
+      detail: "ds-multiselect renders in triageReasons column header with filterOptions: Object.keys(TRIAGE_MAPPINGS). Type-ahead is built-in to PrimeNG p-multiSelect."
+      file: "libs/shared/ui/design-system/src/lib/components/multiselect/multi-select.component.ts"
+
+    - stage: "Filter → Re-query Trigger"
+      status: "MISSING"
+      detail: "filterValues signal in PrimeMCSTableComponent is updated on selection change but nothing reads it. No output event propagates filter changes to parent. No mechanism triggers data re-fetch when filters change."
+
+  full_flow_needed: |
+    [User selects reasons in multiselect]
+      → ds-multiselect emits handleChange
+      → PrimeMCSTableComponent.onDropdownFilterChange() updates filterValues signal
+      → (MISSING) Output event or signal propagation to TriageWorklistTableComponent
+      → (MISSING) TriageWorklistTableComponent emits filter change to TriageWorklistFeatComponent
+      → (MISSING) TriageWorklistFeatComponent updates data service filter params
+      → (MISSING) Data service rxResource detects param change, auto-re-fetches from API
+      → (MISSING) API returns filtered PagedResult
+      → (MISSING) Service signals update → component reads → table re-renders
+
+# =============================================================================
+# MANDATORY LESSON CONSTRAINT #3: New Pathway vs Guard Tweak Decision
+# =============================================================================
+pathway_decision:
+  decision: "NEW PATHWAY required"
+  evidence:
+    - "The entire data pipeline is missing — no service, no API endpoint, no wiring"
+    - "Feature component is a stub with no service injection"
+    - "Filter UI renders but is completely disconnected from any data fetching"
+    - "No existing filter-to-API pathway exists to 'tweak' — this is greenfield plumbing"
+    - "OrdersSearchService exists as a proven pattern to follow, but a new service must be created"
+  conclusion: "This is not a guard tweak. A complete new data pipeline must be built: endpoint → service → feature component → table event wiring → filter propagation."
+
+# =============================================================================
+# MANDATORY LESSON CONSTRAINT #4: Save-path / Entry-path Coverage
+# =============================================================================
+entry_path_coverage:
+  description: "All paths that trigger triage worklist data loading must include filter parameters"
+  paths_to_verify:
+    - path: "Initial page load"
+      detail: "When triage worklist route is activated, initial data fetch must respect any default/empty filter state"
+    - path: "Pagination change"
+      detail: "When user changes page (first/rows), re-fetch must include current filter selections"
+    - path: "Sort change"
+      detail: "When user sorts a column, re-fetch must include current filter selections"
+    - path: "Filter change (multiselect)"
+      detail: "When user selects/deselects triage reasons, data must re-fetch with updated filters and reset to page 1"
+    - path: "Filter change (text filters)"
+      detail: "Existing text filters on other columns — ensure they coexist with multiselect filter in API requests"
+    - path: "Page size change"
+      detail: "When user changes rows-per-page, re-fetch must include current filter selections"
+  note: "All entry paths should flow through the same service method that composes filter+pagination+sort params into one rxResource request. This is the pattern used by OrdersSearchService."
+
+# =============================================================================
+# LIBRARIAN QUERIES LOG
+# =============================================================================
+librarian_queries:
+  - query: "Where is the Triage Worklist component/feature located in the codebase?"
+    confidence_received: "full"
+    answer_summary: "Feature lib at libs/pearls/specimen-accessioning/features/triage-worklist-feat/ (STUB), UI lib at libs/pearls/specimen-accessioning/ui/triage-worklist-ui/ with TriageWorklistTableComponent and TriageHeaderComponent."
+
+  - query: "What enum, type, constant, or model represents 'Triage Reasons'?"
+    confidence_received: "full"
+    answer_summary: "TRIAGE_MAPPINGS in triageReasonTypes.ts — 71-entry const object mapping display names → API codes. triageReasons on SpecimenModel is array of display-name keys."
+
+  - query: "What table component renders the Triage Worklist and how are columns defined?"
+    confidence_received: "full"
+    answer_summary: "ds-primemcs-table (PrimeMCSTableComponent) wrapping PrimeNG p-table. 8 columns in TRIAGE_WORKLIST_TABLE_HEADERS. triageReasons column already configured with filterType: 'multiselect' and filterOptions: Object.keys(TRIAGE_MAPPINGS)."
+
+  - query: "What existing filter mechanisms exist on the Triage Worklist table?"
+    confidence_received: "full"
+    answer_summary: "4 text filters (ds-input) + 1 multiselect filter (ds-multiselect) on triageReasons. Filters render but are NOT wired to any data service — filterValues signal exists but nothing consumes it."
+
+  - query: "What services fetch triage worklist data and what API endpoints are called?"
+    confidence_received: "full"
+    answer_summary: "No dedicated triage worklist service or endpoint exists. EndpointUrl enum has no triage entry. OrdersSearchService is the reference pattern (signal-based, rxResource, buildQueryParameters)."
+
+  - query: "How does the Triage Worklist handle pagination?"
+    confidence_received: "full"
+    answer_summary: "Server-side pagination configured (lazy=true) but no event handlers bound. Table emits lazyLoadFn/searchResultPage but nothing handles them. TRIAGE_RESULT_PAGE_SIZE = 5."
+
+  - query: "Are there existing examples of p-multiSelect used as a table column filter?"
+    confidence_received: "full"
+    answer_summary: "Yes — PrimeMCSTableComponent auto-renders ds-multiselect for filterType: 'multiselect' columns. triageReasons already uses this pattern. UI renders but is not wired to data fetching."
+
+  - query: "Does the Triage Worklist use NgRx, service-based store, or direct API calls?"
+    confidence_received: "full"
+    answer_summary: "No state management exists. Feature component is a stub. Expected pattern is signal-based injectable service with rxResource (per OrdersSearchService)."
+
+librarian_exploration_summaries: []
+
+# =============================================================================
+# TASKS
+# =============================================================================
+tasks:
+  - task_id: "T1"
+    title: "Create Triage Worklist Data Service and API Endpoint Configuration"
+    description: |
+      Build a new injectable data service for the triage worklist following the established
+      OrdersSearchService pattern. This is the server-side data backbone required by AC4.
+
+      Scope:
+      - Add a new triage worklist endpoint entry to the EndpointUrl enum in constants.ts
+      - Create a new TriageWorklistService (or similarly named) as @Injectable({ providedIn: 'root' })
+      - Implement signal-based state for: triageReasons filter (string[]), text filters, pagination
+        (page number, page size), and sort (field, direction)
+      - Use rxResource from @angular/core/rxjs-interop for reactive data fetching that auto-re-fetches
+        when computed request params change
+      - Use buildQueryParameters() for URL construction with array support (triageReasons sent as
+        multiple query params with same key)
+      - Return PagedResult<SpecimenModel> (or appropriate triage worklist model)
+      - Expose computed signals for: search results data, loading state, total records count,
+        current page, page size
+
+      Reference pattern: OrdersSearchService at
+        libs/shared/data-access/orders-data-access/src/lib/services/orders-search.service.ts
+
+      Key consideration: Determine whether filter values sent to the API should be display-name keys
+      (from TRIAGE_MAPPINGS keys) or API code values (TRIAGE_MAPPINGS values). Document the decision.
+    acceptance_criteria_mapped: ["AC4"]
+    dependencies: []
+    priority: "high"
+    estimated_complexity: "complex"
+
+  - task_id: "T2"
+    title: "Wire Feature Component, Table Events, and Filter Propagation Pipeline"
+    description: |
+      Replace the stub TriageWorklistFeatComponent with a fully functional implementation that
+      connects the data service (T1) to the table UI, completing the bidirectional data pipeline.
+      This is the critical wiring task that makes the multiselect filter functional end-to-end.
+
+      Scope:
+      - Replace stub TriageWorklistFeatComponent: inject TriageWorklistService, remove x=1 hack
+      - Bind service output signals to table component inputs: searchResults, loading, totalRecords,
+        first, rows
+      - Handle table output events:
+        * (lazyLoadFn) → route pagination and sort changes to service
+        * (searchResultPage) → route page changes to service
+      - CRITICAL: Connect filter changes from ds-primemcs-table to the data service:
+        * Determine the best mechanism: expose filterValues signal from PrimeMCSTableComponent,
+          add a new filterChange output event, or use PrimeNG's lazy load event (which includes
+          filters in TableLazyLoadEvent)
+        * The TriageWorklistTableComponent may need new output bindings to relay filter events
+          from ds-primemcs-table to TriageWorklistFeatComponent
+        * Feature component receives filter values → updates service filter params → rxResource
+          auto-re-fetches
+      - Ensure filter change resets pagination to page 1 (don't stay on page 3 when filtered
+        results have only 1 page)
+      - All entry paths (initial load, pagination, sort, filter change, page size change) must
+        flow through the same service param composition to ensure filters are always included
+
+      Key files to modify:
+      - libs/pearls/specimen-accessioning/features/triage-worklist-feat/.../triage-worklist-feat.component.ts
+      - libs/pearls/specimen-accessioning/ui/triage-worklist-ui/.../triage-worklist-table.component.ts
+      - libs/pearls/specimen-accessioning/ui/triage-worklist-ui/.../triage-worklist-table.component.html
+      - Possibly: libs/shared/ui/design-system/.../primemcs-table.component.ts (if filter output needed)
+    acceptance_criteria_mapped: ["AC1", "AC2", "AC4"]
+    dependencies: ["T1"]
+    priority: "high"
+    estimated_complexity: "complex"
+
+  - task_id: "T3"
+    title: "Validate and Configure Multi-Select Filter UI, Type-Ahead, and Array Cell Display"
+    description: |
+      Ensure the multiselect filter dropdown in the Triage Reasons column header matches the
+      example UI and that type-ahead search works correctly. Also handle proper rendering of
+      the triageReasons array in table body cells.
+
+      Scope — Filter UI:
+      - Verify ds-multiselect renders with all 71 TRIAGE_MAPPINGS display-name options
+      - Confirm type-ahead/search input filters the options list on the fly as user types
+        (PrimeNG p-multiSelect 'filter' property — verify it is enabled)
+      - Confirm "N selected" summary display when multiple items are checked (matches example image)
+      - Verify checkbox-style selection with blue checked state per example
+      - Adjust ds-multiselect configuration if any of the above behaviors need enabling
+        (e.g., filter=true, maxSelectedLabels, selectedItemsLabel="{0} selected")
+
+      Scope — Array Cell Rendering:
+      - triageReasons on SpecimenModel is an array of display-name strings
+      - The default table body template may not render arrays meaningfully (could show "[object Object]")
+      - Provide a displayFn on the triageReasons HeaderColumn that joins the array (e.g., comma-separated),
+        OR provide a custom #body template in TriageWorklistTableComponent for the Reasons column
+      - Ensure long reason lists don't break table layout (consider truncation or tooltip)
+
+      Scope — Filter Options Correctness:
+      - Verify filterOptions: Object.keys(TRIAGE_MAPPINGS) produces the correct option list
+      - Ensure selected filter values match what the API expects (display names vs API codes —
+        coordinate with T1 decision)
+    acceptance_criteria_mapped: ["AC1", "AC2", "AC3"]
+    dependencies: ["T2"]
+    priority: "medium"
+    estimated_complexity: "moderate"
+
+  - task_id: "T4"
+    title: "Error Handling, Loading States, and Filter Edge Cases"
+    description: |
+      Handle edge cases, error states, and UX polish for the filter-driven data pipeline to
+      ensure robust behavior across all interaction patterns.
+
+      Scope:
+      - Empty results: When filter combination matches zero records, display appropriate empty state
+        (not a broken table)
+      - Loading state: Show loading indicator during filter-triggered re-fetch (loading signal
+        from service → table [loading] input)
+      - Filter clear/reset: Ensure clearing all multiselect selections re-fetches unfiltered data
+      - API error handling: Handle failed API responses gracefully (error state in service, display
+        in table)
+      - Filter persistence: Verify selected filters persist when navigating pages (filter state
+        lives in service, not lost on page change)
+      - Coexistence with text filters: Ensure multiselect triageReasons filter works correctly
+        alongside existing text filters (patientLast, patientFirst, patientMiddle, testId)
+      - Performance: Verify type-ahead filtering of 71 options is responsive (should be trivial
+        but confirm)
+    acceptance_criteria_mapped: ["AC1", "AC4"]
+    dependencies: ["T2"]
+    priority: "medium"
+    estimated_complexity: "simple"
+
+# =============================================================================
+# AC COVERAGE MATRIX
+# =============================================================================
+ac_coverage_matrix:
+  AC1: ["T2", "T3"]
+  AC2: ["T2", "T3"]
+  AC3: ["T3"]
+  AC4: ["T1", "T2", "T4"]
+
+# =============================================================================
+# NOTES
+# =============================================================================
+notes: |
+  ## Key Architectural Decisions
+
+  1. **New pathway confirmed**: The entire data pipeline (API endpoint → service → feature component
+     → table event wiring → filter propagation) must be built from scratch. There is no existing
+     pathway to tweak — the feature is scaffolded but non-functional.
+
+  2. **Reference pattern**: OrdersSearchService provides the proven pattern for signal-based data
+     services with rxResource, buildQueryParameters, and PagedResult<T> response handling.
+
+  3. **Filter UI already exists**: The multiselect dropdown already renders in the Triage Reasons
+     column header (filterType: 'multiselect', filterOptions: Object.keys(TRIAGE_MAPPINGS)).
+     The work is connecting it to the data pipeline, not creating the UI component.
+
+  4. **Shared component modification risk**: T2 may require adding a filter change output event to
+     PrimeMCSTableComponent (shared design system). This should be done carefully to avoid regressions
+     in other consumers of ds-primemcs-table. Alternative: use PrimeNG's built-in lazy load event
+     which includes filters in TableLazyLoadEvent.
+
+  5. **Display name vs API code mapping**: TRIAGE_MAPPINGS keys are display names shown in the UI,
+     values are API codes sent to the server. The service (T1) must handle this translation if the
+     API expects codes rather than display names.
+
+  ## Scope Boundaries
+
+  - This story focuses on the Triage Reasons multiselect filter specifically
+  - The data service (T1) enables broader functionality (pagination, sort) which is prerequisite
+    infrastructure but not the primary deliverable
+  - Other column filters (text filters) should continue to work but enhancing them is out of scope
+  - The triage worklist table structure, column definitions, and overall layout are not changing
+
+  ## Risks
+
+  - API endpoint contract is unknown — T1 must coordinate with backend on the endpoint URL,
+    query parameter names, and response shape
+  - Modifying PrimeMCSTableComponent (shared) could affect other tables in the monorepo
+  - The 71-option list in the multiselect may need UX consideration (grouping, virtual scroll)
+    but PrimeNG p-multiSelect handles this natively

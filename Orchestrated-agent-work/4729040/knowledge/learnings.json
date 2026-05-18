@@ -1,0 +1,71 @@
+{
+  "learnings": [
+    {
+      "id": "L-001",
+      "category": "existing-components",
+      "description": "mcs-interactive-tooltip component already exists",
+      "details": "Located at libs/shared/ui/components/src/lib/interactive-tooltip/. Implements a tooltip that stays open when the user hovers over it with a 300ms hide delay. Uses content projection with [trigger] and [content] selectors. Has full test coverage including test harness.",
+      "files": [
+        "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.ts",
+        "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.html"
+      ]
+    },
+    {
+      "id": "L-002",
+      "category": "existing-components",
+      "description": "mcs-person-id-link component already exists",
+      "details": "Located at libs/shared/ui/components/src/lib/person-id-link/. Takes personId input, generates quarterly URL using QuarterlyUrlService, renders as anchor with target='_blank'. Handles null/undefined/empty personId gracefully by not rendering.",
+      "files": [
+        "libs/shared/ui/components/src/lib/person-id-link/person-id-link.component.ts",
+        "libs/shared/ui/components/src/lib/person-id-link/person-id-link.component.html"
+      ]
+    },
+    {
+      "id": "L-003",
+      "category": "existing-services",
+      "description": "QuarterlyUrlService already exists",
+      "details": "Located at libs/shared/utils/quarterly-url/src/lib/quarterly-url.service.ts. Provides getPersonDetailsUrl(personId) method that returns 'https://quarterly.mayo.edu/directoryui/personDetails/{personId}'. Includes validation for null/empty personId.",
+      "files": [
+        "libs/shared/utils/quarterly-url/src/lib/quarterly-url.service.ts"
+      ]
+    },
+    {
+      "id": "L-004",
+      "category": "data-model",
+      "description": "Person ID fields in data models",
+      "details": "TestModel has canceledBy and receiptedBy fields. NoteModel has actor field. These fields store person identifiers that can be passed to mcs-person-id-link component. Values observed in test data include LAN IDs like 'john.doe@mayo.edu'.",
+      "files": [
+        "libs/shared/data-access/orders-data-access/src/lib/models/testModel.ts",
+        "libs/shared/data-access/orders-data-access/src/lib/models/noteModel.ts"
+      ]
+    },
+    {
+      "id": "L-005",
+      "category": "test-infrastructure",
+      "description": "Test harness for cancelled by tooltip already exists but references undefined locators",
+      "details": "testPillCancelledByTooltipTestHarness in test-pill.component.test-harness.ts provides testing utilities but imports locators (testPillCancelledByTooltipContainer, etc.) that are not defined in the locators files. These need to be created.",
+      "files": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.test-harness.ts"
+      ]
+    },
+    {
+      "id": "L-006",
+      "category": "current-implementation",
+      "description": "Current tooltip implementation uses pTooltip directive",
+      "details": "The test-pill component uses PrimeNG pTooltip directive with [pTooltip]='cancelToolTip()' which generates a plain text tooltip. This does not stay open on hover and cannot contain clickable links. Same pattern used for receipt tooltip in test-pill-common component.",
+      "files": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.html",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html"
+      ]
+    },
+    {
+      "id": "L-007",
+      "category": "current-implementation",
+      "description": "Note component displays actor as plain text",
+      "details": "The note.component.html displays {{ note()?.actor }} in a span with data-test-id='note-actor'. This needs to be replaced with mcs-person-id-link component.",
+      "files": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.html"
+      ]
+    }
+  ]
+}

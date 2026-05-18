@@ -1,0 +1,283 @@
+# =============================================================================
+# QA Report Evaluation — WI-4963559: Remove triage reason if resolved
+# =============================================================================
+# Evaluator: qa-evaluator
+# Date: 2025-07-21
+# Artifact Evaluated: qa-report.md
+# Attempt: 1
+# =============================================================================
+
+evaluation_id: "eval-qa-WI4963559-001"
+artifact_evaluated: "qa-report.md"
+story_id: "WI-4963559"
+attempt_number: 1
+overall_result: "pass"
+score: 92
+
+# =============================================================================
+# Programmatic Gates (Hard Pass/Fail)
+# =============================================================================
+programmatic_gates:
+  schema_valid: true
+  # QA report is markdown (.md) rather than YAML. Structure is sound with
+  # clear sections: AC validation, test coverage, code quality, regression
+  # risk, issues, and recommendation. All required content areas are present.
+
+  all_acs_have_validation: true
+  # AC1 has 5 evidence rows (code review utility, code review integration,
+  # 8 Jest utility tests, 4 Jest integration tests, 8 Cypress tests).
+  # AC2 has 4 evidence rows (server-side diff code review, mutation-ordering
+  # code review, 2 Jest payload integrity tests, AuditService verification).
+
+  all_gates_passed: true
+
+# =============================================================================
+# Rubric Results
+# =============================================================================
+rubric_results:
+
+  # ---------------------------------------------------------------------------
+  # 1. AC Validation Completeness (Critical)
+  # ---------------------------------------------------------------------------
+  ac_validation_completeness:
+    result: "pass"
+    details: >
+      Both ACs are thoroughly validated with multiple layers of evidence.
+      AC1 is validated via code review, Jest unit tests, Jest integration
+      tests, and Cypress component tests. AC2 is validated via code review
+      of the server-side diff mechanism, payload integrity tests, and audit
+      service tracing. No AC is left without validation.
+    ac_status:
+      AC1:
+        validated: true
+        evidence_quality: "strong"
+        evidence_summary: >
+          Five independent evidence sources: (1) Code review of
+          clearTriageReasonsIfResolved() at receiptable-utils.ts:598-613
+          confirming correct logic. (2) Code review of integration at
+          save.middleware.ts:288 confirming correct placement before API
+          call. (3) 8/8 Jest utility tests covering all resolution values
+          plus edge cases. (4) 4/4 Jest middleware integration tests. (5)
+          8/8 Cypress component tests. QA verified constant usage
+          (CASE_CREATED_RESOLUTION from triageResolutionTypes[3]) rather
+          than hardcoded string. All resolution types tested: 'Issue
+          resolved', 'Sample sent to lab', 'Sample returned to client',
+          'Case created', empty, null, undefined.
+      AC2:
+        validated: true
+        evidence_quality: "adequate"
+        evidence_summary: >
+          Four evidence sources: (1) Code review of orders.store.ts
+          lines 630-631 documenting consumer-api server-side diff
+          mechanism. (2) Code review confirming mutation-before-API-call
+          ordering (line 288 vs 290-296). (3) 2/2 Jest payload integrity
+          tests proving the order state is correct at the moment of the
+          API call. (4) AuditService verification confirming /v1/audit
+          endpoint and OrderHistoryComponent render audit events.
+          Rated "adequate" rather than "strong" because the server-side
+          diff behavior is inferred from code comments rather than
+          end-to-end verified. The QA report correctly documents the
+          mechanism but cannot fully prove backend audit capture from
+          frontend code alone. This is an inherent limitation, not a QA
+          oversight — the payload integrity tests are the strongest
+          frontend-verifiable evidence possible.
+    gaps: []
+
+  # ---------------------------------------------------------------------------
+  # 2. Evidence Quality (Important)
+  # ---------------------------------------------------------------------------
+  evidence_quality:
+    result: "pass"
+    details: >
+      Evidence is specific, traceable, and reproducible. QA provides exact
+      file names, line numbers, test descriptions, and test counts.
+      Cross-referencing the QA report claims against the actual codebase
+      confirms: (a) clearTriageReasonsIfResolved() exists at stated lines,
+      (b) integration point at stated line, (c) constant usage confirmed,
+      (d) test counts match (8 utility + 6 middleware + 8 Cypress = 22),
+      (e) AC2 code comments exist at stated lines. All claims verified.
+    weak_evidence:
+      - area: "AC2 end-to-end audit verification"
+        detail: >
+          The actual backend audit behavior (whether the diff captures
+          triageReasons changes specifically) is inferred from a code
+          comment in orders.store.ts, not from a live audit trail
+          inspection. This is acceptable given the frontend-only scope
+          constraint, and the QA report's documentation of the mechanism
+          is thorough. The payload integrity tests provide strong indirect
+          evidence.
+      - area: "Test run artifacts"
+        detail: >
+          The evidence/ui directory is empty — no screenshots or test
+          runner output logs attached. The QA report cites pass counts
+          (1,423 Jest / 557 Cypress) but does not include raw test runner
+          output as proof of independent execution. This is a minor gap;
+          the specific test descriptions and pass/fail counts indicate
+          the QA engineer did run the tests.
+
+  # ---------------------------------------------------------------------------
+  # 3. Regression Risk Assessment (Important)
+  # ---------------------------------------------------------------------------
+  regression_risk_assessment:
+    result: "pass"
+    details: >
+      The regression risk assessment is thorough and well-structured. It
+      covers five risk areas (save flow for existing orders, save flow for
+      new orders, other save functionality, API contract, performance)
+      with specific rationales and mitigations. The LOW risk rating is
+      well-justified: the function is a no-op for the default case
+      (empty triageResolution), only 2 source files were modified with
+      ~25 lines of logic, and the full existing test suite (1,423 Jest
+      + 557 Cypress) passes with zero failures. Key observation about
+      safe default behavior for orders without triage resolution is
+      especially valuable.
+    risk_assessment_accurate: true
+    missing_risk_areas: []
+
+  # ---------------------------------------------------------------------------
+  # 4. Release Notes Quality (Important)
+  # ---------------------------------------------------------------------------
+  release_notes_quality:
+    result: "warn"
+    details: >
+      The QA report does not include a dedicated "Release Notes" section.
+      The Recommendation section (Section 6) serves as an informal summary
+      of what was implemented, but it lacks the structured format typically
+      expected for release documentation (e.g., user-facing change
+      description, technical change summary, deployment notes, rollback
+      considerations). This is a minor gap — the information exists
+      implicitly across the report but is not consolidated into a
+      release-ready format.
+    improvements_needed:
+      - "Add a dedicated 'Release Notes' or 'Change Summary' section with: (1) user-facing description of behavior change, (2) technical summary of files modified, (3) deployment considerations (none expected), (4) rollback plan (revert the 2 modified files)"
+
+# =============================================================================
+# Issues
+# =============================================================================
+issues:
+  - issue_id: "OBS-001"
+    severity: "low"
+    category: "evidence"
+    description: >
+      Evidence directory (qa/evidence/ui) is empty. No test runner output
+      screenshots or logs are attached to corroborate the cited test counts.
+    location: "qa/evidence/ui directory"
+    actionable_fix: >
+      For future QA reports, attach at minimum: (a) Jest summary output
+      showing pass/fail/skip counts, (b) Cypress summary output showing
+      spec pass/fail counts. This provides independent proof of test
+      execution and makes the report self-contained.
+
+  - issue_id: "OBS-002"
+    severity: "low"
+    category: "release_notes"
+    description: >
+      No dedicated release notes section in the QA report. The
+      recommendation section partially serves this purpose but lacks
+      structured deployment and rollback information.
+    location: "QA report Section 6 (Recommendation)"
+    actionable_fix: >
+      Add a brief release notes section covering: user-facing behavior
+      change summary, files modified (receiptable-utils.ts,
+      save.middleware.ts), deployment notes (none special), and rollback
+      plan (revert the 2 source files). This is informational, not
+      blocking.
+
+  - issue_id: "OBS-003"
+    severity: "low"
+    category: "evidence"
+    description: >
+      AC2 audit trail verification relies on a code comment in
+      orders.store.ts (lines 630-631) describing server-side diff
+      behavior. While the payload integrity tests prove the frontend
+      sends the correct data, the actual backend audit capture is
+      inferred rather than directly verified. The QA report documents
+      this correctly but does not explicitly flag the residual risk.
+    location: "QA report Section 1, AC2 Detailed Findings"
+    actionable_fix: >
+      Consider adding a brief note in the AC2 findings acknowledging
+      that full end-to-end audit verification requires manual QA
+      against a running environment. The payload integrity tests
+      prove the frontend contract is correct; backend behavior is
+      documented but not independently verified from frontend code.
+      This is not blocking — it is an inherent scope limitation.
+
+# =============================================================================
+# Failure Classification
+# =============================================================================
+failure_classification: []
+# No failures to classify. All issues are observational (severity: low)
+# and do not warrant routing to any agent or human escalation.
+
+# =============================================================================
+# Actionable Fixes Summary
+# =============================================================================
+actionable_fixes_summary:
+  - "OBS-001: Attach test runner output (Jest + Cypress summary) as evidence artifacts in future QA reports"
+  - "OBS-002: Add a dedicated release notes section with user-facing change summary, files modified, and rollback plan"
+  - "OBS-003: Add explicit note in AC2 findings acknowledging that backend audit behavior is inferred from code comments and payload integrity tests, with a recommendation for manual environment verification"
+
+# =============================================================================
+# Final Verdict
+# =============================================================================
+final_verdict:
+  ready_for_release: true
+  blocking_issues: []
+  conditions_for_approval: []
+  # No blocking issues. All three observations are low-severity and
+  # informational. The QA report thoroughly validates both ACs with
+  # strong evidence, the implementation is verified correct, regression
+  # risk is properly assessed as LOW, and the full test suite passes.
+
+# =============================================================================
+# Escalation Recommendation
+# =============================================================================
+escalation_recommendation:
+  required: false
+  reason: null
+
+# =============================================================================
+# Notes
+# =============================================================================
+notes: >
+  This is a high-quality QA report. Key strengths:
+
+  1. THOROUGHNESS: QA performed independent code review, not just trusting
+     the implementation. They traced the utility function logic, verified
+     constant usage (not hardcoded strings), confirmed integration point
+     timing (before API call, after overlay), and verified both save modes
+     (saveAndRetain and saveAndClear) are covered.
+
+  2. AC COVERAGE: Both ACs have multi-layered evidence. AC1 has 5 evidence
+     sources across 3 test layers. AC2 has 4 evidence sources including
+     creative payload integrity tests that prove the frontend contract is
+     correct for the backend's server-side diff mechanism.
+
+  3. EDGE CASE AWARENESS: QA verified handling of null/undefined resolutions,
+     empty strings, already-empty triageReasons, no-tests-on-order, and
+     non-array specimens. This goes beyond basic AC validation.
+
+  4. CROSS-REFERENCING: QA cross-referenced the implementation against the
+     shared constant (triageResolutionTypes), the existing codebase patterns
+     (naming conventions, mutation-in-place approach), and the audit trail
+     architecture. This demonstrates domain understanding.
+
+  5. REGRESSION ANALYSIS: The risk assessment correctly identifies that the
+     function is a no-op for the default case (empty triageResolution),
+     minimizing blast radius for the vast majority of orders.
+
+  6. TEST COUNT VERIFICATION: Cross-referencing against the actual codebase
+     confirms the claimed 22 new tests (8 utility + 6 middleware + 8
+     Cypress). All test descriptions match the code. The total of 14 Jest
+     + 8 Cypress cited in the implementation summary aligns with the QA
+     report's detailed breakdown.
+
+  Minor observations (all non-blocking):
+  - Empty evidence directory (no test runner output attached)
+  - No dedicated release notes section
+  - AC2 backend audit behavior inferred from code comments (inherent
+    scope limitation, not a QA oversight)
+
+  Overall score: 92/100. Deductions for missing evidence artifacts (-4),
+  missing release notes section (-2), and AC2 residual risk not explicitly
+  flagged (-2).

@@ -1,0 +1,383 @@
+# =============================================================================
+# Execution Schedule — WI-4963559: Remove triage reason if resolved
+# =============================================================================
+# Created by: assignment-agent
+# Created at: 2026-03-23T23:21:56Z
+# Inputs: tasks.yaml (4 tasks), tasks-evaluation.yaml (pass, score 88)
+# =============================================================================
+
+story_id: "WI-4963559"
+title: "Remove triage reason if resolved"
+
+execution_schedule:
+
+  # ===========================================================================
+  # BATCH 1 — Foundation: Utility creation + save middleware integration
+  # ===========================================================================
+  - batch: 1
+    parallel_execution: false
+    batch_rationale: >
+      Foundation batch. T1 and T2 are tightly coupled — T2 directly calls T1's
+      utility function — so grouping them into a single UoW avoids handoff
+      overhead and ensures API consistency. This batch has zero upstream
+      dependencies and produces the core implementation for AC1. Scheduled first
+      to de-risk the high-churn save.middleware.ts (20 commits in ~6 months,
+      critical path for all order saves, 55 existing tests).
+    uows:
+
+      - uow_id: "UOW-001"
+        title: "Create triage clearing utility and integrate into save middleware"
+        source_task_ids: ["T1", "T2"]
+        assigned_role: "software-engineer"
+        priority_in_batch: 1
+        acceptance_criteria_mapped: ["AC1"]
+        dependencies: []
+        estimated_complexity: "moderate"
+
+        rationale: >
+          T1 (simple pure function) and T2 (moderate middleware integration) are
+          bundled because T2 directly imports and calls T1's output. Same engineer
+          avoids interface mismatches and enables TDD across both layers in a
+          single flow. Scheduled first because save.middleware.ts is the highest-
+          risk file (critical path, high churn) — fail fast on integration.
+
+        files_to_modify:
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/utils/receiptable-utils.ts"
+            action: "add clearTriageReasonsIfResolved() function"
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/utils/receiptable-utils.spec.ts"
+            action: "add Jest tests for clearTriageReasonsIfResolved()"
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.ts"
+            action: "call clearTriageReasonsIfResolved() in completeSaveActions() before API call"
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.spec.ts"
+            action: "add Jest tests for triage clearing in save flow"
+
+        key_references:
+          - path: "libs/shared/data-access/orders-data-access/src/lib/types/triageResolutionTypes.ts"
+            reason: "'Case created' constant value (lowercase 'c' in 'created')"
+          - path: "libs/shared/data-access/orders-data-access/src/lib/models/specimenModel.ts"
+            reason: "SpecimenDisplayModel interface — triageReasons and triageResolution fields"
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/orders.store.ts"
+            reason: "updateOrder() and createOrder() flows — understand clone behavior"
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/new-order.middleware.ts"
+            reason: "createOrder() flow for new orders"
+
+        context_for_engineer: |
+          ## Phase 1: Utility function (T1) — TDD, Jest tests first
+
+          ### What to build
+          Create `clearTriageReasonsIfResolved()` in `receiptable-utils.ts`. This is
+          a pure utility function following the pattern of existing triage utilities
+          in that file (addTriageReasonIfMissing, addTriageReasonToAllSpecimens,
+          handleReceiptedTriageReasons).
+
+          ### Function signature
+          The function should accept the order's specimens array (or the full order).
+          For each specimen:
+          - If `triageResolution` is non-empty AND not 'Case created' → set `triageReasons` to `[]`
+          - If `triageResolution` is 'Case created', empty, undefined, or null → leave `triageReasons` unchanged
+
+          ### CRITICAL: Case sensitivity
+          The `triageResolutionTypes` constant defines 'Case created' with a lowercase
+          'c' in 'created'. The AC text says "Case Created" with uppercase 'C'. Use the
+          actual constant value ('Case created') for comparison, NOT the AC text. Import
+          the constant from triageResolutionTypes.ts.
+
+          ### Jest test cases (write these FIRST)
+          1. Resolution is 'Issue resolved' → reasons cleared
+          2. Resolution is 'Sample sent to lab' → reasons cleared
+          3. Resolution is 'Sample returned to client' → reasons cleared
+          4. Resolution is 'Case created' → reasons NOT cleared
+          5. Resolution is empty string → reasons NOT cleared
+          6. Resolution is undefined/null → reasons NOT cleared
+          7. Multiple specimens with mixed resolutions → only qualifying ones cleared
+          8. Specimen with already-empty triageReasons → no error
+
+          ### Testing pattern
+          Existing tests in this file (if present) or other utils use standard Jest
+          patterns. Follow the same import and assertion style.
+
+          ---
+
+          ## Phase 2: Save middleware integration (T2) — TDD, Jest tests first
+
+          ### What to build
+          Call `clearTriageReasonsIfResolved()` from `completeSaveActions()` in
+          `save.middleware.ts`, BEFORE the branching logic that calls either
+          `createOrder()` or `updateOrder()` (around lines 272-283). This ensures
+          clearing happens for both new and existing orders.
+
+          ### Integration approach
+          The middleware already clones the order before the API call (inside
+          updateOrder/createOrder). The clearing should happen on the order object
+          BEFORE the clone — follow whichever pattern is more consistent with the
+          existing codebase. Review how other pre-save transformations (timezone
+          conversions, date formatting) are applied.
+
+          ### Jest test cases (write these FIRST)
+          1. Save with resolution 'Issue resolved' → triageReasons are cleared before API call
+          2. Save with resolution 'Case created' → triageReasons are NOT cleared
+          3. Save with no resolution set → triageReasons are NOT cleared
+          4. Multiple specimens with different resolutions → correct per-specimen behavior
+
+          ### Testing pattern
+          Save middleware tests use `Injector.create()` with `useValue` mocks (NOT
+          TestBed). There are 55 existing `it()` blocks in `save.middleware.spec.ts`
+          (1,438 lines). Follow the exact same setup and assertion patterns. Group
+          new tests in a `describe('triage reason clearing', ...)` block.
+
+          ### Risk mitigation
+          save.middleware.ts is a critical-path file (all order saves route through it)
+          with high churn (20 commits in ~6 months). Run ALL existing tests after changes
+          to confirm no regressions: `nx run orders-ui:test --testPathPattern=save.middleware`
+
+        definition_of_done:
+          - "clearTriageReasonsIfResolved() is exported from receiptable-utils.ts"
+          - "Function correctly clears triageReasons when resolution is non-empty and not 'Case created'"
+          - "Function does NOT clear triageReasons when resolution is 'Case created' or empty/undefined"
+          - "Jest unit tests cover all 8 resolution-value and edge-case scenarios for the utility"
+          - "clearTriageReasonsIfResolved() is called in completeSaveActions() before the API call"
+          - "Jest unit tests in save.middleware.spec.ts cover triage clearing during save flow"
+          - "All existing tests in receiptable-utils.spec.ts continue to pass"
+          - "All 55+ existing tests in save.middleware.spec.ts continue to pass"
+          - "nx run orders-ui:test passes with zero failures"
+
+  # ===========================================================================
+  # BATCH 2 — Verification: Audit verification + Cypress tests (parallel)
+  # ===========================================================================
+  - batch: 2
+    parallel_execution: true
+    batch_rationale: >
+      Verification batch. Both UoWs depend on UoW-001 completion. T3 (audit
+      verification) and T4 (Cypress tests) have zero shared file writes,
+      operate in different test runners (Jest vs Cypress), and target different
+      concerns (audit trail vs UI behavior). Safe to parallelize — confirmed by
+      file dependency analysis showing no overlapping modifications.
+    uows:
+
+      - uow_id: "UOW-002"
+        title: "Verify triage reason preserved in audit log (AC2)"
+        source_task_ids: ["T3"]
+        assigned_role: "software-engineer"
+        priority_in_batch: 1
+        acceptance_criteria_mapped: ["AC2"]
+        dependencies: ["UOW-001"]
+        estimated_complexity: "moderate"
+
+        rationale: >
+          T3 is investigation + verification work for AC2. It has higher priority
+          in this batch because AC2 has structural risk — if the backend does NOT
+          capture pre-clear triage reasons, escalation may be needed. Earlier
+          completion = earlier signal on whether this AC is achievable from the
+          frontend alone.
+
+        files_to_review:
+          - path: "libs/shared/core/src/lib/services/audit.service.ts"
+            reason: "Understand audit API integration"
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/audit-history/"
+            reason: "Understand what the audit tab shows"
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/orders.store.ts"
+            reason: "Lines 630-631: critical comment about consumer-api server-side diffs"
+
+        files_to_potentially_modify:
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.ts"
+            action: "Add console.warn or structured log capturing pre-clear triage reasons (if needed)"
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.spec.ts"
+            action: "Add Jest test asserting API payload contains specimen data at time of API call"
+
+        key_references:
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/orders.store.ts"
+            reason: "Lines 630-631 contain critical evidence: 'Note the consumer-api will make an internal request to retrieve the original order from orders-orch. Consumer-api will then sort out what changed...' — this suggests backend computes diffs server-side and WILL detect triage reason clearing. Start investigation HERE."
+
+        context_for_engineer: |
+          ## Goal
+          Verify that AC2 ("Ensure the triage reason remains in the log") is
+          satisfied by the existing backend audit trail, and produce at least one
+          code-level artifact proving it.
+
+          ## CRITICAL STARTING POINT
+          orders.store.ts lines 630-631 contain a code comment stating that
+          consumer-api retrieves the "original" order internally and computes diffs
+          server-side. This strongly suggests the backend ALREADY captures what
+          changed — including triage reasons going from populated to empty.
+          **Start your investigation here** rather than exploring from scratch.
+
+          ## Investigation steps
+          1. Read the code comment at orders.store.ts lines 630-631 and confirm it
+             describes server-side diff behavior
+          2. Review AuditHistoryComponent to understand what the audit tab displays
+          3. Review audit.service.ts to understand the /v1/audit API integration
+          4. Determine whether the backend's server-side diff captures field-level
+             changes (specifically triageReasons going from populated → empty)
+
+          ## Required deliverable (at least ONE code artifact)
+          Per evaluator feedback (ISS-001): the Definition of Done requires at
+          minimum ONE code-level artifact, not just documentation. Choose one:
+
+          **Option A (preferred):** Write a Jest test in save.middleware.spec.ts
+          that asserts the order payload sent to updateOrder() still contains the
+          full specimen data (including triageReasons state) at the moment of the
+          API call. This proves the backend receives the data it needs for audit
+          trail computation.
+
+          **Option B (fallback):** If the audit mechanism is unclear, add a
+          `console.warn()` in save.middleware.ts that logs the pre-clear triage
+          reason values before clearTriageReasonsIfResolved() is called. This
+          creates a browser-side audit trail as an interim measure.
+
+          ## Supplementary deliverables
+          - Document findings as code comments near the clearing logic
+          - Write a manual QA test scenario for verifying audit log content in
+            the Audit History tab
+
+          ## What NOT to do
+          - Do NOT make backend changes — this is frontend-only scope
+          - Do NOT expand to full audit service refactoring
+          - If backend changes are needed, document the need and escalate
+
+        definition_of_done:
+          - "At least one code artifact: Jest test asserting API payload integrity OR console.warn capturing pre-clear triage reasons"
+          - "Investigation findings documented as code comments near the clearing logic in save.middleware.ts"
+          - "Manual QA test scenario written for verifying audit log content"
+          - "If orders.store.ts comment (lines 630-631) confirms server-side diffs, document this finding with a Jest test verifying payload integrity"
+          - "All existing tests continue to pass"
+
+      - uow_id: "UOW-003"
+        title: "Cypress component test for triage clearing on save flow"
+        source_task_ids: ["T4"]
+        assigned_role: "software-engineer"
+        priority_in_batch: 2
+        acceptance_criteria_mapped: ["AC1"]
+        dependencies: ["UOW-001"]
+        estimated_complexity: "moderate"
+
+        rationale: >
+          T4 provides UI-level integration verification for AC1. Lower priority
+          than UOW-002 because AC1 already has strong coverage from UoW-001's
+          Jest tests — this adds an additional testing layer but is not the sole
+          coverage source. Note: per evaluator feedback (ISS-002), this UoW maps
+          to AC1 only, NOT AC2 — it tests clearing behavior, not audit log
+          retention.
+
+        files_to_modify_or_create:
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.cy.ts"
+            action: "extend with triage clearing test cases (preferred — add to existing file)"
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill-triage-clearing.cy.ts"
+            action: "alternative: create new focused Cypress spec file"
+
+        key_references:
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-helpers/test-pill.test-helper.ts"
+            reason: "Test data fixtures: candidateTriageReasons, candidateTriageResolutions"
+          - path: "libs/pearls/specimen-accessioning/common/src/testing/locators/triageWorklistLocators.ts"
+            reason: "Selectors: triageReasonMultiselect, triageResolutionDropdown"
+          - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/"
+            reason: "Existing *.cy.ts files — 14 Cypress component test files for pattern reference"
+
+        context_for_engineer: |
+          ## Goal
+          Create Cypress component tests verifying the end-to-end UI behavior
+          of triage reason clearing when a resolution is set and Save is triggered.
+
+          ## Test cases
+
+          ### Positive case (triage reasons cleared)
+          1. Mount test-pill component with triage reasons set on a specimen
+          2. Set triage resolution to a non-'Case created' value (e.g., 'Issue resolved')
+          3. Trigger Save
+          4. Assert triage reasons are cleared from the specimen model
+
+          ### Negative case (triage reasons preserved)
+          1. Mount test-pill component with triage reasons set on a specimen
+          2. Set triage resolution to 'Case created'
+          3. Trigger Save
+          4. Assert triage reasons remain intact
+
+          ## Cypress testing patterns to follow
+          - Use `createStub(OrdersStore)` with `cy.stub()` and `signal()`
+          - Use `test-pill.test-helper.ts` fixtures: `candidateTriageReasons`,
+            `candidateTriageResolutions`
+          - Use `triageReasonMultiselect` and `triageResolutionDropdown` selectors
+            from `@rls/specimen-accessioning/common/testing`
+          - Use `autoDetectChanges: true` in mount config
+          - Follow the `getMountOptionsCurry` / `MountOptionsFn` pattern from
+            existing test-pill Cypress files
+
+          ## Important note on test scope
+          These may need to be integration-level tests if the save middleware is
+          NOT invoked during component mounting. In that case:
+          - Create a focused component test that verifies the UI state after
+            programmatic invocation of clearTriageReasonsIfResolved()
+          - OR stub the save middleware and verify it receives the expected
+            specimen data
+          - The goal is UI-level verification of clearing behavior, NOT a
+            full end-to-end save flow test
+
+          ## Running tests
+          ```bash
+          nx run orders-ui:component-test
+          ```
+          This uses @nx/cypress:cypress executor — completely independent of
+          Jest tests (different runner, different config).
+
+        definition_of_done:
+          - "Cypress component test verifies triage reasons are cleared when resolution is set to non-'Case created' and save is triggered"
+          - "Cypress component test verifies triage reasons are NOT cleared when resolution is 'Case created'"
+          - "Tests follow existing test-pill Cypress patterns (createStub, signal, test-helper fixtures)"
+          - "Test harness updated with any new data-test-id selectors if needed"
+          - "nx run orders-ui:component-test passes with no failures"
+
+# =============================================================================
+# Schedule Metadata
+# =============================================================================
+
+critical_path:
+  path: ["UOW-001", "UOW-002"]
+  rationale: >
+    UOW-001 is the foundation (all other UoWs depend on it). UOW-002 determines
+    minimum completion time because it has AC2 investigation risk that may require
+    escalation. UOW-003 can complete in parallel with UOW-002 and does not extend
+    the critical path.
+
+risk_ordered_items:
+  - uow_id: "UOW-001"
+    risk_reason: >
+      Modifies save.middleware.ts — critical path for ALL order saves, high churn
+      (20 commits in ~6 months), 55 existing tests. Bugs here block all save
+      operations. Also establishes the API contract consumed by UOW-002 and UOW-003.
+    early_placement: true
+  - uow_id: "UOW-002"
+    risk_reason: >
+      AC2 audit verification has uncertain outcome. If backend does NOT capture
+      pre-clear triage reasons via server-side diffs, may require escalation for
+      backend changes — which is out of frontend scope.
+    early_placement: false
+
+estimated_total_batches: 2
+
+parallelization_opportunities:
+  batch_2:
+    uows: ["UOW-002", "UOW-003"]
+    safety_rationale: >
+      No shared file modifications. UOW-002 potentially modifies save.middleware.ts
+      (add logging) while UOW-003 creates/extends Cypress test files under
+      test-pills/. Different test runners (Jest vs Cypress). Different concerns
+      (audit trail vs UI behavior). File dependency analysis confirmed zero
+      overlapping writes and only a read-only import dependency (test-pill-new.cy.ts
+      imports SaveMiddleware for stubbing, not co-modification).
+
+evaluator_feedback_incorporated:
+  - issue: "ISS-001"
+    action: "UOW-002 DoD requires at least one code-level artifact (Jest test OR console.warn). Documentation-only is not sufficient."
+  - issue: "ISS-002"
+    action: "UOW-003 maps to AC1 only, NOT AC2. T4 tests clearing behavior, not audit log retention. UOW-002 is sole owner of AC2."
+  - issue: "ISS-004"
+    action: "UOW-002 context_for_engineer explicitly references orders.store.ts lines 630-631 as the critical starting point for investigation."
+
+scheduling_decisions:
+  - decision: "Bundle T1+T2 into single UoW"
+    rationale: "T2 directly imports T1's output. Same engineer avoids API mismatches and enables seamless TDD flow across both layers."
+  - decision: "Parallelize UOW-002 and UOW-003 in batch 2"
+    rationale: "Zero shared file writes confirmed. Different test runners. Different AC coverage (AC2 vs AC1). No merge conflict risk."
+  - decision: "UOW-001 scheduled first (batch 1)"
+    rationale: "De-risk high-churn save.middleware.ts early. All downstream UoWs depend on it. Fail-fast on the most critical integration point."
+  - decision: "UOW-002 gets higher priority than UOW-003 in batch 2"
+    rationale: "AC2 has structural risk requiring investigation. Earlier completion = earlier escalation signal if backend changes needed."

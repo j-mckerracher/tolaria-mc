@@ -1,0 +1,135 @@
+story_id: "WI-4938096"
+qa_status: "pass"
+
+librarian_queries: []
+librarian_exploration_summaries: []
+
+acceptance_criteria_validation:
+  AC1:
+    description: "Remove hover for a canceled test that has not been saved yet (after save, the hover text should display like normal)"
+    status: "pass"
+    validation_method: "cypress_component_test + code_review"
+    evidence:
+      - type: "test_result"
+        reference: "test-pill.component.cy.ts → 'pending cancel (unsaved)' → 'should NOT display tooltip when hovering over canceled icon' — PASSED"
+        details: |
+          Cypress triggers mouseenter on testPillCancelledByTooltipTrigger and asserts
+          testPillCancelledByTooltipContent does not exist. Confirms tooltip is suppressed
+          for unsaved cancel (canceledOnUtc=undefined).
+      - type: "test_result"
+        reference: "test-pill.component.cy.ts → 'pending cancel (unsaved)' → 'should display canceled icon' — PASSED"
+        details: |
+          Confirms the red circle-minus icon still renders for unsaved cancel state
+          (testPillCancelledByTooltipTrigger exists with canceledIconClass).
+      - type: "test_result"
+        reference: "test-pill.component.cy.ts → 'canceled' → 'should display canceled reason when hovering over canceled icon' — PASSED"
+        details: |
+          Existing test confirms tooltip IS shown for saved cancel (canceledOnUtc=Date).
+          Asserts tooltip content contains 'Canceled by:' and 'Reason: DUPLICATE TEST REQUESTED'.
+          This validates the 'after save, the hover text should display like normal' clause of AC1.
+      - type: "manual_verification"
+        reference: "Code review of template change"
+        details: |
+          Line 61 of test-pill.component.html: [tooltipDisabled]="!isCanceled()"
+          isCanceled computed (test-pill.component.ts line 108-110):
+            return this.test()?.isCanceled && this.test()?.canceledOnUtc !== undefined
+          Logic analysis:
+            - Unsaved cancel: canceledOnUtc=undefined → isCanceled()=false → !isCanceled()=true → tooltipDisabled=true ✓
+            - Saved cancel: canceledOnUtc=Date → isCanceled()=true → !isCanceled()=false → tooltipDisabled=false ✓
+    notes: |
+      Both the unsaved (tooltip suppressed) and saved (tooltip shown) scenarios are validated
+      by Cypress tests and confirmed by code review. The implementation leverages PrimeNG's
+      built-in [tooltipDisabled] input and the existing isCanceled computed signal.
+
+regression_risk_assessment:
+  overall_risk: "low"
+  risk_areas:
+    - area: "Other tooltips in test-pill template"
+      risk_level: "low"
+      rationale: |
+        Three other pTooltip usages exist in the template:
+          - Line 100: tst.addedReason (added icon tooltip)
+          - Line 122: tst.reportedName (test name tooltip)
+          - Line 183: numberOfSpecimensInfoText (multi-specimen info tooltip)
+        None of these have [tooltipDisabled] added; they are independent pTooltip directives
+        and are not affected by the change to the canceled icon tooltip.
+      mitigation: "All 90 test-pill specs pass (86 passing, 4 pending, 0 failing)"
+    - area: "Receipted tooltip in test-pill-common"
+      risk_level: "low"
+      rationale: "test-pill-common is a separate component; no changes were made to it."
+      mitigation: "Separate component — no code path overlap with the canceled icon tooltip."
+    - area: "Canceled icon rendering"
+      risk_level: "low"
+      rationale: |
+        The @if (tst.isCanceled) gate that renders the icon+tooltip block is unchanged.
+        [tooltipDisabled] only controls tooltip visibility, not icon rendering.
+      mitigation: "Both 'canceled' and 'pending cancel (unsaved)' describe blocks assert icon renders."
+
+issues_found: []
+
+scope_verification:
+  files_modified:
+    - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.html"
+      change: "Added [tooltipDisabled]=\"!isCanceled()\" attribute at line 61"
+      lines_changed: 1
+    - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.cy.ts"
+      change: "Added 'pending cancel (unsaved)' describe block with 2 test cases (lines 841-883)"
+      lines_changed: 45
+  files_verified_unchanged:
+    - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.ts"
+      status: "no diff — confirmed unchanged"
+    - path: "libs/pearls/specimen-accessioning/common/src/testing/locators/test-pill.locators.ts"
+      status: "no diff — confirmed unchanged"
+  scope_assessment: "Changes are minimal and precisely scoped to the two expected files. No store, middleware, routing, or unrelated component changes."
+
+test_evidence:
+  cypress_component_test:
+    command: "npx nx component-test specimen-accessioning-orders-ui --skip-nx-cache --browser=chrome --spec='**/test-pill/test-pill.component.cy.ts'"
+    result: "PASSED"
+    specs: 90
+    passing: 86
+    pending: 4
+    failing: 0
+    new_tests:
+      - describe: "pending cancel (unsaved)"
+        test: "should display canceled icon"
+        status: "pass"
+      - describe: "pending cancel (unsaved)"
+        test: "should NOT display tooltip when hovering over canceled icon"
+        status: "pass"
+    existing_tests_still_passing:
+      - describe: "canceled"
+        test: "should display canceled icon"
+        status: "pass"
+      - describe: "canceled"
+        test: "should display canceled reason when hovering over canceled icon"
+        status: "pass"
+  lint:
+    command: "npx nx lint specimen-accessioning-orders-ui --skip-nx-cache"
+    result: "PASSED"
+    errors: 0
+    warnings: 0
+
+release_notes:
+  summary: "Tooltip on canceled test pill is now suppressed until the cancellation has been saved."
+  user_facing_changes:
+    - "Hovering over a canceled test icon no longer shows a tooltip for unsaved cancellations. After saving, the tooltip displays normally with 'Canceled by' and 'Reason' information."
+  breaking_changes: []
+  known_limitations: []
+
+evidence_manifest:
+  screenshots: []
+  videos:
+    - "dist/cypress/libs/pearls/specimen-accessioning/ui/orders-ui/videos/test-pill.component.cy.ts.mp4"
+  logs: []
+
+final_recommendation: "approve"
+conditions: null
+
+knowledge_summary: |
+  PrimeNG's pTooltip directive supports a [tooltipDisabled] input binding that can conditionally
+  suppress tooltip display without removing any tooltip infrastructure. This is the preferred
+  approach for conditionally hiding tooltips — it preserves the ng-template and all bindings for
+  when the tooltip should be shown. The existing isCanceled computed signal in TestPillComponent
+  (line 108-110) already distinguishes saved vs unsaved cancel by checking both isCanceled and
+  canceledOnUtc !== undefined, making it reusable for this guard without any TypeScript changes.

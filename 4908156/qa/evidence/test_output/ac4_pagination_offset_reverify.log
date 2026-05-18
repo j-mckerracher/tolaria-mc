@@ -1,0 +1,5 @@
+timestamp_utc: 2026-02-28T04:05:39Z
+formula: (pageNumber - 1) * pageSize
+page 1 => first 0
+page 2 => first 5
+page 3 => first 10

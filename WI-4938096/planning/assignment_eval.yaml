@@ -1,0 +1,230 @@
+# ══════════════════════════════════════════════════════════════
+# ASSIGNMENT EVALUATION — WI-4938096
+# ══════════════════════════════════════════════════════════════
+
+evaluation_id: "EVAL-ASSIGN-WI4938096-001"
+artifact_evaluated: "assignments.json"
+attempt_number: 1
+overall_result: "pass"
+score: 95
+
+# ══════════════════════════════════════════════════════════════
+# PROGRAMMATIC GATES
+# ══════════════════════════════════════════════════════════════
+programmatic_gates:
+  schema_valid: true
+  all_uows_scheduled: true
+  dependency_order_valid: true
+  no_duplicates: true
+  all_gates_passed: true
+  gate_details:
+    schema: "Valid JSON; all required top-level keys (story_id, execution_schedule, critical_path, risk_ordered_items, estimated_total_batches) present. UoW has all required fields (uow_id, source_task_ids, assigned_role, dependencies, definition_of_done, files_to_modify). Additional optional fields (implementation_context, files_to_verify_unchanged, acceptance_criteria_mapped) present."
+    completeness: "T1 and T2 mapped via source_task_ids in UOW-001. T3 accounted for via t3_disposition with decision='folded'. All 3 task_ids from tasks.yaml are covered."
+    dependency_order: "Single batch, single UoW — no cross-batch dependency violations possible. T2→T1 dependency is internal to UOW-001 (both source tasks in same UoW)."
+    duplicates: "1 unique UoW ID (UOW-001). No duplicates."
+
+# ══════════════════════════════════════════════════════════════
+# RUBRIC RESULTS
+# ══════════════════════════════════════════════════════════════
+rubric_results:
+
+  dependency_respect:
+    result: "pass"
+    details: |
+      UOW-001 has no external dependencies (dependencies: []).
+      T2 depends on T1 in tasks.yaml, but both are combined into UOW-001,
+      making this an internal ordering concern within a single UoW — no
+      cross-batch dependency violation is possible. The UoW rationale
+      explicitly justifies combining them: "T1 (template binding change)
+      and T2 (Cypress component tests) are tightly coupled."
+    violations: []
+
+  parallelism_safety:
+    result: "pass"
+    details: |
+      Single UoW in a single batch with parallel_execution=false.
+      No concurrent file access possible. File ownership is exclusive:
+        - test-pill.component.html → UOW-001 only
+        - test-pill.component.cy.ts → UOW-001 only
+      files_to_verify_unchanged explicitly guards:
+        - test-pill.component.ts (no TS changes needed)
+        - test-pill.locators.ts (locators unchanged)
+      Applied lesson LSN-20260305-03-ROUTE-OWNERSHIP correctly eliminates
+      concurrent-write risk.
+    risky_parallels: []
+
+  risk_ordering:
+    result: "pass"
+    details: |
+      Single UoW — risk ordering is trivially satisfied. The risk
+      assessment correctly identifies UOW-001 as low risk:
+        - Single HTML attribute addition ([tooltipDisabled])
+        - Leverages existing computed property (isCanceled)
+        - Additive Cypress test block (no modification of existing tests)
+        - No TypeScript logic changes, no store/middleware changes
+        - No new dependencies
+      Risk assessment is accurate and well-calibrated for the scope.
+    delayed_risks: []
+
+  completeness:
+    result: "pass"
+    details: |
+      All 3 task_ids from tasks.yaml are accounted for:
+        - T1 → mapped to UOW-001 via source_task_ids ✓
+        - T2 → mapped to UOW-001 via source_task_ids ✓
+        - T3 → folded via t3_disposition with justified rationale ✓
+
+      DoD coverage trace (task DoD → UOW-001 DoD):
+        T1.DoD.1 (template updated)      → UOW-001.DoD.1 (enhanced with line ~58)
+        T1.DoD.2 (bindings preserved)     → UOW-001.DoD.2 (enhanced with specific binding names)
+        T1.DoD.3 (no TS changes)          → UOW-001.DoD.3 (enhanced with line 108-110 ref)
+        T1.DoD.4 (TooltipModule import)   → UOW-001.DoD.4 (identical)
+        T1.DoD.5 (Cypress tests written)  → UOW-001.DoD.5-8 (expanded into specific test cases)
+        T1.DoD.6 (locators verified)      → UOW-001.DoD.9 (enhanced with specific locator names)
+        T1.DoD.7 (component-test passes)  → UOW-001.DoD.11 (identical)
+        T2.DoD.1 (unsaved describe block) → UOW-001.DoD.5
+        T2.DoD.2 (icon renders test)      → UOW-001.DoD.6
+        T2.DoD.3 (no tooltip test)        → UOW-001.DoD.7
+        T2.DoD.4 (existing tests pass)    → UOW-001.DoD.8
+        T2.DoD.5 (locators valid)         → UOW-001.DoD.9
+        T2.DoD.6 (component-test passes)  → UOW-001.DoD.11
+        T3.DoD.1 (lint passes)            → UOW-001.DoD.10
+        T3.DoD.2 (component-test passes)  → UOW-001.DoD.11
+        T3.DoD.3-6 (UI QA items)          → t3_disposition.qa_stage_items (4 items)
+
+      All DoD items preserved — UOW-001 DoD items are enhanced versions
+      with more specific details (line numbers, locator names, selector IDs).
+    missing_task_ids: []
+    extra_task_ids: []
+
+  rationale_quality:
+    result: "pass"
+    details: |
+      Rationale is comprehensive at every level:
+        1. UoW rationale: Clearly explains why T1+T2 are combined — tight
+           coupling, same engineer, eliminates handoff overhead.
+        2. Batch rationale: "Single implementation UoW — no parallelization
+           needed" — appropriate for scope.
+        3. T3 disposition rationale: Clear separation — mechanical checks
+           (lint + component-test) folded into DoD, UI QA items deferred
+           to QA stage where cross-concern visual validation belongs.
+        4. Implementation context: Exceptionally detailed — includes approach
+           label ("GUARD TWEAK"), key insight (isCanceled computed semantics),
+           critical warning (correcting previous incorrect plan), and
+           existing test compatibility note.
+        5. Applied lessons: Both lessons cited with specific why_applied
+           explanations tied to the schedule design.
+    missing_rationale_batches: []
+
+# ══════════════════════════════════════════════════════════════
+# ADDITIONAL RUBRIC CRITERIA (per evaluation request)
+# ══════════════════════════════════════════════════════════════
+
+  task_to_uow_mapping:
+    result: "pass"
+    details: |
+      T1+T2 combination justified: both modify files in the same component
+      directory, T2 directly depends on T1, and the template change requires
+      immediate test verification. Combining eliminates the handoff overhead
+      and ensures atomic delivery.
+
+      T3 fold-in justified: T3 is type="verification" with zero files_to_modify.
+      Its two categories of checks are correctly split:
+        - Mechanical (lint + component-test): folded into UOW-001 DoD items 10-11
+        - Visual/UI QA: deferred to qa_stage_items (4 specific checklist items)
+      This is the correct pattern — verification tasks without code changes
+      should not be separate UoWs.
+
+  file_ownership_safety:
+    result: "pass"
+    details: |
+      Zero file conflicts. All modified files are exclusively owned by UOW-001:
+        - test-pill.component.html → UOW-001 (modify)
+        - test-pill.component.cy.ts → UOW-001 (modify)
+      Guard files (files_to_verify_unchanged) are explicitly listed:
+        - test-pill.component.ts → must not change
+        - test-pill.locators.ts → must not change
+      This explicit guard list prevents scope creep beyond the intended change.
+
+  implementation_context_quality:
+    result: "pass"
+    details: |
+      Implementation context is immediately actionable for a software engineer:
+        - approach: "GUARD TWEAK" — clear pattern label
+        - key_insight: Exact semantics of isCanceled() computed and how
+          !isCanceled() maps to tooltipDisabled for both states
+        - critical_warning: Explicit correction of a previous incorrect plan
+          that would have broken AC1 — prevents repeating the same mistake
+        - existing_test_note: Precise identification of existing test setup
+          (line ~747, canceledOnUtc = new Date) as SAVED cancel, distinguishing
+          it from the NEW unsaved cancel test block needed
+      Engineer can begin implementation without any ambiguity resolution.
+
+  batch_ordering_appropriateness:
+    result: "pass"
+    details: |
+      Single-batch, single-UoW approach is appropriate for this scope:
+        - 1 HTML attribute addition + 1 additive Cypress test block
+        - 2 files to modify, both in same component directory
+        - Estimated ~2 story points
+        - No cross-component or cross-library changes
+        - No store/middleware/routing changes
+      Over-batching this into multiple UoWs would add overhead without benefit.
+
+# ══════════════════════════════════════════════════════════════
+# ISSUES
+# ══════════════════════════════════════════════════════════════
+issues: []
+  # No critical, high, or medium issues found.
+  # Minor observations captured in notes section.
+
+actionable_fixes_summary: []
+  # No fixes required — all gates pass and all rubric criteria satisfied.
+
+# ══════════════════════════════════════════════════════════════
+# SCHEDULE ANALYSIS
+# ══════════════════════════════════════════════════════════════
+schedule_analysis:
+  total_batches: 1
+  total_uows: 1
+  source_tasks_covered: 3  # T1, T2 (mapped), T3 (folded)
+  critical_path_valid: true
+  critical_path_length: 1  # Single UoW
+  estimated_parallelism_benefit: "N/A — single UoW, no parallelism applicable"
+  files_modified_count: 2
+  files_guarded_count: 2
+
+# ══════════════════════════════════════════════════════════════
+# ESCALATION & NOTES
+# ══════════════════════════════════════════════════════════════
+escalation_recommendation: null
+
+notes: |
+  STRENGTHS:
+    1. Correct architectural decision: Using [tooltipDisabled] instead of removing
+       tooltip infrastructure preserves AC1's dual requirement (suppress before save,
+       show after save). The critical_warning in implementation_context prevents
+       regression to the previous incorrect approach.
+
+    2. Excellent DoD granularity: UOW-001's 11 DoD items are more specific than
+       the source task DoDs — adding line numbers, specific locator names, and
+       exact selector IDs. This reduces ambiguity for the implementing engineer.
+
+    3. Proper T3 disposition: Mechanical checks folded into DoD, UI QA deferred
+       to QA stage. This avoids creating a verification-only UoW that would add
+       scheduling overhead without code changes.
+
+    4. Guard files (files_to_verify_unchanged): Explicitly listing test-pill.component.ts
+       and test-pill.locators.ts as "must not change" is a strong scope control
+       mechanism that prevents unnecessary modifications.
+
+    5. Applied lessons are relevant and correctly cited with specific rationale.
+
+  MINOR OBSERVATIONS (not scored as issues):
+    - The acceptance_criteria_mapped only lists ["AC1"], which is correct since
+      the story has only one AC. No coverage gap.
+    - parallelization_opportunities is empty ({}) — appropriate for single UoW.
+    - The QA stage items in t3_disposition are well-specified with 4 distinct
+      visual verification scenarios.
+
+verdict: "PASS"

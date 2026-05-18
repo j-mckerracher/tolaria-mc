@@ -1,0 +1,47 @@
+feedback_id: "FB-001"
+submitted_at: "2026-03-31T19:10:00Z"
+issues:
+  - issue_id: "FB-001-01"
+    type: "bug"
+    severity: "high"
+    description: |
+      The "Multiple" indicator shows in the parent test pill even when only ONE specimen has
+      a non-empty selection and all other specimens are empty/unset. For example, with 4 specimens
+      where only specimen 1 has specimenAttributes=['LKBAG'] and specimens 2-4 have specimenAttributes=[],
+      the parent pill shows "Multiple" instead of "LKBAG".
+
+      Same behavior affects Triage Reason: only specimen 1 has triageReasons=['MIS_AGE_...'] and
+      specimens 2-4 are empty, yet the parent pill shows "Multiple".
+
+      The root cause is in `hasMultiple()` in tests.middleware.ts (line 86-98). It uses
+      `R.pluck(prop, specimens)` + `R.uniq()` which counts empty values ([], '') as distinct
+      from non-empty values. With `[['LKBAG'], [], [], []]`, uniq finds 2 unique values → "Multiple".
+
+      The fix should filter out empty/falsy/unset values before checking uniqueness:
+      - For string fields: filter out '', undefined, null
+      - For array fields: filter out [], undefined, null
+      Only THEN check if there are multiple distinct non-empty values.
+
+    affected_acs: ["AC1", "AC2"]
+    reproduction_steps: |
+      1. Open a test with 4 specimens
+      2. Select a Specimen Attribute (e.g., "LKBAG") on only one specimen
+      3. Leave the other 3 specimens' Specimen Attribute empty
+      4. Observe the parent test pill shows "Multiple" instead of "LKBAG"
+      5. Same for Triage Reason: set one specimen's Triage Reason, leave others empty
+      6. Parent pill shows "Multiple" instead of the single selected reason
+    expected_behavior: |
+      When only one KIND of non-empty selection exists across all specimens (even if some are empty),
+      the parent pill should show that single value, not "Multiple".
+      "Multiple" should only appear when there are genuinely DIFFERENT non-empty values across specimens.
+    status: "open"
+    remediation_uow: null
+    resolved_at: null
+
+general_notes: |
+  The hasMultiple() function needs to be updated to ignore empty/falsy values before
+  checking uniqueness. This affects both specimenAttributes (array field) and
+  triageResolution (string field), and potentially triageReasons (array field) as well.
+  All existing fields that use hasMultiple() should be verified to still work correctly.
+
+approval_status: "changes_requested"

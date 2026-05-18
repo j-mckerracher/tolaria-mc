@@ -1,0 +1,183 @@
+{
+  "qa_report_id": "QA-4729040-001",
+  "generated_at": "2025-07-17T20:00:00Z",
+  "change_id": "4729040",
+  "ac_validation": [
+    {
+      "ac_id": "AC1",
+      "description": "The tool tip stays open if I hover over it",
+      "status": "PASS",
+      "implementation_evidence": {
+        "uow_ids": ["UOW-002", "UOW-003"],
+        "description": "InteractiveTooltipComponent created at libs/shared/ui/components/src/lib/interactive-tooltip.component.ts. Uses mouseenter/mouseleave handlers on both trigger and content with configurable hideDelay (default 300ms). onMouseEnter cancels hide timeout, keeping tooltip visible when hovering."
+      },
+      "test_evidence": {
+        "test_files": [
+          "libs/shared/ui/components/src/lib/interactive-tooltip.component.cy.ts"
+        ],
+        "test_count": 10,
+        "test_names": [
+          "should show tooltip on trigger hover",
+          "should keep tooltip visible when moving from trigger to tooltip content",
+          "should keep tooltip visible when re-entering trigger before delay expires",
+          "should hide tooltip after delay when mouse leaves",
+          "should respect custom hideDelay value"
+        ]
+      },
+      "notes": "Verified component code implements hover-to-stay-open via cancelHideTimeout() in onMouseEnter handler."
+    },
+    {
+      "ac_id": "AC2",
+      "description": "Display the person ID as a clickable link",
+      "status": "PASS",
+      "implementation_evidence": {
+        "uow_ids": ["UOW-001"],
+        "description": "PersonIdLinkComponent created at libs/shared/ui/components/src/lib/person-id-link.component.ts. Uses anchor tag with computed personUrl signal generating https://quarterly.mayo.edu/directoryui/personDetails/{personId}. Template includes target='_blank' and rel='noopener noreferrer'."
+      },
+      "test_evidence": {
+        "test_files": [
+          "libs/shared/ui/components/src/lib/person-id-link.component.cy.ts"
+        ],
+        "test_count": 4,
+        "test_names": [
+          "should display the person ID as link text",
+          "should have href containing correct quarterly URL with personId",
+          "should have target=\"_blank\" attribute",
+          "should have rel=\"noopener noreferrer\" attribute"
+        ]
+      },
+      "notes": "Verified inline template in component renders <a> tag with proper attributes."
+    },
+    {
+      "ac_id": "AC3",
+      "description": "Clicking the link opens a new tab with the quarterly page for that person",
+      "status": "PASS",
+      "implementation_evidence": {
+        "uow_ids": ["UOW-001"],
+        "description": "PersonIdLinkComponent template uses target='_blank' for new tab behavior and constructs URL as https://quarterly.mayo.edu/directoryui/personDetails/{personId} via computed signal."
+      },
+      "test_evidence": {
+        "test_files": [
+          "libs/shared/ui/components/src/lib/person-id-link.component.cy.ts",
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.cy.ts"
+        ],
+        "test_count": 6,
+        "test_names": [
+          "should have target=\"_blank\" attribute",
+          "should have correct quarterly URL in href"
+        ]
+      },
+      "notes": "Code verified: personUrl computed signal generates correct URL pattern."
+    },
+    {
+      "ac_id": "AC4",
+      "description": "Person ID is clickable in Cancelled by field",
+      "status": "PASS",
+      "implementation_evidence": {
+        "uow_ids": ["UOW-009"],
+        "description": "test-pill.component.html lines 73-93 use mcs-interactive-tooltip wrapping the cancel icon, with mcs-person-id-link [personId]=\"tst.canceledBy ?? ''\" inside the tooltip content."
+      },
+      "test_evidence": {
+        "test_files": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.cy.ts"
+        ],
+        "test_count": 5,
+        "test_names": [
+          "should show tooltip on trigger hover",
+          "should keep tooltip visible when hovering over content",
+          "should display person ID as clickable link",
+          "should have link with quarterly URL",
+          "should open link in new tab"
+        ]
+      },
+      "notes": "Code verified: <mcs-person-id-link [personId]=\"tst.canceledBy ?? ''\" data-test-id=\"cancel-person-id-link\" /> present on line 91."
+    },
+    {
+      "ac_id": "AC5",
+      "description": "Person ID is clickable in Notes field",
+      "status": "PASS",
+      "implementation_evidence": {
+        "uow_ids": ["UOW-005", "UOW-010", "UOW-013", "UOW-014"],
+        "description": "note.component.html (orders-ui) lines 5-9 use mcs-person-id-link [personId]=\"note()?.actor ?? ''\" wrapped with data-test-id='note-actor-link'. PersonIdLinkComponent imported in note.component.ts."
+      },
+      "test_evidence": {
+        "test_files": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.cy.ts"
+        ],
+        "test_count": 5,
+        "test_names": [
+          "should display actor as clickable link",
+          "should have correct quarterly URL in href",
+          "should open in new tab (target=_blank)",
+          "should have security attributes (rel=noopener noreferrer)",
+          "should have link text matching actor value"
+        ]
+      },
+      "notes": "Verified in orders-ui note component. The shared library note component (libs/shared/ui/components) was NOT modified - only the specimen-accessioning orders-ui note component."
+    },
+    {
+      "ac_id": "AC6",
+      "description": "Person ID is clickable in Receipted field",
+      "status": "PASS",
+      "implementation_evidence": {
+        "uow_ids": ["UOW-004", "UOW-007", "UOW-008", "UOW-011", "UOW-012"],
+        "description": "test-pill-common.component.html lines 145-165 use mcs-interactive-tooltip with mcs-person-id-link [personId]=\"receiptedBy()\" inside the tooltip content. Computed signals receiptedBy() and receiptedAtFormatted() added to component."
+      },
+      "test_evidence": {
+        "test_files": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component_notDefaults_receipted.cy.ts",
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component_receiptedTooltip.cy.ts"
+        ],
+        "test_count": 14,
+        "test_names": [
+          "should show tooltip on info icon hover",
+          "should keep tooltip visible when hovering over content",
+          "should display receiptedBy as clickable link",
+          "should have correct quarterly URL in href",
+          "should open in new tab"
+        ]
+      },
+      "notes": "Code verified: <mcs-person-id-link [personId]=\"receiptedBy()\" data-test-id=\"receipted-person-id-link\" /> present on line 162."
+    }
+  ],
+  "overall_status": "PASS",
+  "summary": "All 6 acceptance criteria validated and PASS. Implementation creates two reusable components (PersonIdLinkComponent and InteractiveTooltipComponent) and integrates them in Cancel tooltip, Receipted tooltip, and Notes actor field. Tests verify tooltip hover behavior, link visibility, correct quarterly URL, and new tab opening with security attributes.",
+  "issues_found": [],
+  "recommendations": [
+    "Consider updating the shared library note component (libs/shared/ui/components/src/lib/notes/notes-container/note/) if person ID links are desired in other applications using that component.",
+    "The implementation creates two separate PersonIdLinkComponent files (one inline template at root level, one with external template in notes/ subfolder). Consider consolidating to a single component location."
+  ],
+  "code_review_summary": {
+    "components_created": [
+      {
+        "name": "PersonIdLinkComponent",
+        "path": "libs/shared/ui/components/src/lib/person-id-link.component.ts",
+        "features": ["input signal for personId", "computed signal for URL", "target=_blank", "rel=noopener noreferrer"]
+      },
+      {
+        "name": "InteractiveTooltipComponent",
+        "path": "libs/shared/ui/components/src/lib/interactive-tooltip.component.ts",
+        "features": ["hideDelay input", "signal-based visibility", "mouseenter/mouseleave handlers", "ng-content projections for trigger and tooltip"]
+      }
+    ],
+    "components_modified": [
+      "test-pill.component.html - Cancel tooltip uses mcs-interactive-tooltip + mcs-person-id-link",
+      "test-pill-common.component.html - Receipted tooltip uses mcs-interactive-tooltip + mcs-person-id-link",
+      "note.component.html (orders-ui) - Actor field uses mcs-person-id-link"
+    ],
+    "exports_verified": [
+      "PersonIdLinkComponent exported from libs/shared/ui/components/src/index.ts",
+      "InteractiveTooltipComponent exported from libs/shared/ui/components/src/index.ts"
+    ]
+  },
+  "test_summary": {
+    "total_uows_with_tests": 14,
+    "test_categories": {
+      "interactive_tooltip": 10,
+      "person_id_link": 4,
+      "cancel_tooltip_integration": 5,
+      "receipted_tooltip_integration": 14,
+      "notes_actor_link": 5
+    }
+  }
+}

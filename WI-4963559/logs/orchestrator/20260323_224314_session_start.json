@@ -1,0 +1,27 @@
+{
+  "log_type": "orchestrator",
+  "event_type": "session_start",
+  "timestamp": "2026-03-23T22:43:14Z",
+  "change_id": "WI-4963559",
+  "workflow_state": {
+    "current_state": "INTAKE",
+    "previous_state": null,
+    "iteration_counts": {}
+  },
+  "event_details": {
+    "story_title": "Remove triage reason if resolved",
+    "ac_count": 2,
+    "models_configured": {
+      "software-engineer": "claude-opus-4.6",
+      "reference-librarian": "gpt-5.2",
+      "task-generator": "claude-opus-4.6"
+    },
+    "ado_source": {
+      "work_item_id": 4963559,
+      "organization": "https://dev.azure.com/mclm",
+      "project": "Mayo Collaborative Services"
+    }
+  },
+  "next_action": "Present normalized ACs for user confirmation, then proceed to TaskPlan",
+  "notes": "ACs extracted from System.Description (no separate AcceptanceCriteria field). Code repo set to current working directory."
+}

@@ -1,0 +1,127 @@
+story_id: '4908156'
+qa_status: pass
+librarian_queries:
+  - query: QA validation context for change 4908156 (prior learnings, file locations, unresolved questions, evidence standards)
+    confidence_received: full
+    answer_summary: Received full-confidence guidance on AC-intent-first scoring, mandatory entry-path coverage, full filter pipeline tracing, and known risk areas.
+  - query: QA re-verification context for 4908156 (pagination offset standards, AC4 criteria, standing questions, reporting expectations)
+    confidence_received: full
+    answer_summary: Confirmed fixed formula target, AC4 expected offsets (0/5/10), no unresolved standing questions, and report-update requirements.
+librarian_exploration_summaries: []
+acceptance_criteria_validation:
+  AC1:
+    status: pass
+    validation_method: code_trace + test_result
+    evidence:
+      type: manual_verification
+      reference: 'Pipeline verified:
+
+        - ds-multiselect emits handleChange (libs/shared/ui/design-system/src/lib/components/multiselect/multi-select.component.ts:84-97)
+
+        - PrimeMCSTable emits filterChange from onDropdownFilterChange (libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts:155-161)
+
+        - Triage table forwards filterChange (libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-worklist-table/triage-worklist-table.component.ts:81-82,144-146)
+
+        - Feature routes triageReasons to service (libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.ts:118-129)
+
+        - Service maps selected values into request params (libs/shared/data-access/orders-data-access/src/lib/services/triage-worklist.service.ts:207-226)
+
+        '
+    notes: 'Validated against AC intent (header-driven multi-select filtering with propagation to server request state). Timestamp: 2026-02-27T21:00:00Z.'
+  AC2:
+    status: pass
+    validation_method: code_inspection
+    evidence:
+      type: manual_verification
+      reference: "Triage Reasons column configured as multiselect in header:
+
+        - filterType: 'multiselect' and filterOptions set (libs/pearls/specimen-accessioning/common/src/lib/constants/constants.ts:206-213)
+
+        - primemcs table renders <ds-multiselect> for multiselect columns in filter row (libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.html:88-103)
+
+        "
+    notes: 'Dropdown in header is explicitly the multiselect filter component. Timestamp: 2026-02-27T21:00:00Z.'
+  AC3:
+    status: pass
+    validation_method: code_inspection + regression_test
+    evidence:
+      type: test_result
+      reference:
+        'Type-ahead enabled via [filter]="true" and [fieldToSortBy]="''label''" on ds-multiselect (libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.html:95-98).
+
+        ds-multiselect forwards filter input to PrimeNG p-multiselect [filter] binding (libs/shared/ui/design-system/src/lib/components/multiselect/multi-select.component.html:16-18).
+
+        Regression test evidence: agent-context/4908156/qa/evidence/test_output/test_design-system_multi-select.log
+
+        '
+    notes: 'Satisfies on-the-fly option filtering intent through PrimeNG filter behavior. Timestamp: 2026-02-27T21:00:00Z.'
+  AC4:
+    status: pass
+    validation_method: code_inspection + manual_verification + test_result + build_result
+    evidence:
+      type: manual_verification
+      reference:
+        'Fix confirmed in service: _first linkedSignal now computes (pageNumber - 1) * pageSize (libs/shared/data-access/orders-data-access/src/lib/services/triage-worklist.service.ts:101-103).
+
+        Offset re-check evidence (pageSize=5): Page1=>0, Page2=>5, Page3=>10 (agent-context/4908156/qa/evidence/test_output/ac4_pagination_offset_reverify.log).
+
+        Regression test evidence: agent-context/4908156/qa/evidence/test_output/test_orders-data-access_reverify.log and agent-context/4908156/qa/evidence/test_output/test_specimen-accessioning-triage-worklist-ui_reverify.log.
+
+        Build evidence: agent-context/4908156/qa/evidence/test_output/build_rls-accession-portal-ui_reverify.log.'
+    notes: 'AC4 re-verified after QA-4908156-001 fix. Pagination offset is now consistent with 1-based pageNumber state and PrimeNG first-offset semantics. Timestamp: 2026-02-28T04:06:00Z.'
+regression_risk_assessment:
+  overall_risk: low
+  risk_areas:
+    - area: Triage worklist pagination offset
+      risk_level: low
+      rationale: AC4 defect formula was corrected and offsets validated for pages 1-3 with pageSize 5.
+      mitigation: Keep unit/integration coverage for page transitions and first-offset behavior.
+    - area: Build-time warnings outside change scope
+      risk_level: low
+      rationale: Build completed successfully with pre-existing warnings (budget/CommonJS/CSS selector warnings).
+      mitigation: Track warnings separately; no functional regression found for this change.
+issues_found:
+  - issue_id: QA-4908156-001
+    type: bug
+    severity: low
+    description: Initial paginator first-offset calculation is inconsistent with declared 1-based page numbering in TriageWorklistService. (Resolved in re-verification.)
+    reproduction_steps:
+      - 'Inspect TriageWorklistService comments and state: _pageNumber is documented as 1-based and initialized to 1 (triage-worklist.service.ts:83-85).'
+      - 'Inspect _first linkedSignal formula: pageNumber() * pageSize() (triage-worklist.service.ts:101-103).'
+      - Evaluate initial values (1 * 5) => first=5, which corresponds to second-page offset in PrimeNG semantics.
+      - Observe UI caption logic uses first() for range display (triage-worklist-table.component.html:7-9), so first load can report incorrect range.
+    expected_behavior: For first page with 1-based page numbering, first offset should be 0 and UI/reporting should align with first page results.
+    actual_behavior: Previously observed incorrect initial offset. Re-verification confirms corrected behavior.
+    affected_ac: AC4
+    recommended_action: No further remediation required for this change.
+    requires_escalation: false
+release_notes:
+  summary: Post-fix QA re-verification confirms triage pagination offset bug is resolved and all acceptance criteria now pass.
+  user_facing_changes:
+    - Triage worklist first-page pagination offset now initializes correctly (page 1 starts at first=0).
+    - Pagination progression now aligns with expected offsets (page 2 first=5, page 3 first=10 for pageSize 5).
+    - Previously validated triage reason multiselect and type-ahead behaviors remain intact.
+  breaking_changes: []
+  known_limitations:
+    - No live backend contract/integration environment verification in this QA run.
+evidence_manifest:
+  screenshots: []
+  videos: []
+  logs:
+    - agent-context/4908156/qa/evidence/test_output/build_rls-accession-portal-ui.log
+    - agent-context/4908156/qa/evidence/test_output/test_specimen-accessioning-triage-worklist-ui.log
+    - agent-context/4908156/qa/evidence/test_output/lint_orders-data-access.log
+    - agent-context/4908156/qa/evidence/test_output/lint_core.log
+    - agent-context/4908156/qa/evidence/test_output/lint_design-system.log
+    - agent-context/4908156/qa/evidence/test_output/lint_specimen-accessioning-common.log
+    - agent-context/4908156/qa/evidence/test_output/lint_specimen-accessioning-triage-worklist-feat.log
+    - agent-context/4908156/qa/evidence/test_output/lint_specimen-accessioning-triage-worklist-ui.log
+    - agent-context/4908156/qa/evidence/test_output/test_design-system_primemcs-table.log
+    - agent-context/4908156/qa/evidence/test_output/test_design-system_multi-select.log
+    - agent-context/4908156/qa/evidence/test_output/test_specimen-accessioning-common.log
+    - agent-context/4908156/qa/evidence/test_output/ac4_pagination_offset_reverify.log
+    - agent-context/4908156/qa/evidence/test_output/test_orders-data-access_reverify.log
+    - agent-context/4908156/qa/evidence/test_output/test_specimen-accessioning-triage-worklist-ui_reverify.log
+    - agent-context/4908156/qa/evidence/test_output/build_rls-accession-portal-ui_reverify.log
+final_recommendation: approve
+knowledge_summary: 'Re-verification confirms QA-4908156-001 is fixed: TriageWorklistService now computes _first as (pageNumber - 1) * pageSize, matching 1-based pageNumber state and expected paginator offset semantics. AC4 now passes with explicit offset evidence (Page1=0, Page2=5, Page3=10) and no blocking standing questions. Requested tests and build succeeded, so AC1-AC4 are all PASS and the change is approved.'

@@ -1,0 +1,242 @@
+evaluation_id: 'EVAL-4727830-TASKS-001'
+artifact_evaluated: 'tasks.yaml'
+attempt_number: 1
+overall_result: 'pass'
+score: 7
+
+programmatic_gates:
+  schema_valid: true
+  ac_coverage_complete: true
+  dependency_graph_valid: true
+  task_count_in_range: true # 2 tasks, range is [2, 15]
+  all_gates_passed: true
+
+rubric_results:
+  ac_coverage:
+    result: 'pass'
+    details: >
+      AC1 ("When a test with zero specimens is saved, the paperwork label prints
+      when the save button is pressed") is mapped to both TASK-001 (implementation)
+      and TASK-002 (unit tests). Full coverage confirmed.
+    missing_acs: []
+
+  dependency_correctness:
+    result: 'pass'
+    details: >
+      TASK-001 has no dependencies; TASK-002 depends on TASK-001.
+      Topological sort: TASK-001 → TASK-002. Valid DAG, no cycles.
+    cycles_detected: []
+    ordering_issues: []
+
+  granularity:
+    result: 'pass'
+    details: >
+      2 tasks for a single-file code change plus its test file is acceptable.
+      The change is low-complexity and confined to one service (SaveMiddleware).
+      A 3rd task could be argued for (e.g., updating the existing spec that
+      asserts receiptedOnUtc=undefined → no print), but the plan is workable as-is.
+    task_count: 2
+    micro_step_violations: []
+
+  clarity:
+    result: 'warning'
+    details: >
+      TASK-001 description has three sub-points with decreasing specificity.
+      Points 1 and 2 clearly describe the receiptedOnUtc bypass. Point 3,
+      however, is vague: "Ensure saveOrder correctly identifies the test
+      to print labels for, even if isReceipted might be false (though focus
+      on the receiptedOnUtc check first)." This leaves the implementer
+      unclear on whether the saveOrder() selectedTestMayoTestId capture
+      (line 168-170) actually needs modification or not.
+    vague_tasks:
+      - task_id: 'TASK-001'
+        vague_element: 'description point 3'
+        reason: >
+          Ambiguous about whether saveOrder() line 168-170
+          (test.selected && test.isReceipted) needs changing. Phrased as
+          a maybe rather than a clear implementation step.
+
+issues:
+  - issue_id: 'ISSUE-001'
+    severity: 'medium'
+    category: 'clarity'
+    description: >
+      TASK-001 point 3 is ambiguous about modifying the selectedTestMayoTestId
+      capture in saveOrder(). The current code at line 168-170 captures the
+      mayoTestId only when `test.selected && test.isReceipted`. If a zero-specimen
+      test can have isReceipted=false when saved, this guard would prevent
+      selectedTestMayoTestId from being set, and autoPrintLabelsForReceiptedTest
+      would exit at `if (!mayoTestId) return` (line 305) before the receiptedOnUtc
+      check is even reached. The plan should clarify whether this scenario is
+      in scope or out of scope.
+    location: 'TASK-001 description point 3'
+    actionable_fix: >
+      Rewrite TASK-001 description to explicitly state one of:
+      (a) "The saveOrder() capture at line 168-170 does NOT need modification
+      because zero-specimen tests will have isReceipted=true when receipted by
+      the user" — if this is the confirmed behavior, OR
+      (b) "Modify line 168-170 to also capture selectedTestMayoTestId for tests
+      where test.zeroSpecimens === true regardless of isReceipted status" — if
+      zero-specimen tests can have isReceipted=false.
+
+  - issue_id: 'ISSUE-002'
+    severity: 'low'
+    category: 'clarity'
+    description: >
+      TASK-001 point 1 says to "import hasZeroSpecimens logic (or duplicate
+      check)" but hasZeroSpecimens is a private method on LabelRulesService
+      (label-rules.service.ts line 234). It cannot be imported. The TestModel
+      already has a public `zeroSpecimens` boolean property (e.g., test.zeroSpecimens
+      === true) which is the simplest approach and is already used throughout
+      the codebase (tests.middleware.ts line 335, label-rules.service.ts line 236).
+    location: 'TASK-001 description point 1'
+    actionable_fix: >
+      Replace "Import hasZeroSpecimens logic (or duplicate check)" with
+      "Use the test.zeroSpecimens === true property directly on the TestModel
+      to identify zero-specimen tests. Do NOT import or duplicate hasZeroSpecimens
+      from LabelRulesService (it is private and checks additional conditions
+      like numOfSpecimens and triage reasons that are not relevant at the
+      middleware guard level)."
+
+  - issue_id: 'ISSUE-003'
+    severity: 'medium'
+    category: 'clarity'
+    description: >
+      TASK-002 does not mention the existing test at spec line 1051-1080
+      ("should not call label print service to auto print labels if selected
+      test is not receipted") which asserts that receiptedOnUtc=undefined leads
+      to NO label printing. After TASK-001's changes, this existing test may
+      need updating to distinguish between "not receipted, not zero specimens"
+      (still no print) and "not receipted, zero specimens" (should print).
+      Failure to address this will likely cause the existing test to fail or
+      produce a false positive.
+    location: 'TASK-002'
+    actionable_fix: >
+      Add to TASK-002 description: "Update the existing test 'should not call
+      label print service to auto print labels if selected test is not receipted'
+      (line ~1051) to ensure it uses a test fixture WITHOUT zeroSpecimens=true,
+      so it continues to validate the non-zero-specimen guard. Then add a NEW
+      test case for zero-specimen tests with receiptedOnUtc=undefined that
+      asserts labels ARE printed."
+
+  - issue_id: 'ISSUE-004'
+    severity: 'low'
+    category: 'clarity'
+    description: >
+      The story context references file paths in `data-access/src/lib/services/`
+      but the actual files are in `ui/orders-ui/src/lib/services/`. The task plan
+      itself correctly locates save.middleware.ts but does not list label-rules.service.ts
+      or label-print.service.ts as files to modify (correctly, since they don't need
+      changes). Just noting the path discrepancy in the story context — it does not
+      affect the task plan.
+    location: 'general'
+    actionable_fix: 'No action needed on the task plan. The story context paths are informational only.'
+
+actionable_fixes_summary:
+  - 'ISSUE-001: Clarify TASK-001 point 3 — explicitly decide if saveOrder() line 168-170 (isReceipted check) needs modification for zero-specimen tests, and state the rationale.'
+  - "ISSUE-002: Replace 'import hasZeroSpecimens' with 'use test.zeroSpecimens === true directly' in TASK-001 point 1."
+  - 'ISSUE-003: Expand TASK-002 to include updating the existing test at line ~1051 that currently asserts receiptedOnUtc=undefined → no print.'
+
+escalation_recommendation: null
+
+notes: |
+  ARCHITECTURE VALIDATION — The downstream label-generation pipeline already
+  supports zero-specimen tests correctly:
+
+    - LabelRulesService.getSpecimenLabelsForTest (line 91-93): when
+      test.specimens is empty, returns createNonSpecimenLabels()
+    - LabelRulesService.createNonSpecimenLabels (line 147-149): when
+      hasZeroSpecimens(test) is true, pushes an AdditionalPaperwork label
+    - LabelPrintService.autoPrintLabelsForReceiptedTest: calls
+      getAllLabelsForTest and prints whatever labels are returned
+
+  The ONLY blockers are the guards in SaveMiddleware.autoPrintLabelsForReceiptedTest:
+    1. Line 305: `if (!mayoTestId) return` — fails if saveOrder() didn't capture it
+    2. Line 315: `if (selectedTest.receiptedOnUtc === undefined) return` — the primary fix target
+
+  The plan correctly identifies save.middleware.ts as the sole file requiring
+  changes and correctly identifies no downstream service changes are needed.
+  This demonstrates good root-cause analysis.
+
+  OVERALL ASSESSMENT: The plan is fundamentally sound and correctly scoped.
+  The three medium/low-severity issues are about implementation clarity, not
+  architectural direction. A competent engineer could implement this plan
+  successfully, but the ambiguities in points 1 and 3 of TASK-001 and the
+  missing test update note in TASK-002 create unnecessary risk of rework.
+  Score of 7/10 reflects a solid plan that would benefit from one revision
+  pass to tighten the description specificity.
+
+evaluation:
+  overall_verdict: 'pass'
+  score: 7
+  findings:
+    - criterion: 'AC Coverage'
+      verdict: 'pass'
+      details: 'AC1 is fully covered by TASK-001 (implementation) and TASK-002 (tests). No gaps.'
+      required_action: null
+
+    - criterion: 'Completeness'
+      verdict: 'pass'
+      details: >
+        The plan correctly identifies save.middleware.ts as the only file needing changes.
+        The downstream services (LabelPrintService, LabelRulesService) already handle
+        zero-specimen label generation. No missing files.
+      required_action: null
+
+    - criterion: 'Correctness'
+      verdict: 'warning'
+      details: >
+        The primary approach (bypass receiptedOnUtc guard for zero-specimen tests) is
+        technically sound. However, TASK-001 point 3 introduces uncertainty about whether
+        the saveOrder() selectedTestMayoTestId capture (line 168-170 isReceipted check)
+        also needs modification. If zero-specimen tests always have isReceipted=true when
+        receipted, the current saveOrder() flow works. If not, line 168-170 is a second
+        blocker the plan doesn't concretely address.
+      required_action: >
+        Clarify in TASK-001 whether the saveOrder() line 168-170 guard needs modification.
+        State the assumption about isReceipted for zero-specimen tests explicitly.
+
+    - criterion: 'Dependencies'
+      verdict: 'pass'
+      details: 'TASK-002 depends on TASK-001. Correct topological order. No cycles.'
+      required_action: null
+
+    - criterion: 'Test Coverage'
+      verdict: 'warning'
+      details: >
+        TASK-002 adds a new test for the zero-specimen case but does not mention updating
+        the existing test at spec line ~1051 that asserts receiptedOnUtc=undefined means
+        NO printing. This existing test will likely need its fixture updated to explicitly
+        set zeroSpecimens=false to remain a valid negative test after TASK-001's changes.
+      required_action: >
+        Update TASK-002 to include modifying the existing 'should not call label print
+        service if selected test is not receipted' test to use zeroSpecimens=false, and
+        add a complementary test for zeroSpecimens=true + receiptedOnUtc=undefined that
+        asserts labels ARE printed.
+
+    - criterion: 'Scope Discipline'
+      verdict: 'pass'
+      details: >
+        The plan is tightly scoped to the single identified blocker. No scope creep.
+        Does not propose unnecessary refactoring of LabelRulesService or LabelPrintService.
+      required_action: null
+
+    - criterion: 'Feasibility'
+      verdict: 'pass'
+      details: >
+        All proposed changes are straightforward to implement. The TestModel.zeroSpecimens
+        property is readily available at the middleware level for the guard condition.
+      required_action: null
+
+  summary: >
+    PASS with warnings. The task plan correctly identifies the root cause (the
+    receiptedOnUtc guard in SaveMiddleware.autoPrintLabelsForReceiptedTest blocking
+    zero-specimen tests from reaching the label print service) and correctly scopes
+    the change to save.middleware.ts only. The downstream label pipeline already
+    supports zero-specimen tests. Three areas need tightening before assignment:
+    (1) specify using test.zeroSpecimens property directly instead of importing
+    hasZeroSpecimens, (2) clarify whether saveOrder() line 168-170 needs modification,
+    and (3) account for updating the existing negative test case in the spec file.
+    These are clarity improvements, not architectural changes — the plan is ready
+    for assignment with the understanding that the implementer should address these
+    notes during execution.

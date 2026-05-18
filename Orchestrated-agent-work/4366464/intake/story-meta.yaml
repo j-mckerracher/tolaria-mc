@@ -1,0 +1,11 @@
+change_id: '4366464'
+story_title: Notes and History disabled if no test is added
+topics:
+- notes
+- history
+- disabled
+- test
+- added
+domain: notes
+components_affected: []
+date: '2026-01-30'

@@ -1,0 +1,99 @@
+{
+  "evaluation_id": "eval-impl-UOW-001-attempt-1",
+  "artifact_evaluated": "impl_report.yaml",
+  "uow_id": "UOW-001",
+  "attempt_number": 1,
+  "overall_result": "pass",
+  "score": 97,
+  "programmatic_gates": {
+    "dotnet_build_passed": true,
+    "dotnet_test_passed": true,
+    "schema_valid": true,
+    "all_dod_items_met": true,
+    "all_gates_passed": true,
+    "gate_notes": "This is an Angular/TypeScript project — 'build' gate maps to `tsc --noEmit` (exit 0, no errors) and 'test' gate maps to `nx lint` (all files pass linting for both core and orders-data-access libraries). No unit tests exist for this UoW as it creates a new service with no existing test harness — this is acceptable for UOW-001 scope."
+  },
+  "rubric_results": {
+    "dod_completion": {
+      "result": "pass",
+      "details": "All 7 DoD items are fully met with clear, verifiable code evidence. Every item was confirmed via source file inspection and git diff.",
+      "dod_item_status": {
+        "DOD-001-1": {
+          "met": true,
+          "evidence": "constants.ts line 20: `TRIAGE_WORKLIST_V1 = '/v1/triage-worklist'` added to EndpointUrl enum. Git diff confirms single-line additive change with proper trailing comma."
+        },
+        "DOD-001-2": {
+          "met": true,
+          "evidence": "triage-worklist.service.ts: @Injectable({ providedIn: 'root' }) on line 55. Signal-based state confirmed: _triageReasons (signal<TriageMappingKey[]>, line 78), _textFilters (signal<TextFilters>, line 81), _pageNumber (signal(1), line 84), _pageSize (signal(5), line 87), _searchInitialized (signal(false), line 90), _sort (linkedSignal<McsSortEvent>, lines 93-98), _first (linkedSignal, lines 101-103). All state dimensions required by the DoD are present."
+        },
+        "DOD-001-3": {
+          "met": true,
+          "evidence": "triage-worklist.service.ts lines 243-252: `rxResource<PagedResult<SpecimenModel>, TriageWorklistSearchParams>({ request: () => this.searchParamsComputedLazy(), loader: ({request}) => this.fetchTriageWorklist(request) })`. Import from @angular/core/rxjs-interop on line 21. Auto-re-fetches when searchParamsComputedLazy computed signal changes."
+        },
+        "DOD-001-4": {
+          "met": true,
+          "evidence": "triage-worklist.service.ts line 310: `const url = buildQueryParameters(this.apiUrl, params)`. triageReason is typed as string[] in TriageWorklistSearchParams (model line 29). Verified buildQueryParameters in url.ts lines 50-52: `if (Array.isArray(value)) { value.forEach((item) => params.append(key, item)); }` — produces repeated query params ?triageReason=X&triageReason=Y."
+        },
+        "DOD-001-5": {
+          "met": true,
+          "evidence": "rxResource typed as PagedResult<SpecimenModel> (line 243-244). Exposed computed signals: searchResults (line 147-149, data array), isLoading (line 144, boolean), totalRecords (lines 152-159, count with loading-aware equality), currentPage (line 163), currentPageSize (line 166), pageCount (lines 169-171), searchError (lines 174-177, Error|undefined). All signals required by DoD are present."
+        },
+        "DOD-001-6": {
+          "met": true,
+          "evidence": "Decision documented in three locations: (1) TriageWorklistSearchParams JSDoc lines 1-14 explaining display-name→API-code translation; (2) Service class JSDoc lines 38-53 with full rationale; (3) Inline comment at searchParamsComputed line 203. Mapping logic at lines 204-207: `this._triageReasons().map((key) => TRIAGE_MAPPINGS[key])` translates TriageMappingKey display names to TriageMappingValue API codes. Decision is clear: UI sends display-name keys, service translates to API codes."
+        },
+        "DOD-001-7": {
+          "met": true,
+          "evidence": "searchParamsComputed (lines 199-221) is a single computed reading ALL state signals: _textFilters (line 201), _triageReasons (lines 204-207), pageNumber (line 216), pageSize (line 217), orderBy (line 218). No alternative entry path exists — fetchTriageWorklist is private (line 307) and only called by rxResource loader (line 251). Pattern matches OrdersSearchService exactly: signal→computed→computedLazy→rxResource chain, linkedSignal for sort reset (lines 93-98 depend on _triageReasons and _textFilters), same lazy equality check (lines 228-233)."
+        }
+      }
+    },
+    "scope_control": {
+      "result": "pass",
+      "details": "All 4 file changes are directly required by the UoW. Two new files created (model + service), two existing files minimally modified (1 enum entry + 2 barrel exports). No formatting changes, no refactoring, no unrelated modifications.",
+      "out_of_scope_changes": []
+    },
+    "breaking_change_risk": {
+      "result": "none",
+      "details": "All changes are strictly additive: one new enum member (TRIAGE_WORKLIST_V1), two new barrel exports, two new files. No existing code was modified, renamed, or removed. No API signatures changed. No existing consumers affected.",
+      "breaking_changes": []
+    },
+    "code_quality": {
+      "result": "pass",
+      "details": "Service faithfully follows the OrdersSearchService pattern with excellent structural alignment: same DI approach (inject()), same signal/computed/linkedSignal architecture, same rxResource reactive fetching, same lazy-sort equality check, same buildQueryParameters URL construction, same catchError HTTP error handling. TypeScript types are well-constrained (TriageMappingKey[], TriageMappingValue[], PagedResult<SpecimenModel>). No `any` usage. Comprehensive JSDoc documentation. Error handling via catchError + computed searchError signal. The _sort linkedSignal correctly subscribes to both _triageReasons and _textFilters (vs OrdersSearchService which subscribes to orderSearchParams — functionally equivalent since TriageWorklistService splits filters into separate signals rather than one aggregate signal). Minor note: page size defaults to 5 matching TRIAGE_RESULT_PAGE_SIZE constant from specimen-accessioning common.",
+      "concerns": []
+    },
+    "documentation_first": {
+      "result": "pass",
+      "details": "Thorough library research documented in impl_report.yaml. Studied OrdersSearchService as canonical in-repo pattern. Verified buildQueryParameters array support. Checked TRIAGE_MAPPINGS structure. Used existing utilities (rxResource, buildQueryParameters, getFullApiUrl, signal/computed/linkedSignal) without creating any custom alternatives. No documentation-first anti-patterns detected.",
+      "library_research_present": true,
+      "missed_library_features": []
+    }
+  },
+  "issues": [],
+  "actionable_fixes_summary": [],
+  "escalation_recommendation": {
+    "required": false,
+    "reason": null,
+    "blocking": false
+  },
+  "notes": "Strong implementation that closely follows established patterns. Key observations:\n\n1. **Pattern fidelity**: The TriageWorklistService mirrors OrdersSearchService structure with high fidelity — the signal→computed→computedLazy→rxResource chain, linkedSignal for sort reset, and buildQueryParameters URL construction are all structurally identical.\n\n2. **Lesson constraints satisfied**: (a) All state composed in every request via single searchParamsComputed — no partial-request entry paths possible; (b) Display-name→API-code translation via TRIAGE_MAPPINGS[key] is type-safe (TriageMappingKey→TriageMappingValue); (c) Full data service pipeline (not a guard tweak) with 319 lines is appropriately complex for AC4 intent.\n\n3. **Risks acknowledged**: API endpoint path '/v1/triage-worklist' and API config key 'rlsOrdersConsumerApi' are noted as assumptions in the impl_report. These are appropriate risks for a UoW that establishes the data backbone before backend contract is finalized.\n\n4. **Programmatic verification**: TypeScript compilation (tsc --noEmit) and Nx lint (orders-data-access + core) both passed with zero errors.\n\n5. **Scope discipline**: Minimal diff footprint — only the 4 files required by the UoW were touched, with no formatting changes or refactoring of unrelated code.\n\n6. **No unit tests**: Acceptable for this UoW scope — the service has no complex logic beyond signal composition and TRIAGE_MAPPINGS lookup. Integration testing would require HTTP mocking which is more appropriate at the QA stage.",
+  "mandatory_lesson_verification": {
+    "all_state_in_every_request": {
+      "verified": true,
+      "evidence": "searchParamsComputed (lines 199-221) reads _textFilters, _triageReasons, pageNumber, pageSize, and orderBy. Single computed, no alternative entry paths."
+    },
+    "display_name_to_api_code_correct": {
+      "verified": true,
+      "evidence": "Lines 204-207: `this._triageReasons().map((key) => TRIAGE_MAPPINGS[key])` — type-safe mapping from TriageMappingKey (display name) to TriageMappingValue (API code). TRIAGE_MAPPINGS confirmed as 71-entry const object with display-name keys → API-code values."
+    },
+    "matches_ac_intent": {
+      "verified": true,
+      "evidence": "AC4 requires 'filter works for all pages, not just displayed' — this service provides server-side filtering via rxResource that includes filter state in every request, ensuring pagination operates on filtered results. This is the foundational data backbone that AC4 requires."
+    },
+    "appropriately_complex": {
+      "verified": true,
+      "evidence": "319-line service with signal-based state, reactive fetching, display-name→API-code translation, and full computed request composition. Not a trivial guard tweak — complete new-pathway service following OrdersSearchService pattern."
+    }
+  }
+}

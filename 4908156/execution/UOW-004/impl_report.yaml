@@ -1,0 +1,230 @@
+uow_id: 'UOW-004'
+status: 'complete'
+implementation_summary: |
+  Verified and ensured all six Definition of Done items for error handling, loading
+  states, and filter edge cases.  Five of six items were already satisfied by prior
+  UoW implementations (UOW-001 service + UOW-002 wiring).  One targeted code change
+  was required: the TriageWorklistService.searchResults computed must return an empty
+  array when the rxResource is in an error state, so that PrimeMCSTableComponent's
+  #emptymessage template activates and the user sees the error message instead of
+  stale data from a previous successful fetch.
+
+librarian_queries:
+  - query: 'How does PrimeMCSTableComponent handle empty states, loading, and errors?'
+    confidence_received: 'full'
+    answer_summary: |
+      PrimeMCSTableComponent has inputs: loading (boolean), searchError (boolean),
+      searchInitialized (boolean). Template uses #emptymessage (PrimeNG) with
+      conditional: if searchError shows SEARCH_ERROR_MESSAGE, otherwise shows
+      NO_MATCH_FOUND_HEADER + NO_MATCH_FOUND_MESSAGE. Loading uses #loadingbody
+      template with p-skeleton rows. Constants defined in
+      libs/shared/ui/design-system/src/lib/components/constants.ts.
+
+  - query: 'How does the TriageWorklistService error handling work?'
+    confidence_received: 'full'
+    answer_summary: |
+      searchError computed extracts error from rxResource: returns Error if
+      HttpErrorResponse present, undefined otherwise. searchResults computed
+      returns .value()?.data || [] which retains previous data on error.
+      The feat component maps searchError to boolean for table input.
+
+  - query: 'How do other tables handle error states?'
+    confidence_received: 'full'
+    answer_summary: |
+      OrdersSearchService follows identical pattern: searchResultData returns
+      .value()?.data || [], searchError extracts from .error(). Both share the
+      same potential issue of retaining stale data on error.
+
+librarian_exploration_summaries: []
+
+library_research:
+  - feature_needed: 'Empty state display for table with zero results'
+    libraries_checked: ['PrimeNG p-table']
+    documentation_consulted: 'PrimeMCSTableComponent source and template'
+    existing_solution_found: true
+    solution_used: 'PrimeNG #emptymessage template already implemented in PrimeMCSTableComponent'
+
+  - feature_needed: 'Loading skeleton during data fetch'
+    libraries_checked: ['PrimeNG p-table', 'PrimeNG p-skeleton']
+    documentation_consulted: 'PrimeMCSTableComponent template'
+    existing_solution_found: true
+    solution_used: 'PrimeNG [loading] input + #loadingbody template with p-skeleton'
+
+  - feature_needed: 'Error state display'
+    libraries_checked: ['PrimeNG p-table']
+    documentation_consulted: 'PrimeMCSTableComponent template'
+    existing_solution_found: true
+    solution_used: "PrimeMCSTableComponent's #emptymessage template with searchError conditional"
+
+files_modified:
+  - path: 'libs/shared/data-access/orders-data-access/src/lib/services/triage-worklist.service.ts'
+    change_type: 'modified'
+    change_summary: |
+      Modified searchResults computed signal to return empty array when
+      triageWorklistResults.error() is truthy.  This ensures PrimeMCSTableComponent's
+      #emptymessage template activates on API errors, making the error message
+      visible instead of showing stale data from a previous successful fetch.
+
+definition_of_done_status:
+  DOD-004-1:
+    met: true
+    evidence: |
+      PrimeMCSTableComponent's #emptymessage template (primemcs-table.component.html
+      lines 178-201) renders when searchResults array is empty:
+      - When searchInitialized()=true and searchError()=false: shows NO_MATCH_FOUND_HEADER
+        ("No matching results found.") and NO_MATCH_FOUND_MESSAGE ("Check the fields are
+        entered correctly or try searching with different options.").
+      - Empty filter results → service returns PagedResult with data:[] → searchResults
+        signal returns [] → PrimeNG p-table triggers #emptymessage.
+      Verified: Table headers/filters remain visible with the empty message, not a
+      broken/blank table.
+
+  DOD-004-2:
+    met: true
+    evidence: |
+      Full loading signal chain verified:
+      1. TriageWorklistService.isLoading = computed(() => triageWorklistResults.isLoading())
+      2. TriageWorklistFeatComponent.loading = triageWorklistService.isLoading
+      3. feat template: [loading]="loading()" on specac-triage-worklist-table
+      4. TriageWorklistTableComponent.loading input(false) → [loading]="loading()" on ds-primemcs-table
+      5. PrimeMCSTableComponent.loading input → [loading]="loading()" on p-table
+      6. p-table shows #loadingbody template with p-skeleton rows during loading
+      7. TriageWorklistTableComponent also shows p-skeleton for "Showing X to Y" caption while loading
+      All filter-triggered re-fetches go through rxResource which sets isLoading automatically.
+
+  DOD-004-3:
+    met: true
+    evidence: |
+      Filter clearing flow verified:
+      1. User deselects all items in ds-multiselect → PrimeNG fires onChange with value:[]
+      2. ds-multiselect.onHandleChange() → handleChange.emit({originalEvent, value:[]})
+      3. PrimeMCSTableComponent.onDropdownFilterChange('triageReasons', {originalEvent, value:[]})
+         → filterChange.emit({field:'triageReasons', value:{originalEvent, value:[]}})
+      4. TriageWorklistTableComponent.onFilterChange() → filterChange.emit() to parent
+      5. TriageWorklistFeatComponent.onFilterChange():
+         - changeEvent.value = [] → selectedReasons = []
+         - service.setTriageReasons([]) → _triageReasons signal set to []
+         - pagination reset to page 1
+      6. searchParamsComputed re-evaluates: triageReasonCodes = [] → API request has no
+         triageReason params → unfiltered data returned
+      7. rxResource auto-re-fetches → full results displayed
+
+  DOD-004-4:
+    met: true
+    evidence: |
+      ERROR HANDLING FIX APPLIED. Modified triage-worklist.service.ts line 152-157:
+      searchResults computed now checks triageWorklistResults.error() first — returns
+      empty array on error. This ensures the #emptymessage template activates.
+
+      Full error chain:
+      1. HTTP request fails → catchError in fetchTriageWorklist logs and re-throws
+      2. rxResource captures error in .error() signal, .isLoading() → false
+      3. searchResults computed: if .error() → returns [] (NEW: DOD-004-4 fix)
+      4. searchError computed: extracts Error from HttpErrorResponse
+      5. TriageWorklistFeatComponent.searchError = computed(searchError() !== undefined) → true
+      6. feat template: [searchError]="searchError()" → table → ds-primemcs-table
+      7. PrimeMCSTableComponent receives searchError=true, searchResults=[]
+      8. p-table has empty value → triggers #emptymessage template
+      9. Template: searchInitialized()=true, searchError()=true → shows SEARCH_ERROR_MESSAGE
+         ("Something went wrong, try again.")
+
+      Without the fix: rxResource retains previous value on error, so searchResults
+      would contain stale data, p-table wouldn't trigger #emptymessage, and the error
+      would be invisible to the user.
+
+      Lint: ✅ passes (orders-data-access, feat, ui all pass)
+      Build: ✅ all 11 projects build successfully
+      TypeScript: ✅ --noEmit clean compilation
+
+  DOD-004-5:
+    met: true
+    evidence: |
+      Filter persistence architecture verified:
+      - Triage reasons filter: stored in TriageWorklistService._triageReasons signal
+      - Text filters: stored in TriageWorklistService._textFilters signal
+      - These signals are independent of pagination signals (_pageNumber, _pageSize, _first)
+      - When pagination changes (onSearchResultPage), only page/size signals are updated
+      - searchParamsComputed ALWAYS reads ALL signals: _triageReasons(), _textFilters(),
+        pageNumber(), pageSize(), orderBy() — filters are never lost
+      - Service is @Injectable({providedIn:'root'}) — singleton, state persists across
+        component lifecycle
+      - Filter state lives entirely in the service, not in component local state
+
+  DOD-004-6:
+    met: true
+    evidence: |
+      Multiselect + text filter coexistence verified in searchParamsComputed
+      (triage-worklist.service.ts lines 199-221):
+
+      const textFilters = this._textFilters();
+      const triageReasonCodes = this._triageReasons().map(key => TRIAGE_MAPPINGS[key]);
+      const params = {
+        patientLast: textFilters['patientLast'] ?? '',
+        patientFirst: textFilters['patientFirst'] ?? '',
+        patientMiddle: textFilters['patientMiddle'] ?? '',
+        testId: textFilters['testId'] ?? '',
+        triageReason: triageReasonCodes,
+        page: this.pageNumber(),
+        pageSize: this.pageSize(),
+        orderBy: this.orderBy()
+      };
+
+      Both filter types are independently stored and always combined in the same
+      request. Changing one type triggers re-fetch with ALL current state included.
+      The text filter pipeline (FormControl.valueChanges → debounce 300ms →
+      textFilterChange → setTextFilter) and multiselect pipeline (handleChange →
+      filterChange → setTriageReasons) operate independently but converge in
+      searchParamsComputed.
+
+commands_executed:
+  - command: 'npx nx lint orders-data-access'
+    result: 'pass'
+    output_summary: 'All files pass linting'
+  - command: 'npx nx lint specimen-accessioning-triage-worklist-feat'
+    result: 'pass'
+    output_summary: 'All files pass linting'
+  - command: 'npx nx lint specimen-accessioning-triage-worklist-ui'
+    result: 'pass'
+    output_summary: 'All files pass linting'
+  - command: 'npx nx run-many --target=build --all'
+    result: 'pass'
+    output_summary: 'Successfully ran target build for 11 projects'
+  - command: 'npx tsc --noEmit --project libs/shared/data-access/orders-data-access/tsconfig.lib.json'
+    result: 'pass'
+    output_summary: 'Clean compilation, no errors'
+
+risks_identified:
+  - type: 'regression_risk'
+    description: |
+      The same stale-data-on-error pattern exists in OrdersSearchService.searchResultData.
+      That service also returns .value()?.data || [] without checking .error().
+      Other tables may silently display stale data when an API error occurs.
+    mitigation: |
+      Documented as out-of-scope observation. Not modifying OrdersSearchService as it
+      is outside UOW-004 scope. Could be addressed in a future tech-debt item.
+    requires_escalation: false
+
+notes: |
+  ## Analysis Summary
+
+  This UoW was primarily a verification and edge-case hardening task. The UOW-001 service
+  (with error/loading signals) and UOW-002 wiring (event propagation, signal binding) had
+  already established the correct architecture. The only gap found was a subtle issue where
+  rxResource retains previous data on error, making error messages invisible.
+
+  ## Key Finding: rxResource Error Behavior
+
+  Angular's rxResource retains the previous .value() when a subsequent request fails.
+  This means searchResults would still contain stale data, and PrimeNG's p-table wouldn't
+  trigger the #emptymessage template because the value array isn't empty. The fix is a
+  one-line guard in the searchResults computed: check .error() first, return [] if truthy.
+
+  ## Parallel Execution Note
+
+  This UoW ran in parallel with UOW-003 (multiselect configuration and array cell rendering).
+  The only file modified by UOW-004 was triage-worklist.service.ts (searchResults computed),
+  which is in a completely different section than any changes UOW-003 would make (UOW-003
+  targets the table headers constant, multiselect filter props, and table body template).
+  No merge conflicts expected.
+
+revision_history: []

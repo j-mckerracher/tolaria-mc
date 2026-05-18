@@ -1,0 +1,30 @@
+change_id: "WI-4933065"
+code_repo: "/Users/mckerracher.joshua/Code/mcs-products-mono-ui"
+project_type: "brownfield"
+planning_docs_root: ""
+planning_docs_paths: []
+created_at: "2026-03-26T04:16:12Z"
+model_assignments:
+  task-generator: "claude-opus-4.6"
+  task-plan-evaluator: "claude-opus-4.6"
+  task-assigner: "claude-opus-4.6"
+  assignment-evaluator: "claude-opus-4.6"
+  software-engineer: "claude-opus-4.6"
+  implementation-evaluator: "claude-opus-4.6"
+  qa-engineer: "claude-opus-4.6"
+  qa-evaluator: "claude-opus-4.6"
+  ui_qa: "claude-opus-4.6"
+  ui-qa-evaluator: "claude-opus-4.6"
+  reference-librarian: "gpt-5.4"
+  information-explorer: "claude-opus-4.6"
+  lessons-optimizer: "gpt-5.4"
+iteration_limits:
+  task_plan: 3
+  assignment: 2
+  implementation: 3
+  qa: 2
+  ui_qa: 2
+run_metadata:
+  status: "intake_complete"
+  current_stage: "intake"
+  started_at: "2026-03-26T04:16:12Z"

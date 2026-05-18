@@ -1,0 +1,35 @@
+change_id: "WI-4938096"
+title: "Hover for Canceled Test should not display"
+description: "As a user, I should not see a hover on a test for a canceled test prior to saving as it is not needed and can be confusing for the user."
+acceptance_criteria:
+  - id: "AC1"
+    description: "Remove hover for a canceled test that has not been saved yet (after save, the hover text should display like normal)"
+    testable: true
+    notes: "Image evidence: the current incorrect behavior shows a dark tooltip with 'Canceled by: {userId} on {date}' and 'Reason: {cancellation reason}' when hovering over a canceled test pill row. This tooltip must be suppressed for canceled tests that have NOT yet been saved. After save, the hover should display normally."
+examples:
+  - description: "Screenshot of current (incorrect) behavior — tooltip appearing on canceled test pill TSTPR1"
+    value: "./agent-context/images/img.png"
+constraints: []
+non_functional_requirements: []
+raw_input: |
+  workflow:
+    change_id: 'WI-4938096'
+    code_repo: '/Users/mckerracher.joshua/Code/mcs-products-mono-ui'
+    project_type: 'brownfield'
+  story:
+    title: 'Hover for Canceled Test should not display'
+    description: 'As a user, I should not see a hover on a test for a canceled test as it is not needed and can be confusing for the user.'
+    acceptance_criteria_raw: |
+      AC1: Remove hover for a canceled test that has not been saved yet (after save, the hover text should display like normal). See image in ./agent-context/images/img.png for reference.
+ado_provenance:
+  work_item_id: 4938096
+  organization: "https://dev.azure.com/mclm"
+  project: "Mayo Collaborative Services"
+  fields_auto_filled:
+    - field: "story.title"
+      ado_source: "System.Title"
+    - field: "story.description"
+      ado_source: "System.Description"
+    - field: "story.acceptance_criteria_raw"
+      ado_source: "Microsoft.VSTS.Common.AcceptanceCriteria"
+planning_docs: []

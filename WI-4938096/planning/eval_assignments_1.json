@@ -1,0 +1,68 @@
+{
+  "evaluation_id": "eval-assignments-WI-4938096-1",
+  "artifact_evaluated": "assignments.json",
+  "attempt_number": 1,
+  "overall_result": "pass",
+  "score": 100,
+
+  "programmatic_gates": {
+    "schema_valid": true,
+    "all_uows_scheduled": true,
+    "dependency_order_valid": true,
+    "no_duplicates": true,
+    "all_gates_passed": true,
+    "notes": "TASK-001 is type=exploration and correctly excluded from the schedule per instructions. TASK-002, TASK-003, TASK-004 all appear in UOW-001.source_task_ids. No duplicate source_task_id entries. Single-batch single-UoW schedule; all sequential dependencies satisfied within the UoW group."
+  },
+
+  "rubric_results": {
+    "complete_coverage": {
+      "result": "pass",
+      "details": "All three non-exploration tasks are covered. UOW-001.source_task_ids = [TASK-002, TASK-003, TASK-004]. TASK-001 (exploration) is pre-completed during planning and its findings are embedded in UOW-001.context — correct exclusion.",
+      "missing_task_ids": [],
+      "extra_task_ids": []
+    },
+    "sequential_safety": {
+      "result": "pass",
+      "details": "TASK-002 → TASK-003 → TASK-004 dependency chain is preserved. All three tasks are collapsed into a single UoW (UOW-001), which is an accepted pattern for tightly coupled sequential work. The UoW description, DoD items, and context narrative explicitly order the work: template deletion first, Cypress inversion second, lint/component-test verification last. No parallelism risk — only one UoW exists.",
+      "violations": []
+    },
+    "scope_per_uow": {
+      "result": "pass",
+      "details": "Expected diff is well under 500 lines. HTML change: ~6 lines deleted (3 attribute removals + ng-template block). Cypress spec: ~10 lines changed (test assertion inversion). Locators file: ~2 lines (keep/remove testPillCancelledByTooltipContent). Total estimated diff: ~18–20 lines. This is a story-point-2 guard tweak; scope is appropriate and well-constrained.",
+      "estimated_diff_lines": 20
+    },
+    "lessons_injected": {
+      "result": "pass",
+      "details": "All three mandatory lessons from Change 4908156 are present and correctly applied. (1) UI QA mandatory lesson is in applicable_lessons[0] AND reflected in DoD items 11–13 with explicit UI QA checklist items. (2) Cypress test inversion lesson is in applicable_lessons[1] AND explicitly called out in DoD item 7 ('updated to assert tooltip does NOT appear'). (3) Entity mapping / scope sanity lesson is in applicable_lessons[2]; entity_mapping, pipeline_trace, decision, and scope_note are all embedded in UoW context.",
+      "missing_lessons": []
+    },
+    "agent_correctness": {
+      "result": "pass",
+      "details": "UOW-001.agent = '04-software-engineer'. No other agent types are used. Correct for an implementation+verification UoW on a single story.",
+      "violations": []
+    },
+    "dod_completeness": {
+      "result": "pass",
+      "details": "All three required gates are present and specific. (1) Template change gate: DoD items 1–4 enumerate exact attribute removals and ng-template deletion with quoted attribute names. (2) Cypress test inversion gate: DoD item 7 explicitly states the test must be 'updated to assert tooltip does NOT appear (trigger mouseenter → assert tp-cancelled-by-tooltip-content does NOT exist)'. (3) Lint + component-test gate: DoD items 9–10 require 'nx lint specimen-accessioning-orders-ui passes with 0 errors' and 'nx component-test specimen-accessioning-orders-ui passes with 0 failures'. UI QA mandatory items are an additional bonus DoD items 11–13.",
+      "missing_gates": []
+    }
+  },
+
+  "issues": [],
+
+  "actionable_fixes_summary": [],
+
+  "schedule_analysis": {
+    "total_batches": 1,
+    "total_uows": 1,
+    "critical_path_valid": true,
+    "estimated_parallelism_benefit": "N/A — single UoW; no parallelism opportunity or risk for a story of this size"
+  },
+
+  "escalation_recommendation": {
+    "required": false,
+    "reason": null
+  },
+
+  "notes": "Clean, tight assignment. Collapsing TASK-002/003/004 into one UoW is the right call for a ~20-line, single-component change with a hard sequential dependency chain. The context block is unusually thorough — entity mapping, pipeline trace, decision gate, scope note, and three scoped lessons are all present. DoD items are granular and implementation-ready with no ambiguity. No issues found."
+}

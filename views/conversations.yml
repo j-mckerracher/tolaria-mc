@@ -1,0 +1,10 @@
+name: Conversations
+icon: messages-square
+color: blue
+sort: "property:date:desc"
+filters:
+  all:
+    - field: type
+      op: equals
+      value: Conversation
+

@@ -1,0 +1,30 @@
+change_id: "WI-4963559"
+title: "Remove triage reason if resolved"
+description: "As a user, I need the triage reason field emptied if the issue is resolved."
+acceptance_criteria:
+  - id: "AC1"
+    description: "All triage reasons are removed if a triage resolution is set to any value other than 'Case Created' when Save is clicked"
+    testable: true
+    notes: "Trigger: Save button click. Condition: triage resolution != 'Case Created'. Effect: clear all triage reasons."
+  - id: "AC2"
+    description: "Ensure the triage reason remains in the log"
+    testable: true
+    notes: "The triage reason value must be preserved in the log/history before being cleared from the field."
+examples: []
+constraints: []
+non_functional_requirements: []
+raw_input: |
+  As a user, I need the triage reason field emptied if the issue is resolved.
+
+  AC - All triage reasons are removed If a triage resolution is set to any value other than "Case Created" when Save is clicked
+  AC - Ensure the triage reason remains in the log
+ado_provenance:
+  work_item_id: 4963559
+  organization: "https://dev.azure.com/mclm"
+  project: "Mayo Collaborative Services"
+  fields_auto_filled:
+    - field: "story.title"
+      ado_source: "System.Title"
+    - field: "story.description"
+      ado_source: "System.Description"
+planning_docs: []

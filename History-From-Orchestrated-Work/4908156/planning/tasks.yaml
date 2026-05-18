@@ -1,0 +1,194 @@
+story_id: "4908156"
+
+librarian_queries:
+  - query: "What is the structure and API of ds-multiselect from @rls/shared/ui/design-system?"
+    confidence_received: "full"
+    answer_summary: >
+      ds-multiselect is a standalone Angular 19 component. Required input: inputFormControl (FormControl).
+      Key inputs: [filter]=true enables built-in type-ahead, [options] takes {label, value}[] array,
+      [filterPlaceHolder], [showToggleAll], [label], [placeholder], [size]. Outputs: handleChange, multiSelectPanelShow.
+      Import: MultiSelectComponent from '@rls/shared/ui/design-system'. FormControl binding via
+      valueChanges.pipe(takeUntilDestroyed) → service signal.
+
+  - query: "What does TriageHeaderComponent currently look like?"
+    confidence_received: "full"
+    answer_summary: >
+      Skeleton component with empty class body. Imports: CommonModule, CardModule. Template: p-card shell
+      with empty body. No inputs, no outputs, no logic. Requires full filter UI implementation.
+
+  - query: "What does TriageWorklistFeatComponent currently look like?"
+    confidence_received: "full"
+    answer_summary: >
+      Minimal shell component. Single template line rendering <specac-triage-header>. No service injection,
+      no state management, no data wiring. Requires full orchestration implementation.
+
+  - query: "What filter service patterns exist with signals + sessionStorage?"
+    confidence_received: "full"
+    answer_summary: >
+      Pattern: private _signal + public .asReadonly() accessor. Computed signals for derived state
+      (hasActiveFilters, filterCount). Load from sessionStorage in constructor; save on every mutating
+      call. FormControl → Signal bridge via valueChanges subscription with takeUntilDestroyed.
+
+  - query: "What is the structure of TRIAGE_MAPPINGS?"
+    confidence_received: "full"
+    answer_summary: >
+      Constant object, 74 entries, keys = human-readable display text (uppercase with spaces), values =
+      internal code (uppercase underscored abbreviations), exported as const. Transform to multiselect
+      options: Object.entries(TRIAGE_MAPPINGS).map(([key, val]) => ({ label: key, value: val })).
+
+  - query: "What test harness is available for ds-multiselect?"
+    confidence_received: "full"
+    answer_summary: >
+      Cypress-based harness at libs/shared/ui/design-system/src/testing/test-harnesses/multi-select.component.test-harness.ts.
+      Key methods: open(), close(), selectByLabel(label), selectAllByLabels(labels[]), filterBy(text),
+      clearFilter(), toggleAll(), shouldHaveSelected(labels[]), getSelectedValues(), shouldHaveOptionCount(n).
+
+  - query: "What filter + pagination patterns exist in triage/order worklist components?"
+    confidence_received: "full"
+    answer_summary: >
+      Established flow from orders-search reference: FilterChange → setFirst(0) + setPageNumber(0)
+      (pagination reset) → setSearchInitialized(true) + setFilterParams → rxResource reloads. Feature
+      component is orchestrator; computed signal merges filter + pagination params; rxResource tracks
+      computed and reloads automatically.
+
+librarian_exploration_summaries: []
+
+tasks:
+  - task_id: "T1"
+    title: "Create TriageFilterService with signals and sessionStorage persistence"
+    description: >
+      Create a new TriageFilterService injectable in the triage-worklist-feat library.
+      The service holds the selectedTriageReasons signal (private writable, public readonly),
+      computed signals for hasActiveFilters and filterCount, and sessionStorage persistence
+      (load in constructor, save on every mutation). Expose a clean public API:
+      setTriageReasons(reasons: string[]) and clearFilters(). This is the single source of
+      truth for filter state and satisfies the AC4 requirement that filtering applies to the
+      full dataset regardless of pagination.
+    acceptance_criteria_mapped: ["AC1", "AC4"]
+    dependencies: []
+    priority: "high"
+    estimated_complexity: "simple"
+    implementation_notes: >
+      File location: libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/services/triage-filter.service.ts.
+      Session storage key: 'triage-filters'. Parse/stringify JSON. Wrap JSON.parse in try/catch.
+      Use private _selectedTriageReasons = signal<string[]>([]) with .asReadonly() public accessor.
+      Computed: hasActiveFilters = computed(() => _selectedTriageReasons().length > 0).
+      Computed: filterCount = computed(() => _selectedTriageReasons().length).
+
+  - task_id: "T2"
+    title: "Implement ds-multiselect filter UI in TriageHeaderComponent"
+    description: >
+      Enhance the existing TriageHeaderComponent to render the ds-multiselect filter for
+      Triage Reasons. This includes: (1) transforming TRIAGE_MAPPINGS into ds-multiselect
+      {label, value}[] options as a component property, (2) declaring a FormControl<string[]>
+      initialized from TriageFilterService state, (3) wiring the FormControl → Signal bridge
+      via valueChanges + takeUntilDestroyed → filterService.setTriageReasons(), (4) adding
+      ds-multiselect to the component template with [filter]="true" for type-ahead (AC3),
+      (5) adding ds-multiselect to component imports, ReactiveFormsModule. The component
+      should be OnPush and use inject() for service and DestroyRef.
+    acceptance_criteria_mapped: ["AC1", "AC2", "AC3"]
+    dependencies: ["T1"]
+    priority: "high"
+    estimated_complexity: "moderate"
+    implementation_notes: >
+      Component: libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/.
+      Import TRIAGE_MAPPINGS from @rls/shared/data-access/orders-data-access.
+      Import MultiSelectComponent from @rls/shared/ui/design-system.
+      Options transform: Object.entries(TRIAGE_MAPPINGS).map(([key, val]) => ({ label: key, value: val })).
+      Filter input [filter]="true", [filterPlaceHolder]="'Search triage reasons...'", [showToggleAll]="true".
+      Template binding: [inputFormControl]="triageReasonControl", name="triage-reason-filter".
+      Initialize FormControl in ngOnInit from filterService.selectedTriageReasons().
+      Bridge: triageReasonControl.valueChanges.pipe(takeUntilDestroyed(destroyRef)).subscribe(v => filterService.setTriageReasons(v ?? [])).
+
+  - task_id: "T3"
+    title: "Wire TriageWorklistFeatComponent to apply filter to full dataset before pagination"
+    description: >
+      Enhance TriageWorklistFeatComponent to inject TriageFilterService and apply the filter
+      signal to the full triage dataset before any pagination. The feature component acts as
+      the orchestrator: expose service signals (selectedFilters, hasActiveFilters, filterCount)
+      as component properties, compute filteredData using Angular computed() that filters
+      allData() by selectedTriageReasons(), and ensure pagination resets to page 0 whenever
+      the filter signal changes. This directly satisfies AC4 (filter applies to all pages,
+      not just the displayed ones).
+    acceptance_criteria_mapped: ["AC1", "AC4"]
+    dependencies: ["T1", "T2"]
+    priority: "high"
+    estimated_complexity: "moderate"
+    implementation_notes: >
+      Component: libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/.
+      Inject TriageFilterService. Expose selectedFilters = filterService.selectedTriageReasons (signal alias).
+      Computed filteredData: filter allData() where item.triageReason is in selectedFilters() array;
+      if selectedFilters() is empty return allData() unmodified (no filter applied).
+      On filter signal change (effect or explicit subscription in the service/feat component), call
+      setFirst(0) / setPageNumber(0) on the data service to reset pagination.
+      Wire filteredData to the triage table component [data] input.
+      Wire filterCount() to any badge/indicator if present.
+
+  - task_id: "T4"
+    title: "Write unit tests for TriageFilterService and TriageHeaderComponent"
+    description: >
+      Write Jest unit tests covering: (1) TriageFilterService — initial state is empty array,
+      setTriageReasons updates signal and persists to sessionStorage, clearFilters resets signal
+      and removes storage key, constructor loads persisted state, hasActiveFilters and filterCount
+      computed correctly, invalid JSON in sessionStorage is handled gracefully. (2)
+      TriageHeaderComponent — renders ds-multiselect, options contain all TRIAGE_MAPPINGS entries,
+      [filter]="true" is bound, FormControl initializes from service state, valueChanges triggers
+      filterService.setTriageReasons with correct value, component uses OnPush change detection.
+    acceptance_criteria_mapped: ["AC1", "AC2", "AC3", "AC4"]
+    dependencies: ["T1", "T2"]
+    priority: "high"
+    estimated_complexity: "moderate"
+    implementation_notes: >
+      Use Angular TestBed with provideHttpClientTesting if needed. Mock sessionStorage via spyOn.
+      Use MultiSelectHarness or direct template queries for component tests.
+      Test files co-located with source: triage-filter.service.spec.ts, triage-header.component.spec.ts.
+      Verify FormControl ↔ Signal bridge: set FormControl value, assert filterService.setTriageReasons called.
+      Verify initialization: set mock service signal value, assert FormControl initialized to that value.
+
+  - task_id: "T5"
+    title: "Write e2e / component tests using multi-select test harness"
+    description: >
+      Write Cypress component or e2e tests for the full filter interaction using the
+      multi-select test harness from @rls/shared/ui/design-system/testing. Tests should cover:
+      (1) dropdown opens and displays all triage reason options, (2) type-ahead filters the
+      visible list on the fly (AC3), (3) selecting multiple reasons is reflected in the display
+      ("N selected"), (4) the filter persists across a page reload (sessionStorage), (5) the
+      filter applies across all pages — assert that data visible after filtering is correct
+      regardless of pagination state (AC4).
+    acceptance_criteria_mapped: ["AC1", "AC2", "AC3", "AC4"]
+    dependencies: ["T2", "T3"]
+    priority: "medium"
+    estimated_complexity: "moderate"
+    implementation_notes: >
+      Import multiSelectComponentTestHarness from design system testing entry point.
+      Use harness.open() → harness.filterBy('DEFECT') → assert reduced option count.
+      Use harness.selectAllByLabels([...]) → assert display shows "2 selected".
+      For sessionStorage test: select options, cy.reload(), assert harness.getSelectedValues() matches.
+      For AC4 pagination test: set up data with multiple pages, apply filter, assert table shows
+      only matching items regardless of current page index.
+
+ac_coverage_matrix:
+  AC1: ["T1", "T2", "T3", "T4", "T5"]
+  AC2: ["T2", "T4", "T5"]
+  AC3: ["T2", "T4", "T5"]
+  AC4: ["T1", "T3", "T4", "T5"]
+
+notes: >
+  All 5 tasks have clear dependencies with no cycles: T1 (foundation service) → T2 (header UI)
+  → T3 (feature wiring); T4 tests T1+T2 in parallel with T3; T5 validates end-to-end after T2+T3.
+
+  CRITICAL IMPLEMENTATION CONSTRAINT: Do NOT use the legacy multiselect from
+  libs/pearls/specimen-accessioning/common/ — use ds-multiselect from @rls/shared/ui/design-system only.
+
+  TRIAGE_MAPPINGS keys are human-readable display text; values are internal codes. When persisting
+  to sessionStorage or passing as filter criteria, use the VALUES (internal codes), not the keys.
+
+  AC4 is satisfied architecturally by T3's computed filteredData approach: filtering happens on the
+  full in-memory dataset before the paginator slices the data. The filter is NOT applied to only
+  the currently visible page. If data is server-paginated, the filter params must be sent to the
+  API with page=0 reset — consult the rxResource + TriageWorklistService pattern from the
+  orders-search reference before implementing T3.
+
+  The FormControl ↔ Signal bridge in T2 is directional: FormControl → Signal only (UI drives service
+  state). Initialization from service signal (on ngOnInit) covers the reverse path for
+  sessionStorage restore on component mount.

@@ -1,0 +1,23 @@
+{
+  "log_type": "orchestrator",
+  "event_type": "session_start",
+  "timestamp": "2026-04-01T17:16:41Z",
+  "change_id": "WI-4746509",
+  "workflow_state": {
+    "current_state": "INTAKE",
+    "previous_state": null,
+    "iteration_counts": {}
+  },
+  "event_details": {
+    "story_title": "Direct Link to new order page",
+    "ac_count": 1,
+    "models_configured": {
+      "software-engineer": "claude-opus-4.6",
+      "reference-librarian": "gpt-5.4"
+    },
+    "branch": "feature/4746509-direct-link-new-order-page"
+  },
+  "next_action": "Query Reference Librarian for codebase context before TaskPlan",
+  "notes": "Single AC extracted from description. 3 child tasks already exist in ADO.",
+  "context_confidence_score": 5
+}

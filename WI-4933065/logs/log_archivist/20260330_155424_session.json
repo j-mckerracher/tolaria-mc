@@ -1,0 +1,72 @@
+{
+  "log_type": "obsidian_log_archivist",
+  "timestamp": "2026-03-30T15:54:24Z",
+  "change_id": "WI-4933065",
+  "iteration": 1,
+  "session_summary": "Successfully archived all WI-4933065 workflow artifacts into Obsidian vault. Ran generate-obsidian-archive.py to produce 7 base files, then manually remediated QA Report (both qa_report.yaml and qa_evaluation.yaml rendered as empty), UOW-001 Execution (impl_evaluation.yaml not recognized — script expected eval_impl_k.json naming convention), and MOC (enriched with Started At, commit, PR, AC coverage, quality gate summary, advisory callouts, fixed Task-Assigner-Logs link).",
+  "input_artifacts": [
+    "WI-4933065/intake/story.yaml",
+    "WI-4933065/intake/config.yaml",
+    "WI-4933065/intake/constraints.md",
+    "WI-4933065/planning/tasks.yaml",
+    "WI-4933065/planning/assignments.json",
+    "WI-4933065/planning/task_plan_evaluation.yaml",
+    "WI-4933065/planning/assignment_evaluation.yaml",
+    "WI-4933065/execution/UOW-001/impl_report.yaml",
+    "WI-4933065/execution/UOW-001/impl_evaluation.yaml",
+    "WI-4933065/qa/qa_report.yaml",
+    "WI-4933065/qa/qa_evaluation.yaml",
+    "WI-4933065/summary/final_summary.md",
+    "WI-4933065/logs/orchestrator/*.json",
+    "WI-4933065/logs/task_generator/*.json",
+    "WI-4933065/logs/assignment/*.json",
+    "WI-4933065/logs/reference_librarian/*.json"
+  ],
+  "output_artifacts": [
+    "Workflows/WI-4933065/WI-4933065-MOC.md",
+    "Workflows/WI-4933065/WI-4933065-UOW-001-Execution.md",
+    "Workflows/WI-4933065/WI-4933065-QA-Report.md",
+    "Workflows/WI-4933065/WI-4933065-Task-Generator-Logs.md",
+    "Workflows/WI-4933065/WI-4933065-Assignment-Logs.md",
+    "Workflows/WI-4933065/WI-4933065-Orchestrator-Logs.md",
+    "Workflows/WI-4933065/WI-4933065-Reference-Librarian-Logs.md"
+  ],
+  "decisions_made": [
+    {
+      "decision": "Used generate-obsidian-archive.py as primary transformation, then manually remediated",
+      "rationale": "Script produced correct structure but: (1) impl_evaluation.yaml not recognized (expects eval_impl_k.json naming), (2) qa_report.yaml and qa_evaluation.yaml not rendered, (3) MOC missing key metadata."
+    },
+    {
+      "decision": "Added full evaluator iteration block to UOW-001 from impl_evaluation.yaml",
+      "rationale": "Script expects eval_impl_N.json naming convention; this workflow used impl_evaluation.yaml. Manually extracted PASS/score:10 verdict and all 13 DoD items."
+    },
+    {
+      "decision": "Rebuilt QA Report with full AC validation, code review findings, edge case table, and QA Evaluator assessment",
+      "rationale": "Both qa_report.yaml and qa_evaluation.yaml were rendered empty by the script. QA Evaluator PASS verdict (score 9/10) with schema deviation note included."
+    },
+    {
+      "decision": "Added Advisory Notes callouts in MOC for bidirectional toggle and pre-existing test mismatch",
+      "rationale": "Both are documented observations from QA and evaluator that warrant visibility at the MOC level for future reference."
+    },
+    {
+      "decision": "Added quality gate summary table to MOC",
+      "rationale": "WI-4933065 had all 4 evaluator stages pass (Task Plan, Assignment, Implementation, QA). This is high-signal information for the MOC landing page."
+    }
+  ],
+  "issues_encountered": [
+    {
+      "issue": "generate-obsidian-archive.py did not render qa_report.yaml or qa_evaluation.yaml",
+      "root_cause": "Script looks for 'result' key; files use 'qa_status' and 'verdict' respectively at root. Neither matched the expected field.",
+      "resolution": "Manually rebuilt QA Report from source content."
+    },
+    {
+      "issue": "UOW-001 evaluator section showed 'No evaluator feedback found'",
+      "root_cause": "Script expects eval_impl_k.json naming; this workflow used impl_evaluation.yaml in the UOW directory.",
+      "resolution": "Manually added evaluator block from impl_evaluation.yaml content."
+    }
+  ],
+  "vault_root": "/Users/mckerracher.joshua/Library/CloudStorage/OneDrive-MayoClinic/main/Workflows/WI-4933065",
+  "files_created": 7,
+  "files_patched": 4,
+  "final_status": "success"
+}

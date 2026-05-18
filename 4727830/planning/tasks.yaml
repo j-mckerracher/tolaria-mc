@@ -1,0 +1,33 @@
+change_id: '4727830'
+generated_at: '2024-05-23T10:00:00Z'
+tasks:
+  - id: 'TASK-001'
+    title: 'Update SaveMiddleware to print labels for zero specimen tests'
+    description: |
+      Modify `autoPrintLabelsForReceiptedTest` in `SaveMiddleware` to allow printing if the test has zero specimens. Specifically:
+      1. In `autoPrintLabelsForReceiptedTest`, bypass the `receiptedOnUtc` guard (~line 315) IF `test.zeroSpecimens === true` (use the existing boolean on TestModel, do NOT import private `hasZeroSpecimens` from LabelRulesService).
+      2. In `saveOrder` (~line 168-170), verify that the `test.selected && test.isReceipted` check captures zero-specimen tests. If zero-specimen tests can have `isReceipted=false`, also include `test.zeroSpecimens === true` in the condition so `selectedTestMayoTestId` is captured.
+      3. The downstream services (LabelPrintService → LabelRulesService.createNonSpecimenLabels) already handle zero-specimen label generation — no changes needed there.
+    ac_mapping: ['AC1']
+    files_to_modify:
+      - path: 'libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.ts'
+        change_type: 'modify'
+        description: 'Add zero specimen check (test.zeroSpecimens === true) to bypass receiptedOnUtc guard in autoPrintLabelsForReceiptedTest. Potentially update saveOrder test selection condition.'
+    dependencies: []
+    estimated_complexity: 'low'
+    layer: 'ui'
+
+  - id: 'TASK-002'
+    title: 'Add and update unit tests for zero specimen label printing'
+    description: |
+      1. Add a NEW test case to `save.middleware.spec.ts` that verifies `autoPrintLabelsForReceiptedTest` calls label printing when a test has `zeroSpecimens: true` and `receiptedOnUtc: undefined`.
+      2. UPDATE the existing negative test (~line 1051) that asserts `receiptedOnUtc=undefined` → NO label printing. This test's fixture must be updated to also set `zeroSpecimens: false` so it remains a valid negative test after TASK-001's changes.
+      3. Verify both positive (zero specimens → prints) and negative (non-zero specimens without receiptedOnUtc → does not print) paths.
+    ac_mapping: ['AC1']
+    files_to_modify:
+      - path: 'libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.spec.ts'
+        change_type: 'modify'
+        description: 'Add positive test for zero-specimen printing. Update existing negative test fixture to set zeroSpecimens: false.'
+    dependencies: ['TASK-001']
+    estimated_complexity: 'low'
+    layer: 'test'

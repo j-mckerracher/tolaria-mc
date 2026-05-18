@@ -1,0 +1,46 @@
+{
+  "ui_qa_report_id": "UIQA-4729040-001",
+  "generated_at": "2026-01-28T17:59:30Z",
+  "change_id": "4729040",
+  "status": "MANUAL_VERIFICATION_REQUIRED",
+  "reason": "Bash environment has PTY spawn issues preventing Playwright execution",
+  "ui_changes_summary": {
+    "new_components": [
+      {
+        "name": "PersonIdLinkComponent",
+        "visual_elements": ["Anchor tag with person ID text", "Clickable link styling"]
+      },
+      {
+        "name": "InteractiveTooltipComponent",
+        "visual_elements": ["Tooltip popup below trigger", "Dark background with white text", "Arrow pointing to trigger", "Hover-to-stay behavior"]
+      }
+    ],
+    "modified_components": [
+      {
+        "name": "test-pill.component",
+        "change": "Cancel tooltip now uses InteractiveTooltipComponent with PersonIdLinkComponent"
+      },
+      {
+        "name": "test-pill-common.component",
+        "change": "Receipted tooltip now uses InteractiveTooltipComponent with PersonIdLinkComponent"
+      },
+      {
+        "name": "note.component",
+        "change": "Actor field now displays PersonIdLinkComponent instead of plain text"
+      }
+    ]
+  },
+  "manual_verification_checklist": [
+    "Verify tooltips appear on hover with correct styling",
+    "Verify tooltips stay open when mouse moves to tooltip content",
+    "Verify person ID links are styled appropriately (link color, underline)",
+    "Verify tooltip positioning doesn't overlap with other UI elements",
+    "Verify tooltip arrow points correctly to trigger element",
+    "Verify links are clickable and open new tab"
+  ],
+  "recommendations": [
+    "Run application locally and manually verify tooltip visual appearance",
+    "Test on different screen sizes to ensure tooltip positioning is correct",
+    "Verify accessibility with keyboard navigation if applicable"
+  ]
+}

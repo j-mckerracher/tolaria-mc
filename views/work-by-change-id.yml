@@ -1,0 +1,9 @@
+name: Work By Change ID
+icon: search
+color: blue
+sort: "modified:desc"
+filters:
+  all:
+    - field: change_ids
+      op: is_not_empty
+

@@ -1,0 +1,175 @@
+evaluation_id: 'eval-assign-4727830-1'
+artifact_evaluated: 'assignments.json'
+attempt_number: 1
+overall_result: pass
+score: 9
+
+programmatic_gates:
+  schema_valid: true
+  all_uows_scheduled: true
+  dependency_order_valid: true
+  no_duplicates: true
+  all_gates_passed: true
+
+rubric_results:
+  task_to_uow_coverage:
+    result: pass
+    details: >
+      Both TASK-001 and TASK-002 are mapped to UOW-001 via source_tasks.
+      Merging them into a single UoW is a sound design decision: both are
+      low-complexity, modify files in the same module, and TASK-002 directly
+      depends on TASK-001. Splitting would add orchestration overhead without
+      any safety or parallelism benefit.
+    unmapped_tasks: []
+
+  ac_coverage:
+    result: pass
+    details: >
+      AC1 ("When a test with zero specimens is saved, the paperwork label prints
+      when the save button is pressed") is explicitly mapped to UOW-001 via
+      ac_mapping: ["AC1"]. The UoW description addresses both the production guard
+      change (enabling printing) and the test evidence (proving it prints).
+    unmapped_acs: []
+
+  definition_of_done_quality:
+    result: pass
+    details: >
+      Five DoD items, all specific and verifiable:
+      1. Guard change at line 315 — references exact line, exact condition.
+      2. New positive spec test — specifies fixture shape and assertion target.
+      3. Existing negative spec test update at line ~1051 — specifies the
+         exact fixture field to add (zeroSpecimens: false) and the assertion.
+      4. Regression gate — all existing tests must still pass.
+      5. Architectural guard — no importing private/internal LabelRulesService
+         functions; only use the public TestModel.zeroSpecimens boolean.
+      All five are testable by inspection or test-run.
+    issues: []
+
+  dependency_safety:
+    result: pass
+    details: >
+      TASK-001 has no dependencies. TASK-002 depends on TASK-001. Both are
+      merged into the same UoW (UOW-001), so the inter-task dependency is
+      implicitly resolved by sequential implementation within the unit.
+      No circular dependencies. UOW-001 itself has no external dependencies.
+    violations: []
+
+  batch_ordering:
+    result: pass
+    details: >
+      Single batch with a single UoW. Execution order is trivially valid.
+      The critical path is correctly identified as [UOW-001].
+    violations: []
+
+  parallelism_safety:
+    result: pass
+    details: >
+      Only one UoW in one batch — no parallel execution, so no conflict risk.
+      The parallel_execution flag is correctly set to false.
+    risky_parallels: []
+
+  risk_ordering:
+    result: pass
+    details: >
+      UOW-001 is correctly identified as low risk. The change is a single
+      guard condition in an existing method with well-established test patterns.
+      Downstream label generation (LabelRulesService.createNonSpecimenLabels)
+      already handles zero-specimen cases — confirmed by existing tests in
+      label-rules.service.spec.ts using zeroSpecimens: true fixtures.
+      Early placement in batch 1 is appropriate.
+    delayed_risks: []
+
+  completeness:
+    result: pass
+    details: >
+      All tasks from tasks.yaml (TASK-001, TASK-002) are accounted for in
+      assignments.json via UOW-001.source_tasks. No tasks are missing, no
+      extra tasks are introduced.
+    missing_task_ids: []
+    extra_task_ids: []
+
+  rationale_quality:
+    result: pass
+    details: >
+      Batch rationale clearly explains the merge decision: "Single UoW
+      combining both tasks — same module, same test file, direct dependency
+      between production code change and corresponding test updates. No
+      parallelization needed." Risk-ordered items section provides adequate
+      reasoning for early placement and low risk assessment.
+    missing_rationale_batches: []
+
+  scope_discipline:
+    result: pass
+    details: >
+      UOW-001 is well-scoped: one guard condition change in save.middleware.ts
+      plus two test modifications in save.middleware.spec.ts. Not over-scoped
+      (no unnecessary refactoring or unrelated changes). Not under-scoped
+      (covers both the production fix and the test evidence needed to verify it).
+
+  file_accuracy:
+    result: pass
+    details: >
+      All file references and line numbers verified against source:
+      - save.middleware.ts exists; line 315 is exactly
+        `if (selectedTest.receiptedOnUtc === undefined) return;` ✓
+      - save.middleware.spec.ts exists; line 1051 is exactly the negative test
+        "should not call label print service to auto print labels if selected
+        test is not receipted" ✓
+      - Lines 168-170 in save.middleware.ts correctly reference the
+        selectedTestMayoTestId selection condition ✓
+      - TestModel.zeroSpecimens is a real property (boolean | undefined) in
+        testModel.ts:36 ✓
+      - test1() mock in mocks.ts:160 supports Partial<TestModel> override
+        with spread operator, including zeroSpecimens (default: false) ✓
+    invalid_references: []
+
+issues:
+  - issue_id: 'OBS-001'
+    severity: low
+    category: rationale
+    description: >
+      The UoW description says "Optionally verify saveOrder test-selection
+      condition (line 168-169) captures zero-specimen tests; if zero-specimen
+      tests always have isReceipted=true after save, no change needed there."
+      This conditional phrasing leaves ambiguity for the implementing engineer.
+      The task plan (TASK-001 item 2) provides more guidance, but the UoW
+      description should be self-contained and definitive.
+    location: 'UOW-001.files_to_modify[0].description'
+    actionable_fix: >
+      Strengthen the description to either: (a) explicitly state that no
+      change to line 168-169 is needed and explain why (zero-specimen tests
+      have isReceipted=true after save), or (b) include the condition change
+      as a required step. The implementing engineer should not have to make
+      a scoping decision at implementation time.
+
+actionable_fixes_summary:
+  - >
+    LOW: Clarify UOW-001 description regarding the saveOrder condition at
+    line 168-169 — remove "Optionally verify" phrasing and replace with a
+    definitive statement (either "no change needed because..." or "also
+    update the condition to...").
+
+schedule_analysis:
+  total_batches: 1
+  critical_path_valid: true
+  estimated_parallelism_benefit: 'None — single UoW, no parallelization applicable.'
+
+escalation_recommendation: null
+
+notes: >
+  This is a clean, well-structured assignment for a low-complexity change.
+  The decision to merge TASK-001 and TASK-002 into a single UoW is the right
+  call — they are tightly coupled (same module, direct dependency), and
+  splitting them would add orchestration cost with no safety benefit. The DoD
+  items are unusually strong: specific line references, exact fixture shapes,
+  and an architectural guard against importing private internals. The only
+  observation is a minor phrasing ambiguity in the file modification
+  description that could be tightened for implementer clarity.
+
+summary: >
+  PASS (9/10). All programmatic gates pass. All rubric criteria pass. The
+  assignment correctly merges two tightly-coupled, low-complexity tasks into
+  a single UoW with precise DoD items and verified file/line references. One
+  low-severity observation: the "optionally verify" phrasing around the
+  saveOrder condition (line 168-169) introduces minor ambiguity that could
+  be resolved with a definitive statement.

@@ -1,0 +1,64 @@
+{
+  "uow_id": "UOW-001",
+  "title": "Implement hasNoTests signal and update button disable logic",
+  "status": "complete",
+  "completed_at": "2026-01-30T21:15:00Z",
+  "files_modified": [
+    {
+      "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/orders.store.ts",
+      "changes": [
+        "Added 'computed' import from '@angular/core'",
+        "Added 'withComputed' import from '@ngrx/signals'",
+        "Added withComputed block with hasNoTests computed signal"
+      ],
+      "lines_added": 5,
+      "lines_removed": 1
+    },
+    {
+      "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/spec-acc-footer/spec-acc-footer.component.ts",
+      "changes": [
+        "Added hasNoTests property that exposes store.hasNoTests"
+      ],
+      "lines_added": 1,
+      "lines_removed": 0
+    },
+    {
+      "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/spec-acc-footer/spec-acc-footer.component.html",
+      "changes": [
+        "Updated History button [disabled] binding to include hasNoTests()",
+        "Updated Notes button [disabled] binding to include hasNoTests()"
+      ],
+      "lines_added": 2,
+      "lines_removed": 2
+    }
+  ],
+  "definition_of_done_verification": {
+    "DOD-001": {
+      "status": "pass",
+      "verification": "hasNoTests computed signal exists in OrdersStore: computed(() => !order()?.tests?.length)"
+    },
+    "DOD-002": {
+      "status": "pass",
+      "verification": "hasNoTests = this.store.hasNoTests exists in SpecAccFooterComponent"
+    },
+    "DOD-003": {
+      "status": "pass",
+      "verification": "[disabled]=\"hasNoTests() || isUnreceipted() || errorActive() || isPendingCanceled()\" on notes-button (line 82)"
+    },
+    "DOD-004": {
+      "status": "pass",
+      "verification": "[disabled]=\"hasNoTests() || isUnreceipted() || errorActive() || isPendingCanceled()\" on order-history-button (line 49)"
+    }
+  },
+  "build_verification": {
+    "status": "pass",
+    "command": "npx nx build rls-specimen-accessioning --skip-nx-cache",
+    "result": "Successfully ran target build"
+  },
+  "diff_summary": {
+    "files_changed": 3,
+    "lines_added": 8,
+    "lines_removed": 3,
+    "total_diff_lines": 11
+  }
+}

@@ -1,0 +1,254 @@
+change_id: "WI-4826558"
+remediation: true
+feedback_issue_id: "FB-001-01"
+schedule:
+  - uow_id: "REM-UOW-001"
+    source_task_ids: ["REM-TASK-001"]
+    title: "Fix hasMultiple() to filter empty values before uniqueness check and update tests"
+    description: |
+      Modify the hasMultiple() function in tests.middleware.ts to filter out empty/nil values
+      BEFORE checking uniqueness via R.uniq(). Currently empty values ('', [], null, undefined)
+      are counted as distinct from non-empty values, causing the parent test pill to incorrectly
+      show "Multiple" when only one specimen has a non-empty selection.
+
+      The fix adds a single filter step using the already-imported notNilOrEmpty utility.
+      Then update 2 existing tests that assert the buggy behavior (change expect(true) → false),
+      add 3 new tests covering genuinely-different and mixed-empty scenarios, and verify all
+      7 unchanged existing tests still pass.
+    files_to_modify:
+      - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.ts"
+      - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.spec.ts"
+    definition_of_done:
+      - "hasMultiple() filters out empty/nil values before uniqueness check using notNilOrEmpty"
+      - "No new imports added — uses existing notNilOrEmpty from @rls/core (line 8)"
+      - "Existing test at line 231 (specimenAttributes with [[], ['value'], []]) updated to expect false"
+      - "Existing test at line 287 (triageResolution with ['', 'Case created', '']) updated to expect false"
+      - "New test: specimenAttributes genuinely different non-empty values → true"
+      - "New test: triageResolution genuinely different non-empty values → true"
+      - "New test: specimenType some empty some non-empty but all non-empty same → false"
+      - "All 7 unchanged existing hasMultiple tests still pass (specimenType diffs, all same, no specimens; specimenAttributes all empty, single specimen; triageResolution all empty, single specimen)"
+      - "nx test orders-ui passes with no failures"
+    dependencies: []
+    estimated_complexity: "simple"
+    implementation_context: |
+      ## Overview
+
+      This is a single-function bug fix in hasMultiple() plus test updates. The function is at
+      lines 86-98 of tests.middleware.ts. The bug: empty values are counted as distinct from
+      non-empty values by R.uniq(), so [['LKBAG'], [], []] has uniq length 2 → returns true
+      incorrectly. The fix: filter empties out before calling uniq().
+
+      ## Source Fix — tests.middleware.ts
+
+      **File**: `libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.ts`
+
+      **Current code (lines 86-98)**:
+      ```typescript
+      hasMultiple = (testIndex: number, prop: keyof SpecimenModel) =>
+        computed(() => {
+          const tests = this.tests();
+          if (tests && tests.length > 0) {
+            const test = tests[testIndex];
+            if (test.specimens) {
+              const values = pluck(prop, test.specimens); // returns an array
+              const foundDiff = uniq(values).length > 1;
+              return foundDiff;
+            }
+          }
+          return false;
+        });
+      ```
+
+      **Fixed code — add ONE line between pluck and uniq**:
+      ```typescript
+      hasMultiple = (testIndex: number, prop: keyof SpecimenModel) =>
+        computed(() => {
+          const tests = this.tests();
+          if (tests && tests.length > 0) {
+            const test = tests[testIndex];
+            if (test.specimens) {
+              const values = pluck(prop, test.specimens);
+              // WI-4826558/FB-001-01: Filter empty/nil values before checking uniqueness
+              // so that empty specimens don't count as "different" from non-empty ones
+              const nonEmptyValues = values.filter(notNilOrEmpty);
+              const foundDiff = uniq(nonEmptyValues).length > 1;
+              return foundDiff;
+            }
+          }
+          return false;
+        });
+      ```
+
+      **Key facts about the fix**:
+      - `notNilOrEmpty` is ALREADY imported at line 8: `import { notNilOrEmpty } from '@rls/core';`
+      - `notNilOrEmpty = allPass([isNotEmpty, isNotNil])` — handles ALL empty types:
+        - Strings: '' → filtered, null → filtered, undefined → filtered
+        - Arrays: [] → filtered, null → filtered, undefined → filtered
+      - NO new imports are needed (not from ramda, not from anywhere)
+      - The comment MUST cite WI-4826558 per code-comment-standards
+      - `pluck`, `uniq` are already imported from ramda at line 12
+
+      ## Test Updates — tests.middleware.spec.ts
+
+      **File**: `libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.spec.ts`
+
+      **Imports** (lines 1-15): Uses `test1`, `specimen`, `order` mock factories from `../testing/mocks` (line 10).
+      All tests use `Injector.create()` with manual providers and `jest.spyOn(mockOrdersStore, 'order')`.
+
+      **Test pattern** (follow this exactly for all new tests):
+      ```typescript
+      it('description', () => {
+        // given
+        const test = test1({
+          specimens: [
+            specimen({ fieldName: value1 }),
+            specimen({ fieldName: value2 }),
+            specimen({ fieldName: value3 })
+          ]
+        });
+        jest
+          .spyOn(mockOrdersStore, 'order')
+          .mockReturnValue(order({ tests: [test] }));
+        // when
+        const result = service.hasMultiple(0, 'fieldName');
+        // then
+        expect(result()).toBe(expectedBoolean);
+      });
+      ```
+
+      ### A. Update 2 existing tests (change assertion + rename)
+
+      **Test 1 — line 231** (currently: "should return true if specimenAttributes differ across specimens"):
+      - Current setup: specimens with `specimenAttributes: []`, `['L -Specimen in Bag with Leaking Specimen']`, `[]`
+      - Current assertion at line 248: `expect(result()).toBe(true)` ← THIS IS THE BUG
+      - **Change assertion to**: `expect(result()).toBe(false)`
+      - **Rename test to**: `'should return false when only one specimen has a non-empty specimenAttribute'`
+
+      **Test 2 — line 287** (currently: "should return true if triageResolution differs across specimens"):
+      - Current setup: specimens with `triageResolution: ''`, `'Case created'`, `''`
+      - Current assertion at line 302: `expect(result()).toBe(true)` ← THIS IS THE BUG
+      - **Change assertion to**: `expect(result()).toBe(false)`
+      - **Rename test to**: `'should return false when only one specimen has a non-empty triageResolution'`
+
+      ### B. Add 2 new tests — genuinely different non-empty values → true
+
+      Insert these AFTER the renamed test at line 231 block (after line 249) and after the
+      renamed test at line 287 block (after line 303), respectively. They replace the "true"
+      coverage lost by changing the above tests.
+
+      **New test 1: specimenAttributes genuinely different** (insert after the renamed specimenAttributes test):
+      ```typescript
+      it('should return true when specimens have genuinely different non-empty specimenAttributes', () => {
+        // given
+        const test = test1({
+          specimens: [
+            specimen({ specimenAttributes: ['LKBAG'] }),
+            specimen({ specimenAttributes: ['L -Specimen in Bag with Leaking Specimen'] }),
+            specimen({ specimenAttributes: [] })
+          ]
+        });
+        jest
+          .spyOn(mockOrdersStore, 'order')
+          .mockReturnValue(order({ tests: [test] }));
+        // when
+        const result = service.hasMultiple(0, 'specimenAttributes');
+        // then
+        expect(result()).toBe(true);
+      });
+      ```
+
+      **New test 2: triageResolution genuinely different** (insert after the renamed triageResolution test):
+      ```typescript
+      it('should return true when specimens have genuinely different non-empty triageResolution', () => {
+        // given
+        const test = test1({
+          specimens: [
+            specimen({ triageResolution: 'Case created' }),
+            specimen({ triageResolution: 'Issue resolved' }),
+            specimen({ triageResolution: '' })
+          ]
+        });
+        jest
+          .spyOn(mockOrdersStore, 'order')
+          .mockReturnValue(order({ tests: [test] }));
+        // when
+        const result = service.hasMultiple(0, 'triageResolution');
+        // then
+        expect(result()).toBe(true);
+      });
+      ```
+
+      ### C. Add 1 new test — string field mixed empty, all non-empty same → false
+
+      Insert after the specimenType "no differences found" test block (after line 217):
+      ```typescript
+      it('should return false when some specimenType are empty but all non-empty are the same', () => {
+        // given
+        const test = test1({
+          specimens: [
+            specimen({ specimenType: 'SERUM' }),
+            specimen({ specimenType: '' }),
+            specimen({ specimenType: 'SERUM' })
+          ]
+        });
+        jest
+          .spyOn(mockOrdersStore, 'order')
+          .mockReturnValue(order({ tests: [test] }));
+        // when
+        const result = service.hasMultiple(0, 'specimenType');
+        // then
+        expect(result()).toBe(false);
+      });
+      ```
+
+      ### D. Existing tests that must pass UNCHANGED (verify, don't modify)
+
+      These 7 tests must continue to pass without modification:
+      1. Line 183: "should return true if differences are found" (specimenType URINE vs SERUM) → true ✅
+      2. Line 201: "should return false if no differences are found" (all SERUM) → false ✅
+      3. Line 219: "should return false if test has no specimens" (specimens: undefined) → false ✅
+      4. Line 251: "should return false if specimenAttributes are the same across specimens" (all []) → false ✅
+      5. Line 269: "should return false for specimenAttributes when test has only 1 specimen" → false ✅
+      6. Line 305: "should return false if triageResolution is the same across specimens" (all '') → false ✅
+      7. Line 323: "should return false for triageResolution when test has only 1 specimen" → false ✅
+
+      ## Build & Test Commands
+
+      Run tests for orders-ui:
+      ```bash
+      npx nx test orders-ui
+      ```
+
+      Run just the specific spec file:
+      ```bash
+      npx nx test orders-ui --testPathPattern="tests.middleware.spec"
+      ```
+
+      ## Summary of ALL Changes
+
+      | File | Change | Lines |
+      |------|--------|-------|
+      | tests.middleware.ts | Add `const nonEmptyValues = values.filter(notNilOrEmpty);` and change `uniq(values)` → `uniq(nonEmptyValues)` + add comment | 86-98 |
+      | tests.middleware.spec.ts | Rename + change assertion on specimenAttributes test | 231, 248 |
+      | tests.middleware.spec.ts | Add new genuinely-different specimenAttributes test | after 249 |
+      | tests.middleware.spec.ts | Rename + change assertion on triageResolution test | 287, 302 |
+      | tests.middleware.spec.ts | Add new genuinely-different triageResolution test | after 303 |
+      | tests.middleware.spec.ts | Add new mixed-empty specimenType test | after 217 |
+
+metacognitive_context:
+  decision_rationale: |
+    Single UoW because this is a tightly coupled bug fix: one function modification (2 lines
+    changed in hasMultiple) plus its directly associated test updates (2 assertion fixes + 3 new
+    tests). Splitting source fix from test updates would create artificial dependency overhead
+    and risk the fix being deployed without test verification. The software engineer needs both
+    the exact code change and the exact test changes in one coherent unit.
+
+    The implementation_context is comprehensive with exact line numbers, current code, fixed code,
+    test patterns, and build commands — the engineer should not need any additional exploration.
+  alternatives_discarded:
+    - approach: "Split into 2 UoWs: source fix + test updates"
+      reason_rejected: "Source and tests are tightly coupled — the test updates validate the fix. Splitting creates coordination overhead with no benefit for a simple change."
+    - approach: "Include a separate UoW for Cypress/E2E verification"
+      reason_rejected: "Bug is in pure middleware logic. Jest tests provide complete unit coverage. The template/styling layer (tested by Cypress) is unaffected."
+  knowledge_gaps: []
+  tool_anomalies: []

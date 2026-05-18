@@ -1,0 +1,134 @@
+uow_id: "UOW-002"
+status: "complete"
+implementation_summary: >
+  Wired the "Multiple" indicator for specimenAttributes (lib-multiselect) and triageResolution
+  (lib-select) in test-pill-common component, replicating the existing pattern used by
+  triageReasons, specimenType, container, and temperature. Added two linkedSignal properties
+  (specimenAttributeStyles, triageResolutionStyles) following the triageReasonStyles pattern,
+  and bound [labelOverride] + [nonPreferredStyles] on the respective template components.
+  Updated 4 existing Cypress tests that previously asserted "no binding" behavior to now
+  verify "Multiple" text and non-preferred (gold border) styling. All 180 Cypress component
+  tests and 1425 Jest unit tests pass.
+
+librarian_queries: []
+librarian_exploration_summaries: []
+
+files_modified:
+  - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts"
+    change_type: "modified"
+    change_summary: >
+      Added specimenAttributeStyles linkedSignal (lines 411-414) in #region attributes and
+      triageResolutionStyles linkedSignal (lines 437-440) in triage resolution section.
+      Both follow the triageReasonStyles pattern: return true when multiple() is truthy, false otherwise.
+  - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html"
+    change_type: "modified"
+    change_summary: >
+      Added [labelOverride]="multiple('specimenAttributes')()" and [nonPreferredStyles]="specimenAttributeStyles()"
+      on the lib-multiselect in the specimen attribute section (data-test-id="tp-sacnt").
+      Added [labelOverride]="multiple('triageResolution')()" and [nonPreferredStyles]="triageResolutionStyles()"
+      on the lib-select in the triage resolution section (data-test-id="tp-trscnt").
+  - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts"
+    change_type: "modified"
+    change_summary: >
+      Updated 4 test cases and 2 comment blocks to reflect new Multiple indicator behavior:
+      (1) "specimen attributes is empty" → "specimen attributes is Multiple" with assertion for 'Multiple' text,
+      (2) "triage resolution is empty" → "triage resolution is Multiple" with assertion for 'Multiple' text,
+      (3) "specimen attributes has preferred border" → "specimen attributes (Multiple) has non-preferred border"
+      with assertion for .non-preferred class and gold box-shadow,
+      (4) "triage resolution has preferred border" → "triage resolution (Multiple) has non-preferred border"
+      with assertion for .non-preferred class and gold box-shadow.
+      Updated child pill section comments to explain why child pills remain preferred
+      (isParentTestPill=false → multiple() returns undefined → styles=false).
+
+definition_of_done_status:
+  # T2: specimenAttributes
+  "specimenAttributeStyles linkedSignal added matching existing pattern":
+    met: true
+    evidence: "Added readonly specimenAttributeStyles = linkedSignal(() => { if (this.multiple('specimenAttributes')()) return true; return false; }) — matches triageReasonStyles pattern exactly"
+  "[labelOverride] binding added to specimen attributes multiselect":
+    met: true
+    evidence: "[labelOverride]=\"multiple('specimenAttributes')()\" added to lib-multiselect in tp-sacnt section of HTML template"
+  "[nonPreferredStyles] binding added to specimen attributes multiselect":
+    met: true
+    evidence: "[nonPreferredStyles]=\"specimenAttributeStyles()\" added to same lib-multiselect"
+  "Cypress component test validates Multiple appears when specimens have differing specimenAttributes":
+    met: true
+    evidence: >
+      Test 'specimen attributes is Multiple in parent pill - not receipted - not defaults' passes.
+      Uses mock data with 3 specimens: spec1.specimenAttributes=[], spec2.specimenAttributes=['L -Specimen in Bag...', 'L -Specimen Leaked...'], spec3.specimenAttributes=[].
+      Asserts multiselect label shows 'Multiple'.
+  "Cypress component test validates Multiple does NOT appear when specimens have identical specimenAttributes":
+    met: true
+    evidence: >
+      Test 'initial values - parent pill - not receipted' in test-pill-common-default-parent-NotReceipted.cy.ts passes.
+      Uses mock data with 1 specimen (specimenAttributes=[]), so hasMultiple returns false.
+      Multiselect shows 'empty' (not 'Multiple'). Additionally, the 'styles - parent pill - not receipted' test
+      verifies specimen attributes does NOT have .non-preferred class with single specimen.
+
+  # T3: triageResolution
+  "triageResolutionStyles linkedSignal added matching existing pattern":
+    met: true
+    evidence: "Added readonly triageResolutionStyles = linkedSignal(() => { if (this.multiple('triageResolution')()) return true; return false; }) — matches triageReasonStyles pattern exactly"
+  "[labelOverride] binding added to triage resolution select":
+    met: true
+    evidence: "[labelOverride]=\"multiple('triageResolution')()\" added to lib-select in tp-trscnt section of HTML template"
+  "[nonPreferredStyles] binding added to triage resolution select":
+    met: true
+    evidence: "[nonPreferredStyles]=\"triageResolutionStyles()\" added to same lib-select"
+  "Cypress component test validates Multiple appears when specimens have differing triageResolution":
+    met: true
+    evidence: >
+      Test 'triage resolution is Multiple in parent pill - not receipted - not defaults' passes.
+      Uses mock data with 3 specimens: spec1.triageResolution='', spec2.triageResolution='Case created', spec3.triageResolution=''.
+      Asserts select shows 'Multiple' text.
+  "Cypress component test validates Multiple does NOT appear when specimens have identical triageResolution":
+    met: true
+    evidence: >
+      Test 'initial values - parent pill - not receipted' in test-pill-common-default-parent-NotReceipted.cy.ts passes.
+      Uses mock data with 1 specimen (triageResolution=''), so hasMultiple returns false.
+      Select shows empty value (not 'Multiple'). Additionally, the 'styles - parent pill - not receipted' test
+      verifies triage resolution does NOT have .non-preferred class with single specimen.
+
+commands_executed:
+  - command: "npx nx build rls-specimen-accessioning --skip-nx-cache"
+    result: "pass"
+    output_summary: "Build succeeded. Output location: dist/apps/rls-specimen-accessioning"
+  - command: "npx nx component-test specimen-accessioning-orders-ui --browser=chrome --no-watch --skip-nx-cache --spec='**/test-pill-common/*.cy.ts'"
+    result: "pass"
+    output_summary: "All 180 Cypress component tests passed across 5 spec files (64+47+46+10+13). Duration: 21 seconds."
+  - command: "npx nx test specimen-accessioning-orders-ui --no-cache"
+    result: "pass"
+    output_summary: "Test Suites: 47 passed, 47 total. Tests: 1425 passed, 6 skipped, 1431 total. Duration: 54.308s."
+
+tests_written:
+  - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common-default-child-NotDefaults-NotReceipted.cy.ts"
+    type: "cypress_component"
+    cases_count: 4
+    test_names:
+      - "specimen attributes is Multiple in parent pill - not receipted - not defaults"
+      - "triage resolution is Multiple in parent pill - not receipted - not defaults"
+      - "parent pill specimen attributes (Multiple) has non-preferred (thick orange) border and bold font - not receipted - not defaults"
+      - "parent pill triage resolution (Multiple) has non-preferred (thick orange) border and bold font - not receipted - not defaults"
+    notes: >
+      These 4 tests replace/update existing tests that previously asserted "no binding" behavior.
+      The existing NotReceipted test file (single-specimen scenario) implicitly validates the "NOT Multiple"
+      case — its tests continue to pass unchanged confirming no regression for single-specimen test pills.
+
+library_research:
+  feature_needed: "Multiple indicator with non-preferred styling for specimenAttributes and triageResolution"
+  libraries_checked: ["Angular linkedSignal", "PrimeNG multiselect/select labelOverride input"]
+  documentation_consulted: "Existing codebase patterns (triageReasonStyles, specimenTypeStyles, containerStyles, temperatureStyles)"
+  existing_solution_found: true
+  solution_used: "Replicated existing triageReasonStyles linkedSignal pattern + multiple() computed signal + [labelOverride] / [nonPreferredStyles] template bindings. No custom code or new CSS needed."
+
+risks_identified: []
+
+notes: >
+  The implementation follows the triageReasonStyles pattern (simple boolean) rather than the
+  specimenTypeStyles/containerStyles/temperatureStyles pattern (which compares against preferred values)
+  because specimenAttributes and triageResolution do not have corresponding preferred values on the
+  TestModel (no preferredSpecimenAttributes or preferredTriageResolution fields exist).
+  
+  The child pill behavior is unaffected: multiple() returns undefined when isParentTestPill()=false,
+  so specimenAttributeStyles() and triageResolutionStyles() evaluate to false for child pills.
+  All 180 existing Cypress tests pass, confirming no regressions.

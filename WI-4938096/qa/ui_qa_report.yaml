@@ -1,0 +1,68 @@
+---
+work_item: WI-4938096
+title: "Hover for Canceled Test should not display"
+overall_result: pass
+ui_changes_detected: true
+timestamp: 2025-07-14
+agent: ui-qa
+
+checklist_results:
+  - id: 1
+    name: "Static template verification — tooltip binding removed from canceled icon"
+    result: pass
+    evidence: |
+      Grep of test-pill.component.html for pTooltip returned 3 matches:
+        - Line 84: [pTooltip]="tst.addedReason" (added-icon tooltip — unrelated)
+        - Line 106: pTooltip="{{ tst.reportedName }}" (full-test-name tooltip — unrelated)
+        - Line 167: [pTooltip]="numberOfSpecimensInfoText" (multi-specimen info — unrelated)
+      Zero matches for pTooltip inside the @if (tst.isCanceled) block (lines 56-78).
+      Zero matches for cancelledTooltipTemplate or ng-template associated with the canceled icon.
+      Conclusion: The canceled-icon tooltip binding has been fully removed.
+
+  - id: 2
+    name: "Canceled span is visually intact"
+    result: pass
+    evidence: |
+      The @if (tst.isCanceled) block at lines 56-78 contains:
+        - <span class="canceledIcon" data-test-id="tp-cancelled-by-tooltip-trigger"> (line 57-60)
+        - Full SVG child with red cancel icon (#E4002B fill) present inside the span (lines 61-77)
+        - Span is properly closed at line 78
+      The element structure and CSS class are unchanged; only the tooltip directive was removed.
+
+  - id: 3
+    name: "Cypress test captures the no-tooltip behavior"
+    result: pass
+    evidence: |
+      File: test-pill.component.cy.ts, lines 803-809
+      Test: "should NOT display canceled reason tooltip when hovering over canceled icon"
+      Actions: cy.get(testPillCancelledByTooltipTrigger).trigger('mouseenter')
+      Assertion: cy.get(testPillCancelledByTooltipContent).should('not.exist')
+      This directly validates that hovering the canceled icon produces no tooltip.
+      Test suite reported 84/84 passing per QA verification.
+
+  - id: 4
+    name: "Receipted tooltip in test-pill-common unaffected"
+    result: pass
+    evidence: |
+      test-pill-common.component.html line 152 still contains:
+        [pTooltip]="receiptedTooltipTemplate"
+      with data-test-id="tp-receipted-tooltip-trigger" at line 157.
+      git diff HEAD shows zero changes to test-pill-common/ directory — file was not modified.
+
+  - id: 5
+    name: "Other tooltips in test-pill are intact"
+    result: pass
+    evidence: |
+      Three pTooltip bindings remain in test-pill.component.html:
+        1. Line 84: [pTooltip]="tst.addedReason" — added-test icon tooltip
+        2. Line 106: pTooltip="{{ tst.reportedName }}" — full-test-name hover (tp-ftn-text)
+        3. Line 167: [pTooltip]="numberOfSpecimensInfoText" — multi-specimen info tooltip
+      All three are outside the canceled-icon block and unaffected by the change.
+
+issues: []
+
+recommendation: >
+  All 5 UI QA checks pass. The canceled-icon tooltip has been cleanly removed
+  with no collateral impact on other tooltips (added-reason, reported-name,
+  multi-specimen info, receipted). The Cypress test at line 803 explicitly
+  asserts the tooltip does not appear on hover. Recommend approval.

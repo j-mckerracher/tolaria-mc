@@ -1,0 +1,56 @@
+uow_id: "UOW-003"
+status: "complete"
+implementation_summary: "Addressed evaluator revision feedback by removing optional injection and all fallback signal logic from TriageWorklistFeatComponent, then updating component unit tests to provide a TriageFilterService mock and adding coverage for filteredData pass-through, active filtering, and reactivity to signal changes."
+library_research:
+  feature_needed: "Angular signal-based dependency injection and computed signal testing"
+  libraries_checked:
+    - "Angular core signals/inject"
+    - "Jest unit testing patterns already used in repo"
+  documentation_consulted: "Reference-librarian response citing accumulated in-repo testing patterns (UOW-002) for root-provided service mocks with signals"
+  existing_solution_found: true
+  solution_used: "Use direct inject(TriageFilterService) and provide signal-backed mock service in spec via Injector.create providers"
+librarian_queries:
+  - query: "Pattern for unit testing root-provided signal services, mock shape for TriageFilterService, and guidance on removing optional inject fallback"
+    confidence_received: "full"
+    answer_summary: "Use direct inject for providedIn: 'root' services, supply TriageFilterService mock in tests, and mock signals as callable signal values."
+librarian_exploration_summaries:
+  - query: "Prior implementation/testing examples for triage filter signal usage"
+    summary_received: "Referenced UOW-002 and triage header spec patterns using signal-backed service mocks and provider-based setup."
+files_modified:
+  - path: "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.ts"
+    change_type: "modified"
+    change_summary: "Removed optional inject and all null/fallback logic; selectedFilters/hasActiveFilters/filterCount now directly alias TriageFilterService signals/computed values."
+  - path: "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.spec.ts"
+    change_type: "modified"
+    change_summary: "Provided signal-backed TriageFilterService mock in Injector providers and added 3 filteredData tests for pass-through, active filtering, and filter signal reactivity."
+definition_of_done_status:
+  "Remove optional injection and fallback logic from TriageWorklistFeatComponent":
+    met: true
+    evidence: "Component now uses inject(TriageFilterService) with direct aliases: selectedFilters = filterService.selectedTriageReasons; hasActiveFilters/filterCount direct from service; localSelectedFilters and all ?? fallbacks removed."
+  "Spec provides TriageFilterService instead of constructing component without providers":
+    met: true
+    evidence: "triage-worklist-feat.component.spec.ts now provides TriageFilterService via Injector.create({ providers: [...] }) using a signal-backed mock."
+  "filteredData returns allData() when no filters selected":
+    met: true
+    evidence: "Added test: 'should return allData when no filters are selected'."
+  "filteredData returns only matching items when filters active":
+    met: true
+    evidence: "Added test: 'should return only matching items when filters are active'."
+  "filteredData reacts to filter signal changes":
+    met: true
+    evidence: "Added test: 'should react to filter signal changes' validating multiple selectedTriageReasons updates."
+commands_executed:
+  - command: "npx nx test specimen-accessioning-triage-worklist-feat --skip-nx-cache"
+    result: "pass"
+    output_summary: "All suites passed (2/2), tests passed (12/12), exit code 0."
+risks_identified:
+  - type: "regression_risk"
+    description: "filteredData filtering depends on triageReason string matching selected filter values; mismatched future data mapping could cause unexpected exclusions."
+    mitigation: "Added focused filteredData tests covering empty, active, and changing filter scenarios to guard expected behavior."
+    requires_escalation: false
+notes: "Kept revision strictly scoped to evaluator findings ISS-001 and ISS-002. No unrelated refactors or dependency changes were made."
+revision_history:
+  - attempt: 1
+    feedback_addressed: "N/A (initial implementation)."
+  - attempt: 2
+    feedback_addressed: "ISS-001: removed optional/fallback service logic and fixed spec provider setup. ISS-002: added 3 required filteredData unit tests."

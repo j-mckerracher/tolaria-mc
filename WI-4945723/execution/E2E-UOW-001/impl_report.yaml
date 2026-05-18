@@ -1,0 +1,59 @@
+uow_id: "E2E-UOW-001"
+status: "complete"
+spec_path: "apps/pearls/rls-specimen-accessioning-e2e/src/e2e/app-health-check.cy.ts"
+implementation_summary: >
+  Created Cypress E2E spec for UI container health check endpoints (/startup, /readiness, /liveness).
+  Uses relative paths with cy.request() since the health endpoints are served by the same web server as the app.
+  No authentication required — no cy.login() call. Does not import from _apiUrls.ts.
+  Follows existing project conventions observed in sibling spec files.
+
+test_names:
+  - "should return healthy status from /startup endpoint (TC-4977461)"
+  - "should return healthy status from /readiness endpoint (TC-4977463)"
+  - "should return healthy status from /liveness endpoint (TC-4977465)"
+
+shared_abstractions_reused: []
+
+files_created:
+  - path: "apps/pearls/rls-specimen-accessioning-e2e/src/e2e/app-health-check.cy.ts"
+    change_type: "created"
+    change_summary: >
+      New E2E spec with three it() blocks testing /startup, /readiness, and /liveness endpoints.
+      Each test verifies HTTP 200, status=healthy, endpoint name, and endpoint-specific health checks
+      (asset_exists, config_parse, memory, latency).
+
+files_modified: []
+
+definition_of_done_status:
+  "File created at correct path":
+    met: true
+    evidence: "apps/pearls/rls-specimen-accessioning-e2e/src/e2e/app-health-check.cy.ts exists"
+  "Three it() blocks covering all three endpoints":
+    met: true
+    evidence: "Spec contains it() blocks for /startup (TC-4977461), /readiness (TC-4977463), /liveness (TC-4977465)"
+  "Each test verifies HTTP 200, status=healthy, endpoint name, and relevant checks":
+    met: true
+    evidence: >
+      /startup: verifies 200, endpoint, status, asset_exists check.
+      /readiness: verifies 200, endpoint, status, asset_exists + config_parse checks.
+      /liveness: verifies 200, endpoint, status, asset_exists + config_parse + memory + latency checks.
+  "No application source code modified":
+    met: true
+    evidence: "Only the new spec file was created; no other files touched"
+  "No import from _apiUrls.ts":
+    met: true
+    evidence: "Spec uses relative paths ('/startup', '/readiness', '/liveness') with no imports"
+  "No cy.login() call":
+    met: true
+    evidence: "Health endpoints are unauthenticated; no login helper is used"
+
+commands_executed: []
+
+risks_identified: []
+
+notes: >
+  The spec is intentionally simple and self-contained. It does not depend on any shared test
+  utilities, page objects, or API URL configurations because health check endpoints are served
+  by the same web server at relative paths and require no authentication. The pattern aligns
+  with the sendouts-ui-e2e health check reference but adapted for container-level health endpoints
+  that return structured JSON with checks arrays instead of a simple body.

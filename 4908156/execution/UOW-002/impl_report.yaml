@@ -1,0 +1,279 @@
+uow_id: 'UOW-002'
+status: 'complete'
+implementation_summary: |
+  Wired the TriageWorklistFeatComponent to the TriageWorklistService (from UOW-001),
+  connected service output signals to TriageWorklistTableComponent inputs, and
+  implemented the full filter propagation pipeline from inline table filters
+  back to the service.
+
+  Changes across 3 layers:
+    1. PrimeMCSTableComponent (shared) — added filterChange output (additive, non-breaking)
+    2. TriageWorklistTableComponent (UI) — added event forwarding, text filter subscriptions
+    3. TriageWorklistFeatComponent (feature) — full service wiring, event handlers
+
+  All entry paths (initial load, pagination, sort, multiselect filter, text filter,
+  page-size change) route through the service's rxResource which ALWAYS includes
+  ALL current state in every request (guaranteed by UOW-001 searchParamsComputed).
+
+  Filter changes (both multiselect and text) automatically reset pagination to page 1.
+  Multiple triage reason selections are fully supported — the service translates
+  display-name keys to API codes and sends them as repeated query params.
+
+librarian_queries:
+  - query: 'How PrimeMCSTableComponent emits filter changes'
+    confidence_received: 'full'
+    answer_summary: |
+      PrimeMCSTableComponent had NO filter change output. It captured multiselect
+      changes via onDropdownFilterChange() → filterValues signal, and text changes
+      via FormControl (getFilterControl), but neither propagated to parent. Added
+      filterChange output for multiselect; used viewChild + FormControl.valueChanges
+      for text filters.
+  - query: 'How other feature components wire to ds-primemcs-table'
+    confidence_received: 'full'
+    answer_summary: |
+      orders-search-feat injects OrdersSearchService, exposes signal aliases,
+      handles searchResultPage for pagination, uses [(sort)] model for sort.
+      Service uses rxResource with computed that merges all state. Pattern:
+      Feature → Table wrapper → PrimeMCSTableComponent → events bubble up.
+  - query: 'TriageWorklistFeatComponent stub implementation'
+    confidence_received: 'full'
+    answer_summary: |
+      Stub had x=1 hack in class and ngOnInit set x=2. No service injection,
+      no signal bindings, no event handlers. Template just rendered table with
+      header as ng-content.
+  - query: 'TriageWorklistTableComponent current implementation'
+    confidence_received: 'full'
+    answer_summary: |
+      Had inputs (loading, totalRecords, first, rows, results) and outputs
+      (exportPDF, exportCSV). No event forwarding for lazyLoadFn, searchResultPage,
+      or filter changes. Missing searchInitialized and searchError pass-through.
+
+library_research:
+  - feature_needed: 'filter propagation from inline table multiselect'
+    libraries_checked:
+      - 'PrimeMCSTableComponent (in-repo shared component)'
+      - 'PrimeNG MultiSelect onChange event'
+      - 'Angular signals (effect, viewChild, output)'
+    documentation_consulted: 'Studied PrimeMCSTableComponent source, PrimeNG MultiSelect events, and orders-search-feat reference pattern'
+    existing_solution_found: true
+    solution_used: |
+      Added filterChange output to PrimeMCSTableComponent (single line addition).
+      For text filters, used viewChild to access PrimeMCSTableComponent.filterControls
+      and subscribed to FormControl.valueChanges with debounce. No custom components created.
+  - feature_needed: 'reactive data binding between service and table'
+    libraries_checked:
+      - 'Angular signals (computed, signal)'
+      - '@angular/core/rxjs-interop (rxResource, takeUntilDestroyed)'
+    documentation_consulted: 'Studied OrdersSearchService + orders-search-feat reference pattern'
+    existing_solution_found: true
+    solution_used: |
+      Signal aliases in feat component directly reference service computed signals.
+      rxResource auto-re-fetches when any state signal changes. No custom data
+      binding infrastructure needed.
+
+files_modified:
+  - path: 'libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts'
+    change_type: 'modified'
+    change_summary: |
+      Added `filterChange` output (line 135): output<{ field: string; value: unknown }>().
+      Added `this.filterChange.emit({ field, value })` in onDropdownFilterChange() (line 160).
+      Purely additive — no existing behavior changed. Other tables that don't bind
+      to filterChange are unaffected.
+  - path: 'libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-worklist-table/triage-worklist-table.component.ts'
+    change_type: 'modified'
+    change_summary: |
+      Added imports: DestroyRef, effect, inject, viewChild, TableLazyLoadEvent,
+      TablePageEvent, takeUntilDestroyed, debounceTime, Subscription.
+      Added viewChild(PrimeMCSTableComponent) for text filter access.
+      Added inputs: searchInitialized, searchError.
+      Added outputs: lazyLoadFn, searchResultPage, filterChange, textFilterChange.
+      Added text filter effect with debounced FormControl.valueChanges subscriptions.
+      Added event handler methods: onLazyLoad, onSearchResultPage, onFilterChange.
+  - path: 'libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-worklist-table/triage-worklist-table.component.html'
+    change_type: 'modified'
+    change_summary: |
+      Added [searchInitialized] and [searchError] pass-through to ds-primemcs-table.
+      Added event bindings: (lazyLoadFn), (searchResultPage), (filterChange).
+  - path: 'libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.ts'
+    change_type: 'modified'
+    change_summary: |
+      Replaced stub (x=1 hack) with full service wiring.
+      Injects TriageWorklistService.
+      Exposes signal aliases: searchResults, loading, totalRecords, first, rows,
+      searchInitialized, searchError.
+      ngOnInit calls setSearchInitialized(true) to trigger initial data fetch.
+      Implements onLazyLoad (sort routing with change detection), onSearchResultPage
+      (pagination routing), onFilterChange (multiselect → setTriageReasons with
+      page reset), onTextFilterChange (text → setTextFilter with page reset).
+  - path: 'libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.html'
+    change_type: 'modified'
+    change_summary: |
+      Added input bindings: [results], [loading], [totalRecords], [first], [rows],
+      [searchInitialized], [searchError].
+      Added event bindings: (lazyLoadFn), (searchResultPage), (filterChange),
+      (textFilterChange).
+
+definition_of_done_status:
+  'DOD-002-1 — TriageWorklistFeatComponent injects TriageWorklistService; stub removed':
+    met: true
+    evidence: |
+      Line 38: protected readonly triageWorklistService = inject(TriageWorklistService);
+      x=1 hack and stub ngOnInit completely removed. Component is fully functional
+      with service injection, signal bindings, and event handlers.
+  'DOD-002-2 — Service output signals bound to table inputs':
+    met: true
+    evidence: |
+      Feature component signal aliases (lines 43-51):
+        searchResults → triageWorklistService.searchResults
+        loading → triageWorklistService.isLoading
+        totalRecords → triageWorklistService.totalRecords
+        first → triageWorklistService.first
+        rows → triageWorklistService.currentPageSize
+      Template bindings (feat HTML lines 3-7):
+        [results]="searchResults()", [loading]="loading()",
+        [totalRecords]="totalRecords()", [first]="first()", [rows]="rows()"
+  'DOD-002-3 — Table (lazyLoadFn) event handler routes sort to service':
+    met: true
+    evidence: |
+      onLazyLoad (lines 72-87): Extracts sortField/sortOrder from TableLazyLoadEvent,
+      compares with current service sort, and only updates if changed (avoids
+      double-fetch on pagination). Calls triageWorklistService.setSort() with
+      McsSortEvent including lazy:true. Event chain: PrimeMCSTableComponent.(onLazyLoad)
+      → TriageWorklistTableComponent.onLazyLoad → feat.onLazyLoad → service.setSort.
+  'DOD-002-4 — Table (searchResultPage) event handler routes pagination to service':
+    met: true
+    evidence: |
+      onSearchResultPage (lines 96-101): Computes 1-based pageNumber from
+      event.first/event.rows. Calls service.setPageSize(), setPageNumber(),
+      setFirst(). Event chain: PrimeMCSTableComponent.(onPage) →
+      TriageWorklistTableComponent.onSearchResultPage → feat.onSearchResultPage → service.
+  'DOD-002-5 — Filter changes propagated from multiselect to service':
+    met: true
+    evidence: |
+      Full pipeline documented in JSDoc comments across all three layers:
+        1. ds-multiselect fires (handleChange) with PrimeNG MultiSelectChangeEvent
+        2. PrimeMCSTableComponent.onDropdownFilterChange() updates filterValues signal
+           AND emits filterChange output (NEW — line 160)
+        3. TriageWorklistTableComponent.onFilterChange() forwards to its own
+           filterChange output (line 144-145)
+        4. TriageWorklistFeatComponent.onFilterChange() extracts selectedReasons
+           from event.value.value and calls service.setTriageReasons() (line 118-129)
+      Mechanism fully documented in JSDoc on all filterChange outputs and handlers.
+  'DOD-002-6 — Filter change resets pagination to page 1':
+    met: true
+    evidence: |
+      Both filter handlers reset pagination:
+        onFilterChange (lines 126-127): setPageNumber(1), setFirst(0)
+        onTextFilterChange (lines 145-146): setPageNumber(1), setFirst(0)
+      Additionally, the service's _sort linkedSignal resets on filter changes
+      (service lines 93-98), providing a full state reset.
+  'DOD-002-7 — All entry paths include current filter state':
+    met: true
+    evidence: |
+      Verified all 6 entry paths:
+        1. Initial load: ngOnInit → setSearchInitialized(true) → rxResource fetches
+           with searchParamsComputed (includes all state)
+        2. Pagination change: onSearchResultPage → setPageSize/setPageNumber/setFirst
+           → searchParamsComputed includes filters, sort, AND new pagination
+        3. Sort change: onLazyLoad → setSort → searchParamsComputed includes
+           filters, pagination, AND new sort
+        4. Multiselect filter: onFilterChange → setTriageReasons + page reset
+           → searchParamsComputed includes text filters, triage reasons, sort, pagination
+        5. Text filter: onTextFilterChange → setTextFilter + page reset
+           → searchParamsComputed includes triage reasons, text filters, sort, pagination
+        6. Page-size change: onSearchResultPage → setPageSize → searchParamsComputed
+           includes filters, sort, AND new page size
+      Guarantee: searchParamsComputed (service lines 199-221) is a single computed
+      that reads ALL signal dimensions. There is no alternative code path.
+  'DOD-002-8 — Multiple triage reason selections supported simultaneously':
+    met: true
+    evidence: |
+      onFilterChange extracts the full array of selected values from the
+      MultiSelectChangeEvent (line 122): changeEvent?.value is TriageMappingKey[].
+      service.setTriageReasons(selectedReasons) accepts the full array.
+      The service's searchParamsComputed maps all keys to API codes (line 204-207).
+      buildQueryParameters sends them as repeated query params
+      (e.g., ?triageReason=X&triageReason=Y&triageReason=Z).
+
+commands_executed:
+  - command: 'npx nx lint design-system'
+    result: 'pass'
+    output_summary: 'All files pass linting (0 errors, 0 warnings)'
+  - command: 'npx nx lint specimen-accessioning-triage-worklist-ui'
+    result: 'pass'
+    output_summary: 'All files pass linting (0 errors, 0 warnings)'
+  - command: 'npx nx lint specimen-accessioning-triage-worklist-feat'
+    result: 'pass'
+    output_summary: 'All files pass linting (0 errors, 0 warnings)'
+  - command: 'npx tsc --noEmit --project libs/shared/ui/design-system/tsconfig.lib.json'
+    result: 'pass'
+    output_summary: 'TypeScript type-checking passed with no errors'
+  - command: 'npx tsc --noEmit --project libs/pearls/specimen-accessioning/ui/triage-worklist-ui/tsconfig.lib.json'
+    result: 'pass'
+    output_summary: 'TypeScript type-checking passed with no errors'
+  - command: 'npx tsc --noEmit --project libs/pearls/specimen-accessioning/features/triage-worklist-feat/tsconfig.lib.json'
+    result: 'pass'
+    output_summary: 'TypeScript type-checking passed with no errors'
+
+risks_identified:
+  - type: 'regression_risk'
+    description: |
+      Added filterChange output to PrimeMCSTableComponent (shared component).
+      This is a purely additive change — a new output that existing tables
+      don't bind to. However, any change to the shared component warrants
+      verification that other tables (e.g., orders-search) are unaffected.
+    mitigation: |
+      The change adds ONE output and ONE emit call. No existing outputs,
+      methods, or behavior are modified. Tables that don't bind to
+      (filterChange) will never see the output. Lint and type-check pass
+      for the design-system library.
+    requires_escalation: false
+  - type: 'tech_debt'
+    description: |
+      The _first linkedSignal formula in TriageWorklistService (from UOW-001)
+      computes as pageNumber * pageSize. For 1-based pageNumber, this gives
+      first=5 for page 1 (should be 0). The feature component works around
+      this by calling setFirst() after setPageNumber() to override the
+      linkedSignal recomputation.
+    mitigation: |
+      setFirst() is always called after setPageNumber() in both
+      onSearchResultPage and filter-reset paths, ensuring the correct
+      0-based offset is used. This is the same workaround pattern used
+      in the orders-search-feat reference implementation.
+    requires_escalation: false
+
+notes: |
+  Implementation decisions:
+
+  1. **Filter propagation mechanism (multiselect):** Added filterChange output to
+     PrimeMCSTableComponent rather than using viewChild to read its filterValues
+     signal. This is the Angular-idiomatic approach (outputs over internal state
+     reading) and is a simple, non-breaking, additive change.
+
+  2. **Filter propagation mechanism (text):** Used viewChild +
+     FormControl.valueChanges with 300ms debounce in TriageWorklistTableComponent.
+     This was necessary because PrimeMCSTableComponent manages text filter
+     FormControls internally and has no text filter output event. The viewChild
+     approach avoids adding a second output to the shared component.
+
+  3. **Sort change detection in onLazyLoad:** Compares event sortField/sortOrder
+     with current service sort to avoid double-fetch on pagination (where both
+     lazyLoadFn and searchResultPage fire from PrimeNG p-table). Only updates
+     service sort when sort actually changed.
+
+  4. **Filter → page reset:** Both onFilterChange and onTextFilterChange reset
+     pagination (setPageNumber(1), setFirst(0)). Additionally, the service's
+     _sort linkedSignal auto-resets on filter changes (via signal dependencies).
+
+  5. **Signal aliases vs. direct service access:** Feature component creates
+     readonly signal aliases rather than accessing the service in the template.
+     This follows the orders-search-feat pattern and keeps the template clean.
+
+  6. **searchInitialized/searchError pass-through:** Added these inputs to
+     TriageWorklistTableComponent and passed them to PrimeMCSTableComponent.
+     Required for the empty-message and error-message display in the shared
+     table component.
+
+revision_history:
+  - attempt: 1
+    feedback_addressed: 'Initial implementation — no prior feedback.'

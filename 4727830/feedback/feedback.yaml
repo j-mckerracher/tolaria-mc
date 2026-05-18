@@ -1,0 +1,15 @@
+feedback_id: 'FB-001'
+submitted_at: '2026-02-27T21:17:13Z'
+issues:
+  - issue_id: 'FB-001-01'
+    type: 'missing_feature'
+    severity: 'critical'
+    description: 'The code changes did not implement the required functionality. The single acceptance criteria was not met. The workflow only modified a guard condition in autoPrintLabelsForReceiptedTest, but the correct solution required a completely new method (autoPrintPaperworkLabel) and supporting infrastructure.'
+    affected_acs: ['AC1']
+    reproduction_steps: 'Save a test with zero specimens — paperwork label does not print because the existing autoPrintLabelsForReceiptedTest pathway is not the correct mechanism for printing paperwork labels.'
+    expected_behavior: 'A dedicated autoPrintPaperworkLabel method that iterates ALL tests on the order, checks specimen counts, requests AdditionalPaperwork labels from LabelRulesService, and prints them via printLabels.'
+    status: 'resolved_by_user'
+    remediation_uow: null
+    resolved_at: '2026-02-27T21:17:13Z'
+general_notes: "User wrote the correct implementation themselves. The workflow's implementation was fundamentally insufficient — it patched a guard condition instead of building the required feature."
+approval_status: 'changes_requested'

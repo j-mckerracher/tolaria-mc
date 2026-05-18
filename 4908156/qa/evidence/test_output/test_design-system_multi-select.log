@@ -1,0 +1,9 @@
+
+> nx run design-system:test --testPathPattern=multi-select
+
+
+
+
+ NX   Successfully ran target test for project design-system
+
+

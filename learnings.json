@@ -1,0 +1,440 @@
+{
+  "learnings": [
+    {
+      "id": "LRN-001",
+      "category": "Testing/Standards",
+      "title": "SaveMiddleware test patterns",
+      "keywords": [
+        "jest",
+        "fakeAsync",
+        "mock",
+        "save.middleware.spec",
+        "autoPrintLabelsForReceiptedTest"
+      ],
+      "files": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.spec.ts"
+      ],
+      "pattern": "Tests use fakeAsync/tick, module-level jest.fn() mocks cast via 'as unknown as Service', AAA comments (// given // when // then), expect.objectContaining for partial matching, jest.clearAllMocks+restoreAllMocks in afterEach.",
+      "run_command": "npx nx test specimen-accessioning-orders-ui --testPathPattern=save.middleware"
+    },
+    {
+      "id": "LRN-002",
+      "category": "Architecture/Printing",
+      "title": "Zero specimen label print call chain",
+      "keywords": [
+        "zeroSpecimens",
+        "AdditionalPaperwork",
+        "createNonSpecimenLabels",
+        "label-rules",
+        "autoPrint"
+      ],
+      "files": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.ts",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/services/label-rules.service.ts"
+      ],
+      "pattern": "SaveMiddleware.autoPrintLabelsForReceiptedTest -> LabelPrintService.autoPrintLabelsForReceiptedTest -> LabelRulesService.getAllLabelsForTest -> createNonSpecimenLabels (if hasZeroSpecimens) -> pushes AdditionalPaperwork label. createSpecimenLabels returns [] for zero-specimen tests."
+    },
+    {
+      "id": "LRN-003",
+      "category": "Domain/Specimens",
+      "title": "hasZeroSpecimens three-way check",
+      "keywords": [
+        "zeroSpecimens",
+        "numOfSpecimens",
+        "triageReasons",
+        "xZero Samples Receipted"
+      ],
+      "files": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/services/label-rules.service.ts"
+      ],
+      "pattern": "hasZeroSpecimens checks: test.zeroSpecimens === true OR test.numOfSpecimens === '0' OR test.specimens.some(s => s.triageReasons?.includes('xZero Samples Receipted')). All three paths produce same result."
+    },
+    {
+      "id": "LRN-004",
+      "category": "Domain/Orders",
+      "title": "TestModel QA-relevant fields",
+      "keywords": [
+        "TestModel",
+        "receiptedOnUtc",
+        "isReceipted",
+        "zeroSpecimens",
+        "selected"
+      ],
+      "files": [
+        "libs/shared/data-access/orders-data-access/src/lib/models/testModel.ts"
+      ],
+      "pattern": "receiptedOnUtc (Date?, line 33), isReceipted (boolean, line 34), zeroSpecimens (boolean?, line 36), numOfSpecimens (string, line 37), specimens (SpecimenModel[], line 41), selected (boolean?, line 62)."
+    },
+    {
+      "id": "LRN-005",
+      "category": "QA/Validation",
+      "title": "Change 4727830 QA validation \u2014 AC1 zero-specimen label printing",
+      "keywords": [
+        "QA",
+        "4727830",
+        "zeroSpecimens",
+        "AC1",
+        "AdditionalPaperwork",
+        "save.middleware",
+        "regression",
+        "auto-print"
+      ],
+      "files": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.ts",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.spec.ts",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/services/label-print.service.ts",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/services/label-rules.service.ts"
+      ],
+      "pattern": "QA passed. Guard update allows zeroSpecimens=true with receiptedOnUtc undefined to reach auto-print. Downstream LabelPrintService + LabelRulesService generate AdditionalPaperwork label. Targeted: 47/47 passed. Full project: 1353 passed, 6 skipped, 0 failed. No regressions.",
+      "evidence_path": "agent-context/4727830/qa/evidence/",
+      "validation_method": "Code-path review + targeted tests + full project tests"
+    },
+    {
+      "id": "LRN-006",
+      "category": "Architecture/TriageWorklist",
+      "title": "Triage Worklist component architecture and file locations",
+      "keywords": [
+        "triage-worklist",
+        "TriageWorklistTableComponent",
+        "TriageWorklistFeatComponent",
+        "TriageHeaderComponent",
+        "ds-primemcs-table",
+        "TRIAGE_WORKLIST_TABLE_HEADERS"
+      ],
+      "files": [
+        "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.ts",
+        "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-worklist-table/triage-worklist-table.component.ts",
+        "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-worklist-table/triage-worklist-table.component.html",
+        "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.ts",
+        "libs/pearls/specimen-accessioning/common/src/lib/constants/constants.ts"
+      ],
+      "pattern": "Feature lib (stub) -> UI lib (TriageWorklistTableComponent wraps ds-primemcs-table) -> constants (TRIAGE_WORKLIST_TABLE_HEADERS with 8 cols). Feature component has NO data service or state management yet. Table renders via PrimeMCSTableComponent with lazy=true."
+    },
+    {
+      "id": "LRN-007",
+      "category": "Domain/TriageReasons",
+      "title": "TRIAGE_MAPPINGS constant and triage reason data model",
+      "keywords": [
+        "TRIAGE_MAPPINGS",
+        "TriageMappingKey",
+        "TriageMappingValue",
+        "triageReasons",
+        "triageResolutionTypes",
+        "SpecimenDisplayModel"
+      ],
+      "files": [
+        "libs/shared/data-access/orders-data-access/src/lib/types/triageReasonTypes.ts",
+        "libs/shared/data-access/orders-data-access/src/lib/types/triageResolutionTypes.ts",
+        "libs/shared/data-access/orders-data-access/src/lib/models/specimenModel.ts"
+      ],
+      "pattern": "TRIAGE_MAPPINGS: 71-entry const object mapping display names -> API codes. SpecimenDisplayModel.triageReasons typed as (keyof typeof TRIAGE_MAPPINGS)[]. TriageMappingKey/Value exported types. triageResolutionTypes: ['', 'Issue resolved', 'Sample sent to lab', 'Case created', 'Sample returned to client']."
+    },
+    {
+      "id": "LRN-008",
+      "category": "Architecture/DesignSystem",
+      "title": "PrimeMCSTableComponent and HeaderColumn interface",
+      "keywords": [
+        "PrimeMCSTableComponent",
+        "ds-primemcs-table",
+        "HeaderColumn",
+        "filterType",
+        "multiselect",
+        "filterValues",
+        "lazyLoadFn",
+        "TableLazyLoadEvent",
+        "ds-multiselect",
+        "filterControls"
+      ],
+      "files": [
+        "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts",
+        "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.html"
+      ],
+      "pattern": "PrimeMCSTableComponent wraps PrimeNG p-table with lazy=true. HeaderColumn: {sortKey, displayName, sortable?, filter?, filterType?: 'dropdown'|'text'|'multiselect', filterOptions?: string[], displayFn?, width?}. Multiselect renders ds-multiselect automatically. Filter state: filterValues signal<Record<string, string|null>>, filterControls Record<string, FormControl>. Outputs: lazyLoadFn(TableLazyLoadEvent), searchResultPage(TablePageEvent), sort model."
+    },
+    {
+      "id": "LRN-009",
+      "category": "Architecture/DataService",
+      "title": "OrdersSearchService reference pattern for signal-based services",
+      "keywords": [
+        "OrdersSearchService",
+        "rxResource",
+        "buildQueryParameters",
+        "PagedResult",
+        "computed signals",
+        "server-side pagination"
+      ],
+      "files": [
+        "libs/shared/data-access/orders-data-access/src/lib/services/orders-search.service.ts",
+        "libs/shared/core/src/lib/utils/url.ts",
+        "libs/shared/core/src/lib/models/paged-result.model.ts",
+        "libs/shared/core/src/lib/constants.ts"
+      ],
+      "pattern": "Injectable providedIn root. Signals: _pageNumber, _pageSize, _sort, _searchInitialized, orderSearchParams. Computed: orderSearchParamsComputed merges all; orderSearchParamsComputedLazy for rxResource. rxResource<PagedResult<T>, Params>({request:()=>params, loader:({request})=>http.get()}). buildQueryParameters handles arrays (multiple append) and orderBy encoding. PagedResult<T>: {count, currentPage, pageSize, pages, data: T[]}."
+    },
+    {
+      "id": "LRN-010",
+      "category": "Architecture/DesignSystem",
+      "title": "ds-multiselect component full API and PrimeNG wrapping",
+      "keywords": [
+        "ds-multiselect",
+        "MultiSelectComponent",
+        "p-multiselect",
+        "filter",
+        "showToggleAll",
+        "maxSelectedLabels",
+        "selectedItemsLabel",
+        "filterBy",
+        "fieldToSortBy",
+        "display comma",
+        "type-ahead"
+      ],
+      "files": [
+        "libs/shared/ui/design-system/src/lib/components/multiselect/multi-select.component.ts",
+        "libs/shared/ui/design-system/src/lib/components/multiselect/multi-select.component.html"
+      ],
+      "pattern": "ds-multiselect wraps PrimeNG p-multiSelect. Inputs: readOnly, filter (default false), name, showToggleAll (default false), options, columnSpan, inputFormControl (required), size, label, tooltipMessage, helperText, placeholder, fieldToSortBy (maps to [filterBy]), determineSearchStatus (maps to [showHeader]), tabIndex, noFilterMatchMessage, filterPlaceHolder. display='comma' is HARDCODED in template. NOT exposed: maxSelectedLabels, selectedItemsLabel (PrimeNG defaults apply: 3 items then '{0} items selected'). ContentChild templates: item, dropdownicon, selecteditem, header, footer, filtericon. Outputs: handleChange, multiSelectPanelShow."
+    },
+    {
+      "id": "LRN-011",
+      "category": "Architecture/DesignSystem",
+      "title": "PrimeMCSTableComponent multiselect filter rendering and body template pattern",
+      "keywords": [
+        "primemcs-table",
+        "multiselect-filter",
+        "getMultiselectOptions",
+        "onDropdownFilterChange",
+        "bodyTemplate",
+        "ContentChild body",
+        "displayFn",
+        "cell rendering",
+        "array cell"
+      ],
+      "files": [
+        "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts",
+        "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.html",
+        "libs/pearls/order-system-viewer/ui/orders-search-ui/src/lib/components/orders-search-result-table/orders-search-result-table.component.html"
+      ],
+      "pattern": "Multiselect filter: getMultiselectOptions(header) maps header.filterOptions string[] to {label,value}[] pairs (same string for both). filter/showToggleAll NOT passed to ds-multiselect in table. Body: @ContentChild('body') bodyTemplate is REQUIRED \u2014 no fallback default. Template context: $implicit=row, expanded=boolean, headers=visibleHeaders[]. Consumer pattern: iterate headers, use h.displayFn(searchResult) for standard cols, custom @if blocks for special cols. displayFn receives ENTIRE ROW OBJECT (not column value). No built-in array rendering \u2014 arrays need displayFn that joins or custom template logic. Triage worklist table currently has NO #body template (self-closing tag) and NO displayFn on any header \u2014 both are gaps."
+    },
+    {
+      "id": "LRN-015",
+      "category": "Architecture/DesignSystem",
+      "title": "PrimeMCSTableComponent empty state handling",
+      "keywords": [
+        "emptyMessage",
+        "emptymessage",
+        "searchError",
+        "searchInitialized",
+        "NO_MATCH_FOUND_HEADER",
+        "SEARCH_ERROR_MESSAGE",
+        "empty state",
+        "PrimeMCSTableComponent"
+      ],
+      "files": [
+        "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts",
+        "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.html",
+        "libs/shared/ui/design-system/src/lib/components/constants.ts"
+      ],
+      "pattern": "No emptyMessage input. Uses #emptymessage PrimeNG template (HTML lines 178-201) with two boolean inputs: searchInitialized=input(false) (line 65) and searchError=input(false) (line 64). Pre-search: blank. Post-search no results: 'No matching results found.' Post-search error: 'Something went wrong, try again.' Constants in constants.ts."
+    },
+    {
+      "id": "LRN-016",
+      "category": "Architecture/DesignSystem",
+      "title": "PrimeMCSTableComponent loading state handling",
+      "keywords": [
+        "loading",
+        "skeleton",
+        "loadingbody",
+        "p-skeleton",
+        "loadingIcon",
+        "PrimeMCSTableComponent"
+      ],
+      "files": [
+        "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts",
+        "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.html"
+      ],
+      "pattern": "loading=input(false) (TS line 62). Bound to p-table [loading]='loading()' (HTML line 14). loadingIcon='null' suppresses default PrimeNG spinner. Custom #loadingbody template (HTML lines 114-129) renders rows()\u00d7visibleHeaders.length <p-skeleton> cells."
+    },
+    {
+      "id": "LRN-017",
+      "category": "Architecture/ErrorHandling",
+      "title": "Table error handling patterns (5 patterns)",
+      "keywords": [
+        "searchError",
+        "ErrorService",
+        "SystemErrorComponent",
+        "ErrorClassificationService",
+        "p-message",
+        "toast",
+        "error banner",
+        "inline error",
+        "table error"
+      ],
+      "files": [
+        "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.html",
+        "libs/shared/ui/design-system/src/lib/components/constants.ts",
+        "libs/shared/core/src/lib/services/error.service.ts",
+        "libs/shared/core/src/lib/services/error-classification.service.ts",
+        "libs/shared/core/src/lib/components/system-error/system-error.component.ts",
+        "libs/shared/core/src/lib/models/error.models.ts",
+        "libs/pearls/order-system-viewer/ui/orders-search-ui/src/lib/components/orders-search-result-table/orders-search-result-table.component.html",
+        "libs/pearls/sendouts/ui/manifest-search-ui/src/lib/components/manifest-search-results-table/manifest-search-results-table.component.html"
+      ],
+      "pattern": "5 patterns: (1) PrimeMCSTableComponent inline [searchError] boolean -> #emptymessage (primary, used by Orders/Triage/HL7). (2) ErrorService+SystemErrorComponent persistent banner for page-level errors. (3) NgRx SignalStore store.error() -> custom emptymessage template (Manifest Search). (4) p-message closable banner for export failures. (5) Toast for action errors (auto-accessioning only, not tables)."
+    },
+    {
+      "id": "LRN-018",
+      "category": "Architecture/TriageWorklist",
+      "title": "TriageWorklistService error signal chain",
+      "keywords": [
+        "TriageWorklistService",
+        "searchError",
+        "rxResource",
+        "HttpErrorResponse",
+        "error signal",
+        "computed"
+      ],
+      "files": [
+        "libs/shared/data-access/orders-data-access/src/lib/services/triage-worklist.service.ts",
+        "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.ts",
+        "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-worklist-table/triage-worklist-table.component.ts"
+      ],
+      "pattern": "Service exists at triage-worklist.service.ts (319 lines, providedIn root). searchError = computed<Error|undefined> (lines 174-177) reads rxResource.error(), casts HttpErrorResponse.error to Error. Feature component converts to boolean: computed(() => service.searchError() !== undefined). Passes via [searchError] to table input(false), then forwarded to ds-primemcs-table."
+    },
+    {
+      "id": "LRN-019",
+      "category": "Architecture/DesignSystem",
+      "title": "PrimeMCSTableComponent filterValues dual mechanism (text vs multiselect)",
+      "keywords": [
+        "filterValues",
+        "filterControls",
+        "FormControl",
+        "valueChanges",
+        "multiselect",
+        "text filter",
+        "onDropdownFilterChange",
+        "filterChange",
+        "textFilterChange",
+        "debounceTime"
+      ],
+      "files": [
+        "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.ts",
+        "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.html",
+        "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-worklist-table/triage-worklist-table.component.ts",
+        "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.ts"
+      ],
+      "pattern": "filterValues=signal<Record<string,string|null>>({}) (line 138) is ONLY for multiselect/dropdown. Text filters bypass it \u2014 use FormControl.valueChanges via parent viewChild subscription with debounceTime(300). Multiselect: (handleChange)->onDropdownFilterChange()->updates filterValues+emits filterChange. Value is raw MultiSelectChangeEvent object (type lies). Parent TriageWorklist subscribes text via textFilterEffect effect, multiselect via (filterChange) output."
+    },
+    {
+      "id": "LRN-020",
+      "category": "QA/Validation",
+      "title": "Change 4908156 QA validation \u2014 Triage Worklist (AC1-AC4) \u2014 APPROVED after fix",
+      "keywords": [
+        "QA",
+        "4908156",
+        "triage-worklist",
+        "pagination",
+        "_first",
+        "pageNumber",
+        "offset",
+        "QA-4908156-001",
+        "approved",
+        "re-verification",
+        "regression",
+        "primemcs-table",
+        "multi-select"
+      ],
+      "files": [
+        "libs/shared/data-access/orders-data-access/src/lib/services/triage-worklist.service.ts",
+        "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.ts",
+        "libs/shared/ui/design-system/src/lib/components/primemcs-table/primemcs-table.component.html",
+        "agent-context/4908156/qa/qa_report.yaml",
+        "agent-context/4908156/qa/evidence/test_output/ac4_pagination_offset_reverify.log",
+        "agent-context/4908156/qa/evidence/test_output/test_orders-data-access_reverify.log",
+        "agent-context/4908156/qa/evidence/test_output/test_specimen-accessioning-triage-worklist-ui_reverify.log",
+        "agent-context/4908156/qa/evidence/test_output/build_rls-accession-portal-ui_reverify.log"
+      ],
+      "pattern": "QA APPROVED (post-fix re-verification). AC1-AC3 passed initially. AC4 initially rejected due to pagination offset bug (QA-4908156-001): _first used pageNumber*pageSize with 1-based pageNumber. Fix confirmed: _first = (pageNumber - 1) * pageSize. Re-verification: AC4 passes with explicit offsets page1=0, page2=5, page3=10 (pageSize=5). Tests and build succeeded. Pre-existing build warnings, no blocking failures.",
+      "evidence_path": "agent-context/4908156/qa/evidence/test_output/",
+      "validation_method": "Code-path review + targeted re-verification tests + full build",
+      "recommendation": "approved"
+    },
+    {
+      "id": "LRN-021",
+      "category": "Architecture/ContainerRuntime",
+      "title": "UI container runtime uses Express (Node) with no built-in container health endpoints",
+      "keywords": [
+        "Dockerfile",
+        "web-server",
+        "Express",
+        "Cloud Run",
+        "health endpoints",
+        "startup",
+        "readiness",
+        "liveness",
+        "process.env",
+        "console logging",
+        "Nx apps",
+        "Jest",
+        "Cypress"
+      ],
+      "files": [
+        "Dockerfile",
+        "Dockerfile.e2e",
+        "apps/web-server/src/main.ts",
+        "apps/web-server/src/utils.ts",
+        "README.md",
+        "jest.config.ts",
+        "jest.preset.js",
+        "apps/pearls/rls-sendouts-ui-e2e/src/e2e/app-health-check.cy.ts",
+        "apps/product-catalog/prodcat-nexus-app-e2e/src/e2e/app-health-check.cy.ts",
+        "libs/shared/core/src/lib/services/print.service.ts",
+        "libs/shared/node-testing/jest.config.ts"
+      ],
+      "pattern": "Container runtime is Node + Express: Dockerfile uses node:lts-alpine, copies out/apps/web-server and browser assets to /public, then ENTRYPOINT node ./main.js. apps/web-server/src/main.ts serves static assets and SPA fallback only. No /startup, /readiness, /liveness, livez/readyz routes or health middleware in web-server. Existing health checks found in E2E tests target backend /health-check/full and PrintGremlin /healthcheck. Server env handling is direct process.env reads (NODE_PORT parseInt, NODE_HOST default, env selection) with no schema validation; logging is console.log/console.error."
+    },
+    {
+      "id": "LRN-022",
+      "category": "Feature/Accessioning",
+      "title": "Canceled test tooltip is suppressed until backend save timestamp exists",
+      "keywords": [
+        "canceled test",
+        "tooltip",
+        "hover",
+        "test pill",
+        "canceledOnUtc",
+        "isCanceled",
+        "unsaved cancel",
+        "saved cancel"
+      ],
+      "files": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.ts",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.html",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts"
+      ],
+      "pattern": "Both test-pill components compute canceled display as test.isCanceled === true AND test.canceledOnUtc !== undefined. The cancel icon and PrimeNG tooltip template are rendered only when that computed value is true, so an unsaved canceled test has no hover/tooltip. After save populates canceledOnUtc, the hover text displays normally."
+    },
+    {
+      "id": "LRN-023",
+      "category": "Domain/Orders",
+      "title": "Canceled test unsaved state is tracked separately from persisted canceled state",
+      "keywords": [
+        "cancelTest",
+        "isPendingCancel",
+        "canceledOnUtc",
+        "orders.store",
+        "tests.middleware",
+        "test pill color",
+        "pending cancel",
+        "saved vs unsaved"
+      ],
+      "files": [
+        "libs/shared/data-access/orders-data-access/src/lib/models/testModel.ts",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/orders.store.ts",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.ts",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-helper.ts"
+      ],
+      "pattern": "cancelTest marks a test with isCanceled=true plus canceledReason/canceledBy, but does not set canceledOnUtc. tests.middleware flags pending cancellation via test.isCanceled === true && test.canceledOnUtc === undefined. test-pill-helper distinguishes saved canceled tests from pending cancel state in styling: saved canceled uses red, pending unsaved cancel uses gray."
+    }
+  ]
+}

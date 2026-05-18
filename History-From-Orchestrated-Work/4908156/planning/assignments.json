@@ -1,0 +1,144 @@
+{
+  "story_id": "4908156",
+  "execution_schedule": [
+    {
+      "batch": 1,
+      "uows": [
+        {
+          "uow_id": "UOW-001",
+          "source_task_id": "T1",
+          "assigned_role": "software-engineer",
+          "priority_in_batch": 1,
+          "title": "Create TriageFilterService with signals and sessionStorage persistence",
+          "files_to_create_or_modify": [
+            "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/services/triage-filter.service.ts"
+          ],
+          "definition_of_done": [
+            "TriageFilterService is created and injectable",
+            "Private writable signal _selectedTriageReasons with public .asReadonly() accessor",
+            "Computed signals: hasActiveFilters and filterCount work correctly",
+            "Constructor loads persisted state from sessionStorage key 'triage-filters' with try/catch",
+            "setTriageReasons(reasons: string[]) updates signal and persists to sessionStorage",
+            "clearFilters() resets signal to [] and removes sessionStorage key",
+            "Service is exported and added to library barrel (index.ts)"
+          ],
+          "rationale": "No dependencies; foundational service that all other UoWs depend on. High-risk because every downstream UoW builds on this contract — schedule first to fail fast."
+        }
+      ],
+      "parallel_execution": false,
+      "batch_rationale": "Single foundational task; must complete before any UI or wiring work can begin."
+    },
+    {
+      "batch": 2,
+      "uows": [
+        {
+          "uow_id": "UOW-002",
+          "source_task_id": "T2 + T4",
+          "assigned_role": "software-engineer",
+          "priority_in_batch": 1,
+          "title": "Implement ds-multiselect filter UI in TriageHeaderComponent + unit tests (TDD)",
+          "files_to_create_or_modify": [
+            "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.ts",
+            "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.html",
+            "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/services/triage-filter.service.spec.ts",
+            "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.spec.ts"
+          ],
+          "definition_of_done": [
+            "TriageHeaderComponent uses OnPush change detection and inject() for dependencies",
+            "TRIAGE_MAPPINGS transformed to {label, value}[] options on the component",
+            "FormControl<string[]> declared and initialized from filterService.selectedTriageReasons() in ngOnInit",
+            "ds-multiselect rendered in template with [filter]=\"true\", [filterPlaceHolder]=\"'Search triage reasons...'\", [showToggleAll]=\"true\", [inputFormControl], name=\"triage-reason-filter\"",
+            "MultiSelectComponent and ReactiveFormsModule added to component imports",
+            "FormControl → Signal bridge wired via valueChanges + takeUntilDestroyed → filterService.setTriageReasons()",
+            "triage-filter.service.spec.ts: covers initial state, setTriageReasons signal + sessionStorage, clearFilters, constructor restore, hasActiveFilters, filterCount, and invalid JSON graceful handling",
+            "triage-header.component.spec.ts: covers ds-multiselect rendered, all TRIAGE_MAPPINGS options present, [filter]=true bound, FormControl initialization from service, valueChanges triggers setTriageReasons, OnPush verified",
+            "All new Jest tests pass"
+          ],
+          "rationale": "T2 and T4 are grouped for TDD flow: the same engineer implements the header component and writes its unit tests (plus service tests) in one cohesive pass. Both depend only on UOW-001. No other task shares these files."
+        }
+      ],
+      "parallel_execution": false,
+      "batch_rationale": "Single UoW in this batch. T2 and T4 are co-located (TDD grouping) and both unblock T3/T5."
+    },
+    {
+      "batch": 3,
+      "uows": [
+        {
+          "uow_id": "UOW-003",
+          "source_task_id": "T3",
+          "assigned_role": "software-engineer",
+          "priority_in_batch": 1,
+          "title": "Wire TriageWorklistFeatComponent to apply filter to full dataset before pagination",
+          "files_to_create_or_modify": [
+            "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.ts",
+            "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.html"
+          ],
+          "definition_of_done": [
+            "TriageFilterService injected into TriageWorklistFeatComponent",
+            "selectedFilters, hasActiveFilters, filterCount exposed as component properties (signal aliases)",
+            "computed filteredData filters allData() by selectedTriageReasons() values; passes through unmodified when filter is empty",
+            "Pagination reset: effect or explicit subscription calls setFirst(0) / setPageNumber(0) whenever filter signal changes",
+            "filteredData wired to triage table component [data] input (replacing direct allData binding)",
+            "filterCount wired to any badge/indicator in template if present",
+            "Manual test confirms selecting a triage reason hides non-matching rows across all pages"
+          ],
+          "rationale": "Depends on UOW-001 (service) and UOW-002 (header + tests). Wires the full AC4 data flow. Isolated to the feature component files only — no overlap with UOW-002 files."
+        }
+      ],
+      "parallel_execution": false,
+      "batch_rationale": "Single UoW that depends on completion of both previous batches."
+    },
+    {
+      "batch": 4,
+      "uows": [
+        {
+          "uow_id": "UOW-004",
+          "source_task_id": "T5",
+          "assigned_role": "software-engineer",
+          "priority_in_batch": 1,
+          "title": "Write Cypress e2e / component tests using multi-select test harness",
+          "files_to_create_or_modify": [
+            "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.cy.ts"
+          ],
+          "definition_of_done": [
+            "multiSelectComponentTestHarness imported from design system testing entry point",
+            "Test: dropdown opens and displays all 74 triage reason options (harness.open() + shouldHaveOptionCount)",
+            "Test: type-ahead filters visible list on the fly (harness.filterBy('text') + shouldHaveOptionCount reduced)",
+            "Test: selecting multiple reasons displays 'N selected' (harness.selectAllByLabels + assert display text)",
+            "Test: filter persists after page reload — select options, cy.reload(), harness.getSelectedValues() matches",
+            "Test: filter applies across pages — set up multi-page data, apply filter, assert only matching items appear regardless of page index (AC4)",
+            "All Cypress tests pass in CI"
+          ],
+          "rationale": "Depends on UOW-002 (header implementation) and UOW-003 (feature wiring). Validates end-to-end AC coverage including sessionStorage persistence and cross-page filtering."
+        }
+      ],
+      "parallel_execution": false,
+      "batch_rationale": "Final validation pass; requires all implementation and unit tests to be complete first."
+    }
+  ],
+  "critical_path": ["UOW-001", "UOW-002", "UOW-003", "UOW-004"],
+  "risk_ordered_items": [
+    {
+      "uow_id": "UOW-001",
+      "risk_reason": "Foundational service contract — signal API, sessionStorage persistence shape, and public method signatures are consumed by every other UoW. Any design error here cascades downstream.",
+      "early_placement": true
+    },
+    {
+      "uow_id": "UOW-003",
+      "risk_reason": "AC4 (cross-page filtering) requires correct computed filteredData + pagination reset logic. Reference pattern from orders-search must be consulted; wrong wiring is not caught by unit tests alone.",
+      "early_placement": false
+    }
+  ],
+  "estimated_total_batches": 4,
+  "parallelization_opportunities": {
+    "batch_2_note": "No parallelization possible in batch 2 — UOW-002 is a single cohesive TDD UoW.",
+    "batch_3_note": "T3 and T4 could theoretically be parallelized (different files, no overlap) if T4 were kept as a separate UoW. They were grouped (T2+T4) and (T3) across batches 2–3 to preserve TDD flow and minimize UoW count.",
+    "overall_assessment": "The dependency chain T1→T2→T3→T5 is strictly linear; no safe batched parallelization exists across the 4 UoWs as structured."
+  },
+  "grouping_rationale": {
+    "T2_T4_together": "T4 unit-tests exactly the artifacts produced by T1 and T2. Grouping T4 with T2 lets the engineer write tests alongside implementation (TDD), ensuring FormControl↔Signal bridge, options transform, and service spec are verified in one cohesive pass without a context switch.",
+    "T1_alone": "T1 creates a new service file with no upstream dependencies. Keeping it isolated ensures the service contract is reviewed and stable before any consumer code is written.",
+    "T3_alone": "T3 touches only the feature component files (separate from header component). Isolating it keeps scope tight and makes the AC4 orchestration logic easy to review.",
+    "T5_alone": "Cypress e2e tests require both the header UI and feature wiring to be complete. Placing them last ensures a stable target and avoids test failures due to incomplete implementations."
+  }
+}

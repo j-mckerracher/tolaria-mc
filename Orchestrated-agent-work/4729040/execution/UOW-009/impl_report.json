@@ -1,0 +1,91 @@
+{
+  "uow_id": "UOW-009",
+  "title": "Update Cancel Tooltip with Person ID Link",
+  "status": "completed",
+  "execution_time": "2025-01-27T14:15:00Z",
+  "summary": "Updated test-pill component to use InteractiveTooltipComponent and PersonIdLinkComponent for the cancel tooltip. The canceledBy field now displays as an interactive link within the tooltip.",
+  "changes": {
+    "files_modified": [
+      {
+        "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.ts",
+        "changes": [
+          "Added import for InteractiveTooltipComponent and PersonIdLinkComponent from @mcs/shared/ui/components",
+          "Added InteractiveTooltipComponent and PersonIdLinkComponent to imports array",
+          "Added canceledAtFormatted computed signal for formatted date display"
+        ]
+      },
+      {
+        "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.html",
+        "changes": [
+          "Replaced pTooltip with mcs-interactive-tooltip for cancel icon",
+          "Added mcs-person-id-link component for canceledBy display",
+          "Added data-test-id attributes: cancel-tooltip, cancel-tooltip-content, cancel-person-id-link",
+          "Tooltip format: 'Canceled by: {personIdLink} on {date}. Reason: {reason}'"
+        ]
+      },
+      {
+        "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.cy.ts",
+        "changes": [
+          "Added import for testPillCancelledByTooltipTestHarness and TestPillCancelledByTooltipTestHarness type",
+          "Added new describe block 'cancelled by tooltip' with 5 test cases",
+          "Test 1: should show tooltip on trigger hover",
+          "Test 2: should keep tooltip visible when hovering over content",
+          "Test 3: should display person ID as clickable link",
+          "Test 4: should have link with quarterly URL",
+          "Test 5: should open link in new tab"
+        ]
+      },
+      {
+        "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.test-harness.ts",
+        "changes": [
+          "Added getPersonIdAnchor() method to access nested <a> element inside mcs-person-id-link",
+          "Updated shouldHavePersonIdLink to use getPersonIdAnchor",
+          "Updated shouldPersonIdLinkHaveHref to use getPersonIdAnchor",
+          "Updated shouldPersonIdLinkOpenInNewTab to use getPersonIdAnchor"
+        ]
+      }
+    ]
+  },
+  "test_results": {
+    "test_command": "npx nx component-test specimen-accessioning-orders-ui --spec=libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.cy.ts --watch=false --browser=electron",
+    "new_tests_added": 5,
+    "new_tests_passing": 5,
+    "new_tests_failing": 0,
+    "pre_existing_failures": 2,
+    "pre_existing_pending": 4
+  },
+  "acceptance_criteria_covered": {
+    "AC1": {
+      "description": "The tooltip stays open if I hover over it",
+      "test": "should keep tooltip visible when hovering over content",
+      "status": "covered"
+    },
+    "AC2": {
+      "description": "Display the person ID as a clickable link",
+      "test": "should display person ID as clickable link",
+      "status": "covered"
+    },
+    "AC3": {
+      "description": "Clicking the link opens a new tab with the quarterly page",
+      "tests": ["should have link with quarterly URL", "should open link in new tab"],
+      "status": "covered"
+    },
+    "AC4": {
+      "description": "Person ID is clickable in Cancelled by",
+      "test": "should display person ID as clickable link",
+      "status": "covered"
+    }
+  },
+  "definition_of_done_met": {
+    "tooltip_appears_on_hover": true,
+    "tooltip_stays_visible_on_content_hover": true,
+    "person_id_link_exists": true,
+    "link_href_contains_quarterly_url": true,
+    "link_has_target_blank": true,
+    "all_new_tests_pass": true
+  },
+  "notes": [
+    "Pre-existing failing tests (2) and pending tests (4) in the file are unrelated to this UoW",
+    "Updated test harness to access nested anchor element within mcs-person-id-link component"
+  ]
+}

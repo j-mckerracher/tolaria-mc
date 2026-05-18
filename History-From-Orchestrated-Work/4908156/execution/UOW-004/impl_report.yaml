@@ -1,0 +1,84 @@
+uow_id: "UOW-004"
+status: "complete"
+implementation_summary: "Resolved the triage-worklist feat↔ui circular dependency by relocating TriageFilterService into the ui/triage-worklist-ui library, updating all affected imports/barrels, and fixing no-explicit-any usage in triage service/header specs."
+library_research:
+  feature_needed: "Nx boundary-compliant sharing of triage filter state service between feature and ui libraries"
+  libraries_checked:
+    - "Nx module boundary rules (type:feature/type:ui)"
+    - "Angular core metadata reflection for spec assertions"
+  documentation_consulted: "Reference librarian guidance on prior in-repo circular dependency fixes and typed alternatives for Angular/Jest metadata assertions"
+  existing_solution_found: true
+  solution_used: "Move shared state service into a lower-level/shared-consumable library (ui in requested scope) and consume via ui barrel from feat"
+librarian_queries:
+  - query: "Existing locations/import patterns for TriageFilterService, TriageHeaderComponent, and triage-worklist-feat component/spec files; circular dependency fix patterns; typed alternatives for as any"
+    confidence_received: "full"
+    answer_summary: "Identified target files and provided prior Nx circular dependency resolution patterns plus Angular spec typing alternatives."
+librarian_exploration_summaries:
+  - query: "Find prior in-repo dependency-resolution and type-assertion patterns"
+    summary_received: "Information explorer surfaced commit/file patterns for service relocation and typed metadata assertion approaches."
+files_modified:
+  - path: "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/services/triage-filter.service.ts"
+    change_type: "created"
+    change_summary: "Moved TriageFilterService implementation into ui library services directory."
+  - path: "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/services/triage-filter.service.spec.ts"
+    change_type: "created"
+    change_summary: "Moved service spec into ui library and replaced as any usage with typed constant approach."
+  - path: "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/index.ts"
+    change_type: "modified"
+    change_summary: "Exported TriageFilterService from ui barrel."
+  - path: "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.ts"
+    change_type: "modified"
+    change_summary: "Updated TriageFilterService import to local ui services path."
+  - path: "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.spec.ts"
+    change_type: "modified"
+    change_summary: "Updated service import to local path and replaced __annotations__ as any assertion with ReflectionCapabilities-based typed lookup."
+  - path: "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.ts"
+    change_type: "modified"
+    change_summary: "Updated TriageFilterService import to ui library barrel (feature -> ui direction)."
+  - path: "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/components/triage-worklist-feat/triage-worklist-feat.component.spec.ts"
+    change_type: "modified"
+    change_summary: "Updated TriageFilterService test import to ui library barrel."
+definition_of_done_status:
+  "Move service file to ui library services directory":
+    met: true
+    evidence: "Service now located at ui/triage-worklist-ui/src/lib/services/triage-filter.service.ts; old feat services path no longer contains the file."
+  "Move service spec file to ui library services directory":
+    met: true
+    evidence: "Spec now located at ui/triage-worklist-ui/src/lib/services/triage-filter.service.spec.ts; old feat services path no longer contains the file."
+  "Update ui barrel export":
+    met: true
+    evidence: "ui/triage-worklist-ui/src/index.ts exports ./lib/services/triage-filter.service."
+  "Update feat barrel export":
+    met: true
+    evidence: "feat index already did not export triage-filter.service at HEAD and remains compliant."
+  "Update triage-header component/service imports":
+    met: true
+    evidence: "triage-header.component.ts and .spec.ts now import TriageFilterService from ../../services/triage-filter.service."
+  "Update triage-worklist-feat component/spec imports":
+    met: true
+    evidence: "triage-worklist-feat.component.ts and .spec.ts now consume TriageFilterService from @rls/specimen-accessioning/ui/triage-worklist-ui."
+  "Delete/remove old feat service files":
+    met: true
+    evidence: "No triage-filter.service(.spec).ts remains under features/triage-worklist-feat/src/lib/services/."
+  "Fix no-explicit-any in target specs":
+    met: true
+    evidence: "Removed as any in triage-filter.service.spec.ts and triage-header.component.spec.ts."
+  "Requested verification commands all pass":
+    met: true
+    evidence: "All requested lint/test/component-test commands passed on rerun after TS typing fix."
+commands_executed:
+  - command: "npx nx lint specimen-accessioning-triage-worklist-feat --skip-nx-cache && npx nx lint specimen-accessioning-triage-worklist-ui --skip-nx-cache && npx nx test specimen-accessioning-triage-worklist-feat --skip-nx-cache && npx nx test specimen-accessioning-triage-worklist-ui --skip-nx-cache && npx nx component-test specimen-accessioning-triage-worklist-feat --skip-nx-cache --browser electron"
+    result: "fail"
+    output_summary: "Initial run failed at specimen-accessioning-triage-worklist-ui:test with TS2339 on private static STORAGE_KEY type assertion in triage-filter.service.spec.ts."
+  - command: "npx nx lint specimen-accessioning-triage-worklist-feat --skip-nx-cache && npx nx lint specimen-accessioning-triage-worklist-ui --skip-nx-cache && npx nx test specimen-accessioning-triage-worklist-feat --skip-nx-cache && npx nx test specimen-accessioning-triage-worklist-ui --skip-nx-cache && npx nx component-test specimen-accessioning-triage-worklist-feat --skip-nx-cache --browser electron"
+    result: "pass"
+    output_summary: "All commands succeeded: both lints passed, feat/ui unit tests passed, and feat component tests passed (5 passing, 0 failing)."
+risks_identified:
+  - type: "regression_risk"
+    description: "Service move changes import source for both ui and feat consumers."
+    mitigation: "Updated all identified consumers and validated with lint + unit tests + component tests."
+    requires_escalation: false
+notes: "Scope limited to dependency-cycle resolution and targeted any-remediation in specified specs. No dependency/version/config changes were made."
+revision_history:
+  - attempt: 3
+    feedback_addressed: "Implemented QA-001 circular dependency fix via service relocation and QA-003 typed assertion cleanup, then corrected TS typing issue found during verification."

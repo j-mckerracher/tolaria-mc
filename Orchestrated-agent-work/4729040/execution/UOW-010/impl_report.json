@@ -1,0 +1,50 @@
+{
+  "uow_id": "UOW-010",
+  "title": "Add Cypress tests for Notes person ID link",
+  "status": "completed",
+  "change_id": "4729040",
+  "files_modified": [
+    "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.cy.ts",
+    "libs/pearls/specimen-accessioning/common/src/testing/locators/notes.locators.ts",
+    "libs/shared/ui/components/src/testing/components.locators.ts"
+  ],
+  "tests_added": [
+    {
+      "describe_block": "actor person ID link",
+      "tests": [
+        "should display actor as clickable link",
+        "should have correct quarterly URL in href",
+        "should open in new tab (target=_blank)",
+        "should have link text matching actor value"
+      ]
+    }
+  ],
+  "tests_modified": [
+    {
+      "describe_block": "edge cases",
+      "test": "should render unknown actor gracefully",
+      "reason": "Updated to verify PersonIdLinkComponent behavior - link should not exist when actor is empty"
+    }
+  ],
+  "definition_of_done": {
+    "test_verifies_actor_displayed_as_link": true,
+    "test_verifies_correct_href_pattern": true,
+    "test_verifies_target_blank": true,
+    "test_verifies_link_text_matches_actor": true,
+    "all_tests_pass": true
+  },
+  "acceptance_criteria_covered": ["AC2", "AC3", "AC5"],
+  "test_command": "npx nx component-test specimen-accessioning-orders-ui --spec=libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.cy.ts --watch=false --browser=electron",
+  "test_results": {
+    "total": 10,
+    "passing": 10,
+    "failing": 0
+  },
+  "implementation_notes": [
+    "Added noteActorLink locator to notes.locators.ts",
+    "Added personIdLink and personIdLinkContainer locators to components.locators.ts",
+    "Created 'actor person ID link' describe block with 4 test cases",
+    "Updated 'should render unknown actor gracefully' test to verify link does not exist when actor is empty",
+    "Used encodeURIComponent for URL comparison as the QuarterlyUrlService encodes special characters"
+  ]
+}

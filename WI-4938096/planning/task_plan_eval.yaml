@@ -1,0 +1,213 @@
+# ══════════════════════════════════════════════════════════════
+# Task Plan Evaluation — WI-4938096
+# ══════════════════════════════════════════════════════════════
+
+evaluation_id: "EVAL-TASKS-WI4938096-01"
+artifact_evaluated: "tasks.yaml"
+attempt_number: 1
+overall_result: "pass"
+verdict: "PASS"
+score: 95
+
+# ──────────────────────────────────────────────────────────────
+# PROGRAMMATIC GATES
+# ──────────────────────────────────────────────────────────────
+programmatic_gates:
+  schema_valid: true
+  ac_coverage_complete: true
+  dependency_graph_valid: true
+  task_count_in_range: true          # 3 tasks (range: 2-15)
+  all_gates_passed: true
+
+# ──────────────────────────────────────────────────────────────
+# RUBRIC RESULTS
+# ──────────────────────────────────────────────────────────────
+rubric_results:
+
+  ac_coverage:
+    result: "pass"
+    details: |
+      AC1 has two distinct requirements:
+        (a) Remove hover for unsaved canceled test → covered by T1 (implementation) and T2 (test: 'should NOT display tooltip')
+        (b) After save, hover displays normally     → covered by T1 (preserves tooltip via tooltipDisabled=false) and T2 (test: existing saved-cancel tooltip test still passes)
+      Both halves of AC1 are explicitly addressed by implementation AND test tasks.
+      T3 provides full verification pass. AC coverage matrix in the plan confirms this mapping.
+    missing_acs: []
+
+  dependency_correctness:
+    result: "pass"
+    details: |
+      Dependency chain: T1 (no deps) → T2 (depends T1) → T3 (depends T2).
+      Topological sort: [T1, T2, T3]. No cycles detected.
+      Logical ordering: implementation first, then tests (which need the template change to validate),
+      then full lint + component-test verification. This is correct sequential ordering.
+    cycles_detected: []
+    ordering_issues: []
+
+  granularity:
+    result: "pass"
+    details: |
+      3 tasks covering three logical phases: implementation (T1), testing (T2), verification (T3).
+      Each task represents a coherent unit of work — not micro-steps. T1 is a single attribute addition,
+      T2 is a focused test expansion, T3 is a verification gate. Appropriate for a ~2 story-point change.
+    task_count: 3
+    micro_step_violations: []
+
+  clarity:
+    result: "pass"
+    details: |
+      Every task includes:
+        - Exact file paths with line number references
+        - Specific attribute/binding to add or modify
+        - Explicit "DO NOT" instructions to prevent scope creep
+        - Verification criteria describing expected before/after behavior
+      T1 specifies the exact attribute to add ([tooltipDisabled]="!isCanceled()") and which attributes NOT to remove.
+      T2 specifies exact test data setup (canceledOnUtc=undefined vs Date), locator usage, and describes two
+      specific test cases with assertion details.
+      T3 lists exact NX commands and a 6-point UI QA checklist.
+    vague_tasks: []
+
+  # ── Extended rubric criteria (per evaluation request) ──
+
+  entity_mapping_quality:
+    result: "pass"
+    severity: "critical"
+    details: |
+      LSN-4727830-01 compliance: EXCELLENT.
+      The plan extracts every AC domain noun and maps it to specific code entities:
+        - "canceled test"  → TestModel.isCanceled, exact model file path
+        - "hover/tooltip"  → PrimeNG pTooltip, exact binding, element, template ref, file + lines 58-93
+        - "test pill"      → TestPillComponent, TS + HTML file paths, NX project name
+        - "save/unsaved"   → canceledOnUtc field distinction, store method (line 456), middleware check, component computed (lines 108-110)
+        - "locators"       → exact file, locator names, data-test-id selectors
+        - "cypress spec"   → exact file, line references for existing tests
+      ALL entity mappings were VERIFIED against actual source code — every file path, line number,
+      and code entity matches the current codebase state. Zero discrepancies found.
+
+  decision_gate:
+    result: "pass"
+    severity: "critical"
+    details: |
+      LSN-4727830-03 compliance: EXCELLENT.
+      The plan includes both behavior_verification and decision_gate sections:
+        - behavior_verification confirms the bug exists (tooltip IS currently shown for unsaved cancels)
+          with detailed evidence tracing through store → template → rendered output
+        - decision_gate documents the chosen approach ([tooltipDisabled]) with clear rationale
+        - Alternative approach (removing tooltip entirely) is explicitly rejected with reasoning
+          that it would violate the "after save, hover should display" requirement
+        - PrimeNG tooltipDisabled support confirmed via node_modules type definition
+        - Existing isCanceled computed already has correct saved-vs-unsaved logic — no new TS needed
+
+  test_coverage:
+    result: "pass"
+    severity: "critical"
+    details: |
+      LSN-4908156-CT-MANDATE compliance: PASS.
+      T2 includes Cypress component test task with:
+        - New 'pending cancel (unsaved)' describe block with specific test data setup
+        - Test: canceled icon renders for unsaved cancel
+        - Test: tooltip does NOT appear on hover for unsaved cancel
+        - Verification that existing saved-cancel tooltip test still passes
+        - Locator usage confirmed (testPillCancelledByTooltipTrigger, testPillCancelledByTooltipContent)
+        - No new locators needed (existing selectors remain valid)
+
+  scope_minimality:
+    result: "pass"
+    severity: "important"
+    details: |
+      Scope is exceptionally minimal:
+        - Only 1 source file modified (test-pill.component.html — add 1 attribute)
+        - Only 1 test file modified (test-pill.component.cy.ts — add describe block)
+        - Zero TypeScript logic changes (existing isCanceled computed is sufficient)
+        - Zero store/middleware changes
+        - Zero new components, services, or routing changes
+        - Zero locator changes needed
+      The plan explicitly documents DO NOT instructions to prevent scope creep:
+        - DO NOT remove pTooltip, tooltipPosition, autoHide attributes
+        - DO NOT remove ng-template
+        - DO NOT modify test-pill.component.ts
+
+  definition_of_done_quality:
+    result: "pass"
+    severity: "important"
+    details: |
+      All DoD items are specific and verifiable:
+        T1 (7 items): References exact attribute binding, specific preservation checks, import verification, test mandate, locator validity, NX command pass criterion
+        T2 (6 items): References specific describe block, two named test cases, existing test pass check, locator validity, NX command pass criterion
+        T3 (6 items): Two specific NX commands with pass criteria, four named UI QA checks
+      No vague DoD items (e.g., "code is clean" or "tests pass") — all reference concrete artifacts or behaviors.
+
+  risk_assessment:
+    result: "pass"
+    severity: "important"
+    details: |
+      Risks correctly identified as low:
+        - Other tooltips (multi-specimen info, test name) are independent pTooltip bindings — unaffected
+        - Receipted tooltip is in a separate component (test-pill-common) — unaffected
+        - TooltipModule import must remain (multiple tooltips still use it)
+        - Existing test compatibility documented (saved cancel setup already uses canceledOnUtc=Date)
+      T3 UI QA checklist explicitly covers non-regression for items (d), (e), (f).
+
+# ──────────────────────────────────────────────────────────────
+# ISSUES
+# ──────────────────────────────────────────────────────────────
+issues:
+  - issue_id: "OBS-001"
+    severity: "low"
+    category: "clarity"
+    description: |
+      T1 DoD item 5 reads "Cypress component tests written covering both saved and unsaved cancel tooltip behavior (see below)."
+      This DoD item references T2's work, not T1's own deliverable. A task's DoD should only contain
+      items verifiable within that task's own scope.
+    location: "T1.definition_of_done[4]"
+    actionable_fix: |
+      Remove or rephrase T1 DoD item 5 to: "Template change is ready for Cypress test coverage in T2."
+      The actual Cypress test DoD items are already properly captured in T2's definition_of_done.
+
+  - issue_id: "OBS-002"
+    severity: "low"
+    category: "granularity"
+    description: |
+      T3 includes both automated verification (NX lint + component-test) and manual UI QA checklist items.
+      The manual UI QA items (a)-(f) cannot be executed by a software-engineer agent — they require
+      visual inspection or a running application. These are more appropriate for the QA stage.
+    location: "T3"
+    actionable_fix: |
+      Keep the automated commands (nx lint, nx component-test) as T3's DoD.
+      Move the manual UI QA checklist items to the ui_qa_note section (which already exists)
+      or flag them as "QA stage verification" rather than T3 DoD items.
+      This is cosmetic — the items are already documented in ui_qa_note at the top of the plan.
+
+# ──────────────────────────────────────────────────────────────
+# SUMMARY
+# ──────────────────────────────────────────────────────────────
+actionable_fixes_summary:
+  - "OBS-001 (low): Remove cross-task Cypress DoD item from T1 — Cypress testing is T2's responsibility"
+  - "OBS-002 (low): Clarify that T3's manual UI QA items are QA-stage verification, not software-engineer scope"
+
+escalation_recommendation: null
+
+strengths:
+  - "Exceptional entity mapping (LSN-4727830-01): Every AC domain noun mapped to exact code entities with file paths, line numbers, and computed signal names — all verified against current source"
+  - "Rigorous decision gate (LSN-4727830-03): Current behavior verified as buggy, chosen approach justified against alternative (removal), PrimeNG API confirmed"
+  - "Both halves of AC1 explicitly covered: unsaved cancel (suppress tooltip) AND saved cancel (tooltip displays) addressed in implementation and tests"
+  - "Minimal scope: 1 attribute addition to 1 file, leveraging existing computed signal — no over-engineering"
+  - "Critical correction from previous plan: identifies that removing tooltip entirely would break the 'after save' requirement"
+  - "Cypress component test scenarios are specific and comprehensive with exact test data setup"
+  - "Explicit DO NOT instructions prevent scope creep during implementation"
+  - "Non-affected areas documented with specific reasoning for why they are safe"
+
+notes: |
+  This is an exemplary task plan. It demonstrates the corrected approach from a previous iteration
+  that would have incorrectly removed the tooltip entirely (breaking the "after save" AC1 requirement).
+
+  The plan's use of [tooltipDisabled] is the correct minimal change — it preserves all existing
+  tooltip infrastructure while conditionally suppressing display for unsaved cancels. The existing
+  isCanceled computed signal already encodes the exact saved-vs-unsaved distinction, making this
+  a zero-TS-change implementation.
+
+  The two low-severity observations (OBS-001, OBS-002) are cosmetic organizational improvements
+  and do NOT affect the plan's correctness, completeness, or implementability. Neither rises to
+  the level of requiring a revision cycle.
+
+  Verdict: PASS — ready for task assignment.

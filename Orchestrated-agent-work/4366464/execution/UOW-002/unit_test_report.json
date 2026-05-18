@@ -1,0 +1,39 @@
+{
+  "uow_id": "UOW-002",
+  "title": "Write unit tests for hasNoTests signal",
+  "status": "complete",
+  "completed_at": "2026-01-30T21:16:00Z",
+  "files_modified": [
+    {
+      "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/orders.store.spec.ts",
+      "changes": [
+        "Added 'hasNoTests computed signal' describe block with 4 test cases"
+      ],
+      "lines_added": 35,
+      "lines_removed": 0
+    }
+  ],
+  "definition_of_done_verification": {
+    "DOD-005": {
+      "status": "pass",
+      "verification": "Test 'should return true when order is undefined' passes"
+    },
+    "DOD-006": {
+      "status": "pass",
+      "verification": "Test covers undefined tests array via order undefined case"
+    },
+    "DOD-007": {
+      "status": "pass",
+      "verification": "Test 'should return true when tests array is empty' passes"
+    },
+    "DOD-008": {
+      "status": "pass",
+      "verification": "Tests 'should return false when tests array has items' and 'should return false when tests array has multiple items' pass"
+    }
+  },
+  "test_execution": {
+    "command": "npx nx test specimen-accessioning-orders-ui --testPathPattern='orders.store.spec'",
+    "result": "153 passed, 4 skipped, 157 total",
+    "status": "pass"
+  }
+}

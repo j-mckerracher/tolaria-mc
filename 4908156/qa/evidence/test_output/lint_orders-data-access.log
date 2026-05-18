@@ -1,0 +1,15 @@
+
+> nx run orders-data-access:lint  [existing outputs match the cache, left as is]
+
+
+Linting "orders-data-access"...
+
+✔ All files pass linting
+
+
+
+
+ NX   Successfully ran target lint for project orders-data-access
+
+Nx read the output from the cache instead of running the command for 1 out of 1 tasks.
+

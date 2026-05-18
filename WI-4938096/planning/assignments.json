@@ -1,0 +1,79 @@
+{
+  "story_id": "WI-4938096",
+  "execution_schedule": [
+    {
+      "batch": 1,
+      "uows": [
+        {
+          "uow_id": "UOW-001",
+          "source_task_ids": ["T1", "T2"],
+          "assigned_role": "software-engineer",
+          "priority_in_batch": 1,
+          "rationale": "T1 (template binding change) and T2 (Cypress component tests) are tightly coupled — the same engineer should add the [tooltipDisabled] binding and immediately write/verify Cypress tests for both unsaved and saved cancel scenarios. Combining eliminates handoff overhead and ensures tests verify the exact change in the same implementation context.",
+          "dependencies": [],
+          "acceptance_criteria_mapped": ["AC1"],
+          "definition_of_done": [
+            "Component template updated with [tooltipDisabled]=\"!isCanceled()\" on the canceled icon span (line ~58 of test-pill.component.html)",
+            "No other template bindings or ng-template removed — [pTooltip], tooltipPosition, [autoHide], and <ng-template #cancelledTooltipTemplate> all preserved for saved-cancel tooltip display",
+            "No TypeScript logic changes — existing isCanceled computed (line 108-110) is sufficient and already returns true only for saved cancels",
+            "TooltipModule import in test-pill.component.ts confirmed still present",
+            "New 'pending cancel (unsaved)' describe block added to test-pill.component.cy.ts with unsaved cancel test data (isCanceled=true, canceledBy set, canceledReason set, canceledOnUtc=undefined)",
+            "Test: canceled icon renders for unsaved cancel (testPillCancelledByTooltipTrigger exists with canceledIconClass)",
+            "Test: tooltip does NOT appear on hover for unsaved cancel (trigger mouseenter on testPillCancelledByTooltipTrigger → assert testPillCancelledByTooltipContent does NOT exist)",
+            "Existing 'canceled' describe block tests still pass unchanged (saved cancel with canceledOnUtc=Date → tooltip still works)",
+            "All existing locators confirmed still valid — no broken selectors (testPillCancelledByTooltipTrigger, testPillCancelledByTooltipContent, canceledIconClass all still applicable)",
+            "npx nx lint specimen-accessioning-orders-ui passes with 0 errors",
+            "npx nx component-test specimen-accessioning-orders-ui passes with 0 failures"
+          ],
+          "files_to_modify": [
+            "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.html",
+            "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.cy.ts"
+          ],
+          "files_to_verify_unchanged": [
+            "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.ts",
+            "libs/pearls/specimen-accessioning/common/src/testing/locators/test-pill.locators.ts"
+          ],
+          "implementation_context": {
+            "approach": "GUARD TWEAK — add [tooltipDisabled]=\"!isCanceled()\" to existing tooltip span. DO NOT remove any tooltip bindings or ng-template.",
+            "key_insight": "The component already has an isCanceled computed (line 108-110) that returns true ONLY for saved cancels (isCanceled && canceledOnUtc !== undefined). Using !isCanceled() as tooltipDisabled value: unsaved cancel → tooltipDisabled=true (no tooltip), saved cancel → tooltipDisabled=false (tooltip shows).",
+            "critical_warning": "Previous plan incorrectly proposed REMOVING the pTooltip binding and ng-template entirely — this would break AC1's requirement that 'after save, the hover text should display like normal'. The [tooltipDisabled] approach preserves all tooltip infrastructure.",
+            "existing_test_note": "The existing 'canceled' describe block (line ~747) sets canceledOnUtc = new Date(2025, 2, 3, 3, 3, 3) — this is a SAVED cancel. The existing tooltip test (line ~804) should continue passing unchanged. A NEW describe block for UNSAVED cancel (canceledOnUtc = undefined) must be added."
+          }
+        }
+      ],
+      "parallel_execution": false,
+      "batch_rationale": "Single implementation UoW — no parallelization needed. Template change and Cypress tests are tightly coupled and must be done together by the same engineer."
+    }
+  ],
+  "critical_path": ["UOW-001"],
+  "risk_ordered_items": [
+    {
+      "uow_id": "UOW-001",
+      "risk_reason": "Low risk — single HTML attribute addition ([tooltipDisabled]) leveraging existing computed property isCanceled(), plus additive Cypress test block. No TypeScript logic changes, no store/middleware changes, no new dependencies.",
+      "early_placement": true
+    }
+  ],
+  "estimated_total_batches": 1,
+  "parallelization_opportunities": {},
+  "t3_disposition": {
+    "source_task_id": "T3",
+    "decision": "folded",
+    "rationale": "T3 is a pure verification step with no code changes. Its mechanical checks (lint + component-test commands) are folded into UOW-001's Definition of Done — the software engineer must run and pass these before marking UOW-001 complete. T3's UI QA checklist items (overlay/tooltip manual verification) are deferred to the QA stage, which is the appropriate workflow stage for cross-concern visual validation.",
+    "qa_stage_items": [
+      "UI QA: unsaved cancel hover on canceled icon → no tooltip appears",
+      "UI QA: saved cancel hover on canceled icon → tooltip appears with 'Canceled by / Reason' content",
+      "UI QA: canceled icon (red circle-minus) renders in both saved and unsaved states",
+      "UI QA: no tooltip regression on other tooltips in test-pill (multi-specimen info, test name, receipted)"
+    ]
+  },
+  "applied_lessons": [
+    {
+      "lesson_id": "LSN-20260305-03-ROUTE-OWNERSHIP",
+      "why_applied": "Single UoW eliminates concurrent-write risk entirely — all file modifications (test-pill.component.html and test-pill.component.cy.ts) are owned exclusively by UOW-001. No parallel batches exist, so no shared-file conflict is possible."
+    },
+    {
+      "lesson_id": "LSN-4727830-03-NEW-PATHWAY-GATE",
+      "why_applied": "Decision gate already validated in tasks.yaml — the plan confirmed that PrimeNG pTooltip supports [tooltipDisabled] and that the existing isCanceled computed (line 108-110) has the exact semantics needed to distinguish saved vs unsaved cancel. No new-pathway UoW is needed; a single binding addition is sufficient."
+    }
+  ]
+}

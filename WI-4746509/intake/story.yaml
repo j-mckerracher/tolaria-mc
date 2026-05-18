@@ -1,0 +1,44 @@
+change_id: "WI-4746509"
+title: "Direct Link to new order page"
+description: |
+  As the Core homepage, I need the ability to go directly to a new order screen
+  so my users can add a new order.
+
+  Note: When on the Core home page, clicking on New Order takes the user to the
+  SpecAcc home page. This story will give a direct link to a blank manual order.
+acceptance_criteria:
+  - id: "AC1"
+    description: "The new order page can be accessed by a unique URL"
+    testable: true
+    notes: "A direct URL that navigates to a blank manual order form, bypassing the SpecAcc home page"
+examples: []
+constraints: []
+non_functional_requirements: []
+raw_input: |
+  As the Core homepage, I need the ability to go directly to a new order screen so my users can add a new order.
+
+  Note: When on the Core home page, clicking on New Order takes the user to the SpecAcc home page. This story will give a direct link to a blank manual order.
+
+  AC - The new order page can be accessed by a unique URL
+ado_provenance:
+  work_item_id: "4746509"
+  organization: "https://dev.azure.com/mclm"
+  project: "Mayo Collaborative Services"
+  fields_auto_filled:
+    - field: "story.title"
+      ado_source: "System.Title"
+    - field: "story.description"
+      ado_source: "System.Description"
+    - field: "story.acceptance_criteria_raw"
+      ado_source: "System.Description (AC embedded in description)"
+planning_docs: []
+metacognitive_context:
+  decision_rationale: "AC was extracted from the description field since no separate AcceptanceCriteria field existed. The single AC focuses on URL-accessible new order page."
+  alternatives_discarded:
+    - approach: "Split into multiple ACs (URL exists, URL loads blank form, URL bypasses SpecAcc)"
+      reason_rejected: "The story has a single explicit AC; splitting would be inferring requirements not stated"
+  knowledge_gaps:
+    - "What is the current routing structure for the SpecAcc / manual order pages?"
+    - "What route/URL pattern does the existing 'New Order' button use?"
+    - "What component renders the blank manual order form?"
+  tool_anomalies: []

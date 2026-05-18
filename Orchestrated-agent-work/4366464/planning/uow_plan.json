@@ -1,0 +1,117 @@
+{
+  "change_id": "4366464",
+  "generated_at": "2026-01-30T21:13:00Z",
+  "units_of_work": [
+    {
+      "uow_id": "UOW-001",
+      "title": "Implement hasNoTests signal and update button disable logic",
+      "description": "Add hasNoTests computed signal to OrdersStore, expose it in SpecAccFooterComponent, and update the Notes and History button disabled bindings to include the new condition.",
+      "tasks_included": ["TASK-001", "TASK-002", "TASK-003"],
+      "acceptance_criteria_mapping": ["AC1", "AC2"],
+      "definition_of_done": [
+        {
+          "dod_id": "DOD-001",
+          "description": "hasNoTests computed signal exists in OrdersStore that returns true when order has no tests",
+          "verification": "Signal returns true for empty/undefined tests array, false otherwise"
+        },
+        {
+          "dod_id": "DOD-002",
+          "description": "hasNoTests is exposed in SpecAccFooterComponent",
+          "verification": "Property hasNoTests = this.store.hasNoTests exists in component"
+        },
+        {
+          "dod_id": "DOD-003",
+          "description": "Notes button disabled binding includes hasNoTests()",
+          "verification": "[disabled]=\"hasNoTests() || isUnreceipted() || errorActive() || isPendingCanceled()\" on notes-button"
+        },
+        {
+          "dod_id": "DOD-004",
+          "description": "History button disabled binding includes hasNoTests()",
+          "verification": "[disabled]=\"hasNoTests() || isUnreceipted() || errorActive() || isPendingCanceled()\" on order-history-button"
+        }
+      ],
+      "files_to_modify": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/orders.store.ts",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/spec-acc-footer/spec-acc-footer.component.ts",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/spec-acc-footer/spec-acc-footer.component.html"
+      ],
+      "dependencies": [],
+      "estimated_complexity": "low"
+    },
+    {
+      "uow_id": "UOW-002",
+      "title": "Write unit tests for hasNoTests signal",
+      "description": "Add unit tests to OrdersStore spec file to verify the hasNoTests computed signal works correctly for all scenarios.",
+      "tasks_included": ["TASK-004"],
+      "acceptance_criteria_mapping": ["AC1", "AC2"],
+      "definition_of_done": [
+        {
+          "dod_id": "DOD-005",
+          "description": "Unit test: hasNoTests returns true when order is undefined",
+          "verification": "Test passes"
+        },
+        {
+          "dod_id": "DOD-006",
+          "description": "Unit test: hasNoTests returns true when tests array is undefined",
+          "verification": "Test passes"
+        },
+        {
+          "dod_id": "DOD-007",
+          "description": "Unit test: hasNoTests returns true when tests array is empty",
+          "verification": "Test passes"
+        },
+        {
+          "dod_id": "DOD-008",
+          "description": "Unit test: hasNoTests returns false when tests array has items",
+          "verification": "Test passes"
+        }
+      ],
+      "files_to_modify": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/orders.store.spec.ts"
+      ],
+      "dependencies": ["UOW-001"],
+      "estimated_complexity": "low"
+    },
+    {
+      "uow_id": "UOW-003",
+      "title": "Write component tests for disabled button behavior",
+      "description": "Add Cypress component tests to verify Notes and History buttons are disabled when no tests exist on the order.",
+      "tasks_included": ["TASK-005"],
+      "acceptance_criteria_mapping": ["AC1", "AC2"],
+      "definition_of_done": [
+        {
+          "dod_id": "DOD-009",
+          "description": "Component test: Notes button is disabled when order has no tests",
+          "verification": "Cypress test passes"
+        },
+        {
+          "dod_id": "DOD-010",
+          "description": "Component test: History button is disabled when order has no tests",
+          "verification": "Cypress test passes"
+        },
+        {
+          "dod_id": "DOD-011",
+          "description": "Component test: Buttons become enabled when test is added",
+          "verification": "Cypress test passes"
+        }
+      ],
+      "files_to_modify": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/spec-acc-footer/spec-acc-footer.component.cy.ts"
+      ],
+      "dependencies": ["UOW-001"],
+      "estimated_complexity": "medium"
+    }
+  ],
+  "execution_order": ["UOW-001", "UOW-002", "UOW-003"],
+  "parallel_execution_groups": [
+    {
+      "group_id": 1,
+      "uows": ["UOW-001"]
+    },
+    {
+      "group_id": 2,
+      "uows": ["UOW-002", "UOW-003"],
+      "note": "Can run in parallel after UOW-001 completes"
+    }
+  ]
+}

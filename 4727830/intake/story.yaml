@@ -1,0 +1,13 @@
+change_id: '4727830'
+title: 'Print Paperwork label if zero specimens'
+description: 'As a user, I want to print a paperwork label if there is zero specimens.'
+acceptance_criteria:
+  - id: 'AC1'
+    description: 'When a test with zero specimens is saved, the paperwork label prints when the save button is pressed.'
+    testable: true
+    notes: 'Implies: (1) Save action triggers label print, (2) Only when specimen count is zero, (3) Existing print behavior for non-zero specimens should remain unchanged.'
+examples: []
+constraints: []
+non_functional_requirements: []
+raw_input: 'AC - When a test with zero specimens is saved, the paperwork label prints when the save button is pressed.'
+planning_docs: []

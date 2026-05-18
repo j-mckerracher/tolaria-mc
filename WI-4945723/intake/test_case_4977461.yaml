@@ -1,0 +1,20 @@
+work_item_id: 4977461
+title: 'MCS_PEaRLS_Orders_UIContainerHealthChecks_Startup'
+description: 'The test case verifies that the health checks for the UI container in GCP return a healthy status.'
+state: 'Ready'
+automation_status: 'Not Automated'
+area_path: 'Mayo Collaborative Services\PEaRLS\Portal - Operations\Specimen Accessioning'
+parent_story_id: 4945723
+steps:
+  - step_id: 'STEP-1'
+    action: 'Open the Browser and Enter the URL: https://specac.rls-ui-test.mcs-rls-n.caf.mccapp.com/startup'
+    expected: 'The request is processed.'
+  - step_id: 'STEP-2'
+    action: 'Verify response has returned with Status'
+    expected: >
+      Response has returned with JSON body containing endpoint "/startup", status "healthy",
+      timestamp, version, and checks array with entry for asset_exists (pass).
+  - step_id: 'STEP-3'
+    action: "Verify Status is 'healthy'"
+    expected: "Status is 'healthy'"
+notes: ''

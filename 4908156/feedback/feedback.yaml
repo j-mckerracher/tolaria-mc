@@ -1,0 +1,48 @@
+feedback:
+  change_id: '4908156'
+  submitted_at: 'post-qa-review'
+  issues:
+    - id: 'REM-001'
+      description: 'Malformed dropdown in the Reasons column — overlay panel clipped inside table scroll container'
+      type: 'missing_feature'
+      severity: 'critical'
+      affected_acs: ['all']
+      reproduction_steps: 'Navigate to http://localhost:4200/triage-worklist, click on the Reasons dropdown in the table header filter row'
+      expected_behavior: 'Dropdown overlay renders fully visible above/below the table, not clipped by scroll container'
+      root_cause: 'ds-multiselect shared component was missing appendTo="body" on inner <p-multiselect>. Sibling ds-select already had this prop.'
+      fix_applied: 'Added appendTo="body" to libs/shared/ui/design-system/src/lib/components/multiselect/multi-select.component.html line 9'
+      fix_verified: true
+      verification_method: 'Playwright automated test confirmed overlay is direct child of <body>, not clipped, 70 items visible, type-ahead and multi-selection functional'
+
+    - id: 'REM-002'
+      description: 'Console error: TriageWorklistService error Unknown error occurred (triage-worklist.service.ts:322)'
+      type: 'bug'
+      severity: 'critical'
+      affected_acs: ['all']
+      reproduction_steps: 'Open browser console, navigate to triage-worklist page, observe network and console errors'
+      expected_behavior: 'No console errors, or clear indication this is expected due to missing backend'
+      root_cause: 'Backend /v1/triage-worklist endpoint is not yet deployed. Frontend error handling is correct — shows "Something went wrong, try again." message.'
+      fix_applied: 'No frontend fix needed. Error is expected and handled gracefully. Backend deployment is a separate work item.'
+      fix_verified: true
+      verification_method: 'Code review confirmed error handling path matches OrdersSearchService pattern; Playwright confirmed error message displays correctly'
+
+  general_notes: |
+    The dropdown issue was a pre-existing inconsistency in the design system: ds-select had appendTo="body"
+    but ds-multiselect did not. This was exposed when the multiselect was used inside a table header
+    filter row for the first time (Triage Worklist Reasons column).
+
+    The API error is expected because the backend triage-worklist endpoint hasn't been deployed yet.
+    The frontend service follows the same pattern as OrdersSearchService and handles errors correctly.
+
+  lessons_candidates:
+    - pattern: 'UI QA skip was incorrect'
+      detail: 'UI QA was skipped because decision was "template bindings and PrimeNG config, no visual layout/CSS changes". But PrimeNG overlay configuration (appendTo) directly affects visual rendering and positioning.'
+      prevention: 'Never skip UI QA when shared overlay components (dropdowns, dialogs, popovers) are modified or used inside constrained containers (tables, scroll areas)'
+
+    - pattern: 'Shared component sibling consistency audit missing'
+      detail: 'ds-multiselect was missing appendTo="body" while sibling ds-select had it. Agent added pass-through inputs but didnt audit sibling components for standard PrimeNG props.'
+      prevention: 'When modifying a shared wrapper component, audit sibling wrappers for the same standard PrimeNG props (appendTo, styleClass, etc.)'
+
+    - pattern: 'Backend endpoint availability not validated'
+      detail: 'TriageWorklistService was wired to /v1/triage-worklist but backend endpoint doesnt exist yet. No validation or documentation of this dependency.'
+      prevention: 'When creating a new API service for an endpoint not yet verified to exist, add a clear code comment and document the backend dependency in the implementation report'

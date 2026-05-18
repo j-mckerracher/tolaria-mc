@@ -1,0 +1,82 @@
+{
+  "evaluation_id": "eval-impl-uow004-attempt1",
+  "artifact_evaluated": "impl_report.yaml",
+  "uow_id": "UOW-004",
+  "attempt_number": 1,
+  "overall_result": "pass",
+  "score": 95,
+  "programmatic_gates": {
+    "dotnet_build_passed": null,
+    "dotnet_test_passed": null,
+    "typescript_compile_passed": true,
+    "lint_passed": true,
+    "existing_tests_passed": true,
+    "schema_valid": true,
+    "all_dod_items_met": true,
+    "all_gates_passed": true,
+    "gate_notes": "Not a .NET project — TypeScript/Angular gates applied instead. tsc --noEmit: exit 0. nx lint orders-data-access: all files pass. nx test orders-data-access: 108/108 tests pass (no regressions)."
+  },
+  "rubric_results": {
+    "dod_completion": {
+      "result": "pass",
+      "details": "All 6 DoD items verified with strong evidence. 5 of 6 were pre-satisfied by UOW-001/UOW-002 infrastructure. DOD-004-4 (the only code fix) is correct and well-targeted: the error guard in searchResults computed ensures PrimeNG's #emptymessage template activates on API errors.",
+      "dod_item_status": {
+        "DOD-004-1": {
+          "met": true,
+          "evidence": "PrimeMCSTableComponent #emptymessage template (HTML lines 182-205) renders when searchResults=[] and searchInitialized()=true. When searchError()=false, shows NO_MATCH_FOUND_HEADER ('No matching results found.') + NO_MATCH_FOUND_MESSAGE. Constants verified in libs/shared/ui/design-system/src/lib/components/constants.ts. Empty filter results → service returns PagedResult with data:[] → searchResults signal returns [] → PrimeNG triggers #emptymessage. Verified by code trace through PrimeMCSTableComponent template."
+        },
+        "DOD-004-2": {
+          "met": true,
+          "evidence": "Full loading signal chain verified: (1) TriageWorklistService.isLoading = computed(() => triageWorklistResults.isLoading()) [service line 144], (2) TriageWorklistFeatComponent.loading = triageWorklistService.isLoading [feat TS line 44], (3) feat HTML: [loading]='loading()' [line 4], (4) TriageWorklistTableComponent.loading = input(false) [table TS line 46], table HTML: [loading]='loading()' [line 41], (5) PrimeMCSTableComponent.loading = input(false) [line 62], HTML: [loading]='loading()' → PrimeNG p-table [loading] + #loadingbody template with p-skeleton rows. rxResource auto-sets isLoading during fetch."
+        },
+        "DOD-004-3": {
+          "met": true,
+          "evidence": "Filter clearing flow verified in triage-worklist-feat.component.ts onFilterChange (lines 118-129): when triageReasons field receives value=[], changeEvent.value=[] → selectedReasons=[] → service.setTriageReasons([]) → _triageReasons signal set to [] → searchParamsComputed re-evaluates with triageReasonCodes=[] → no triageReason params in API request → unfiltered data returned. Pagination reset to page 1 (setPageNumber(1), setFirst(0)). rxResource auto-re-fetches."
+        },
+        "DOD-004-4": {
+          "met": true,
+          "evidence": "CODE FIX VERIFIED. triage-worklist.service.ts lines 152-157: searchResults computed now checks triageWorklistResults.error() first — returns [] on error. Full chain: (1) HTTP fails → catchError logs and re-throws, (2) rxResource captures error in .error(), (3) searchResults: if .error() → returns [] (THE FIX), (4) searchError computed extracts Error from HttpErrorResponse, (5) TriageWorklistFeatComponent.searchError = computed(searchError() !== undefined) → boolean, (6) PrimeMCSTableComponent receives searchError=true + searchResults=[] → #emptymessage shows SEARCH_ERROR_MESSAGE ('Something went wrong, try again.'). Without fix, rxResource retains previous .value() on error, making error messages invisible. TypeScript compile: clean. Lint: pass. Existing tests: 108/108 pass."
+        },
+        "DOD-004-5": {
+          "met": true,
+          "evidence": "Filter persistence verified: onSearchResultPage (feat TS lines 96-101) only calls setPageSize(), setPageNumber(), setFirst() — never touches _triageReasons or _textFilters. searchParamsComputed ALWAYS reads ALL signals: _triageReasons(), _textFilters(), pageNumber(), pageSize(), orderBy(). Service is @Injectable({providedIn:'root'}) singleton — state persists across component lifecycle. Filters live in service, not component local state."
+        },
+        "DOD-004-6": {
+          "met": true,
+          "evidence": "searchParamsComputed (service lines 207-229) always combines both triageReasonCodes (from _triageReasons) AND text filters (patientLast, patientFirst, patientMiddle, testId from _textFilters) in every request. Text filters set via onTextFilterChange (feat TS lines 141-147) → service.setTextFilter(). Both filter pipelines independently update their respective signals but converge in searchParamsComputed — the ONLY place HTTP requests are built. No partial-request path exists."
+        }
+      }
+    },
+    "scope_control": {
+      "result": "pass",
+      "details": "Only 1 file modified: triage-worklist.service.ts. The change is a 2-line error guard addition in the searchResults computed signal (lines 153-154). No out-of-scope changes, no formatting changes to untouched code, no dependency updates. The impl_report correctly identified a similar pattern in OrdersSearchService but properly flagged it as out-of-scope rather than fixing it.",
+      "out_of_scope_changes": []
+    },
+    "breaking_change_risk": {
+      "result": "none",
+      "details": "The change adds an early-return guard to searchResults computed. When no error exists, behavior is identical to before (returns .value()?.data || []). When error exists, behavior intentionally changes from returning stale data to returning [] (the desired fix). No API signatures changed, no type changes, no interface changes. The guard is purely additive and defensive.",
+      "breaking_changes": []
+    },
+    "code_quality": {
+      "result": "pass",
+      "details": "The fix is elegant and minimal — a single error guard at the top of the computed signal. Well-commented with DOD reference. Follows existing patterns in the codebase. The impl_report demonstrates strong understanding of rxResource error behavior and the PrimeNG template activation chain. Risk identification of the same pattern in OrdersSearchService shows good observational rigor without scope creep.",
+      "concerns": [
+        "No unit test (triage-worklist.service.spec.ts) exists for the new service. While the DoD does not require tests and the fix is trivially correct, a test covering the error→empty array behavior would add regression safety. This is a minor observation, not a blocking concern — the service was created by UOW-001 and test coverage is a cross-cutting concern beyond UOW-004's scope."
+      ]
+    },
+    "documentation_first": {
+      "result": "pass",
+      "details": "library_research section present with 3 entries covering PrimeNG p-table empty state, loading skeleton, and error state. All entries confirm existing library/framework solutions were used. No custom implementations where library features exist. The fix leverages the existing PrimeNG #emptymessage template mechanism rather than creating a custom error display.",
+      "library_research_present": true,
+      "missed_library_features": []
+    }
+  },
+  "issues": [],
+  "actionable_fixes_summary": [],
+  "escalation_recommendation": {
+    "required": false,
+    "reason": null,
+    "blocking": false
+  },
+  "notes": "## Evaluation Summary\n\nUOW-004 is a clean, well-scoped implementation. Five of six DoD items were pre-satisfied by the UOW-001/UOW-002 infrastructure — the SE correctly identified this through thorough code tracing rather than making unnecessary changes. The single code fix (DOD-004-4: error guard in searchResults computed) is correct, minimal, and well-documented.\n\n## Key Verification: DOD-004-4 Fix\n\nThe fix addresses a subtle rxResource behavior: Angular's rxResource retains the previous `.value()` when a subsequent request fails. Without the guard, searchResults would contain stale data from the last successful fetch, preventing PrimeNG's #emptymessage template from activating. The error guard (`if (this.triageWorklistResults.error()) return []`) ensures the table shows the error message template instead of stale data.\n\n## Programmatic Gates\n- TypeScript compilation: PASS (tsc --noEmit exit 0)\n- Lint: PASS (nx lint orders-data-access: all files pass)\n- Existing tests: PASS (108/108 tests pass, no regressions)\n\n## Lessons Applied\n- 'AC-intent rubric must overrule implementation-local DoD': Verified each DoD item against AC intent, not just the literal DoD text. The error handling fix satisfies AC4's intent that 'filter works for all pages' must include graceful failure modes.\n- 'Require pipeline tracing end-to-end': Full signal chains traced from service → feat → table → PrimeMCSTableComponent for all 6 DoD items.\n- 'Enforce save-path coverage for side effects': Verified all entry paths (pagination, sort, filter change, text filter change) flow through the same searchParamsComputed.\n\n## Observation (Non-blocking)\n- Same stale-data-on-error pattern exists in OrdersSearchService. Correctly flagged as out-of-scope in impl_report. Recommend a future tech-debt item to address this across all table services."
+}

@@ -1,0 +1,21 @@
+=== Build/Syntax Check Results for U01 ===
+
+=== Checking _common.sh syntax ===
+OK: _common.sh syntax valid
+
+=== Checking init-change.sh syntax ===
+OK: init-change.sh syntax valid
+
+=== File permissions ===
+total 32
+-rwxr-xr-x@ 1 mckerracher.joshua  staff  5515 Jan 26 14:07 _common.sh
+drwxr-xr-x@ 4 mckerracher.joshua  staff   128 Jan 26 14:07 .
+drwxr-xr-x@ 8 mckerracher.joshua  staff   256 Jan 26 14:06 ..
+-rwxr-xr-x@ 1 mckerracher.joshua  staff  4997 Jan 26 14:07 init-change.sh
+
+=== Files summary ===
+_common.sh:          174 lines, 5515 bytes
+init-change.sh:      185 lines, 4997 bytes
+.backup/.gitkeep: 0 bytes
+
+=== Build check complete ===

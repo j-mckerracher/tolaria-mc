@@ -1,0 +1,19 @@
+{
+  "remediation_id": "REM-001",
+  "feedback_issue_id": "FB-001-01",
+  "status": "complete",
+  "completed_at": "2025-01-27T18:45:00.000Z",
+  "investigation_findings": "The interactive-tooltip component had three main issues: (1) Used display: inline-block which caused the tooltip to stretch to parent container width when placed inside flex containers like .orderedTestId; (2) Z-index of 1000 was not high enough to appear above PrimeNG dropdown overlays; (3) Styling used white background with gray border instead of matching PrimeNG's dark tooltip theme. The tooltip content also used left: 0 positioning instead of center-aligned positioning, causing asymmetric placement.",
+  "changes_made": [
+    {
+      "file": "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.scss",
+      "change_type": "modified",
+      "description": "Updated tooltip container and trigger to use display: inline-flex with align-items: center for proper sizing. Increased z-index from 1000 to 1100 to appear above PrimeNG overlays. Updated styling to use PrimeNG CSS variables (--p-tooltip-background, --p-tooltip-color, --p-tooltip-border-radius, --p-tooltip-shadow) with fallback values matching dark tooltip theme. Added max-width: 300px and width: max-content to constrain tooltip size. Changed position calculations to center tooltips using transform: translateX(-50%) or translateY(-50%) for consistent placement."
+    }
+  ],
+  "verification": {
+    "description": "Lint passes for both 'components' and 'specimen-accessioning-orders-ui' projects. Visual verification recommended: hover over cancelled test icons to confirm tooltip appears as compact floating overlay with dark background, proper shadow, and above dropdown elements. Also verify receipted tooltip near Triage Resolution dropdown appears correctly above the dropdown header.",
+    "result": "pass"
+  },
+  "notes": "The fix uses PrimeNG CSS custom properties with fallback values to ensure tooltips match the application's existing tooltip styling. The z-index was increased to 1100 to be higher than PrimeNG dropdown overlays (typically 1000-1100). The max-width of 300px prevents overly wide tooltips while width: max-content ensures the tooltip shrinks to content size."
+}

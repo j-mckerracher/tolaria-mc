@@ -1,0 +1,11 @@
+[
+  {
+    "id": "Q-CHG-UI-HEALTH-CRN-001-001",
+    "asked_by": "02-task-generator",
+    "date": "2026-03-05",
+    "question": "How is the UI app served in container runtime and what health endpoint/testing/env/logging patterns already exist?",
+    "status": "resolved",
+    "resolved_via": "10-information-explorer",
+    "notes": "Confirmed Node+Express runtime via apps/web-server and Dockerfile; no startup/readiness/liveness endpoints in web-server."
+  }
+]

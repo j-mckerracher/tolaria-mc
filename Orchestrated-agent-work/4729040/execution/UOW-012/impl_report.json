@@ -1,0 +1,48 @@
+{
+  "uow_id": "UOW-012",
+  "title": "Add Cypress tests for Receipted tooltip",
+  "status": "completed",
+  "change_id": "4729040",
+  "summary": "Added 5 Cypress component tests to verify the receipted tooltip functionality including hover behavior and person ID link features.",
+  "files_modified": [
+    "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component_notDefaults_receipted.cy.ts"
+  ],
+  "tests_added": [
+    {
+      "name": "should show tooltip on info icon hover",
+      "description": "Verifies tooltip appears when hovering over the info icon trigger"
+    },
+    {
+      "name": "should keep tooltip visible when hovering over content",
+      "description": "Verifies tooltip stays visible when user hovers from trigger to tooltip content"
+    },
+    {
+      "name": "should display receiptedBy as clickable link",
+      "description": "Verifies person ID link exists and displays the receiptedBy email"
+    },
+    {
+      "name": "should have correct quarterly URL in href",
+      "description": "Verifies the person ID link href contains 'quarterly' pattern"
+    },
+    {
+      "name": "should open in new tab",
+      "description": "Verifies the person ID link has target='_blank' attribute"
+    }
+  ],
+  "acceptance_criteria_covered": [
+    "AC1: The tool tip stays open if I hover over it",
+    "AC2: Display the person ID as a clickable link",
+    "AC3: Clicking the link opens a new tab with the quarterly page",
+    "AC6: Person ID is clickable in Receipted"
+  ],
+  "test_results": {
+    "command": "npx nx component-test specimen-accessioning-orders-ui --spec=libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component_notDefaults_receipted.cy.ts --watch=false --browser=electron",
+    "status": "passed",
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+  },
+  "notes": "Used testPillReceiptedTooltipTestHarness from test-harness.ts for interactions. For href and target checks, had to chain .find() to reach the actual <a> element inside the mcs-person-id-link component since those attributes are on the inner anchor, not the wrapper component.",
+  "timestamp": "2025-01-27T14:15:00Z"
+}

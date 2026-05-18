@@ -1,0 +1,31 @@
+change_id: '4908156'
+title: 'Triage Worklist - Reasons Column'
+description: 'As a triage person, I need the Triage Reasons column in the Triage Worklist table to support multi-select filtering with type-ahead so I can efficiently filter by specific triage reasons across all pages.'
+acceptance_criteria:
+  - id: 'AC1'
+    description: 'As a triage person, I need to filter the Triage Reasons from the table header to allow for type ahead and multiple selection'
+    testable: true
+    notes: 'The column header must contain a multi-select dropdown with type-ahead search capability'
+  - id: 'AC2'
+    description: 'The dropdown in the header for the Triage Reasons column is the multi-select filter dropdown'
+    testable: true
+    notes: 'Must use multi-select filter dropdown component (PrimeNG p-multiSelect or similar pattern)'
+  - id: 'AC3'
+    description: 'Type ahead filters the list on the fly'
+    testable: true
+    notes: 'As user types in the search box, the options list filters in real-time to match input'
+  - id: 'AC4'
+    description: 'The filter works for all pages, not just the ones displayed'
+    testable: true
+    notes: 'Filter must apply server-side or across the full dataset, not just client-side visible rows'
+examples:
+  - description: 'Multi-select with type ahead for triage reasons'
+    value: 'agent-context/images/example.png'
+constraints: []
+non_functional_requirements: []
+raw_input: |
+  AC - As a triage person, I need to filter the Triage Reasons from the table header to allow for type ahead and multiple selection
+  AC - The dropdown in the header for the Triage Reasons column is the multi-select filter dropdown
+  AC - Type ahead filters the list on the fly
+  AC - The filter works for all pages, not just the ones displayed
+planning_docs: []

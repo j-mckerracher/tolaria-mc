@@ -1,0 +1,39 @@
+change_id: "4908156"
+title: "Multi-select filter with type-ahead for Triage Reasons"
+description: "As a triage person, I need to filter the Triage Reasons from the header to allow for type ahead and multiple selection"
+acceptance_criteria:
+  - id: "AC1"
+    description: "As a triage person, I need to filter the Triage Reasons from the header to allow for type ahead and multiple selection"
+    testable: true
+    notes: "User-facing story AC; encapsulates filter placement and interaction model"
+  - id: "AC2"
+    description: "The dropdown in the header for the Triage Reasons column is the multi-select filter dropdown"
+    testable: true
+    notes: "Use ds-multiselect design system component; place in TriageHeaderComponent"
+  - id: "AC3"
+    description: "Type ahead filters the list on the fly"
+    testable: true
+    notes: "PrimeNG MultiSelect [filter]=true provides built-in type-ahead"
+  - id: "AC4"
+    description: "The filter works for all pages, not just the ones displayed"
+    testable: true
+    notes: "Filter must apply to full dataset before pagination, not just visible rows"
+examples:
+  - description: "Multi-select dropdown with type-ahead filtering for triage reasons"
+    value: "See agent-context/multi-select.png for visual reference"
+constraints:
+  - "Use ds-multiselect from @rls/shared/ui/design-system (NOT legacy multiselect)"
+  - "Use Angular 19 signals and OnPush change detection"
+  - "Use TriageFilterService with sessionStorage persistence pattern"
+  - "Filter state must be centralized in a service, not emitted via outputs"
+  - "74 triage reasons from TRIAGE_MAPPINGS constant"
+non_functional_requirements:
+  - "Type-ahead must be responsive with 74+ options"
+  - "Filter state persists across page refresh via sessionStorage"
+  - "Filter resets on new tab/window (sessionStorage scoping)"
+raw_input: |
+  AC - As a triage person, I need to filter the Triage Reasons from the header to allow for type ahead and multiple selection
+  AC - The dropdown in the header for the Triage Reasons column is the multi-select filter dropdown
+  AC - Type ahead filters the list on the fly
+  AC - The filter works for all pages, not just the ones displayed
+planning_docs: []

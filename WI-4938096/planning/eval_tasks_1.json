@@ -1,0 +1,74 @@
+{
+  "evaluation_id": "eval-WI-4938096-tasks-001",
+  "artifact_evaluated": "tasks.yaml",
+  "attempt_number": 1,
+  "overall_result": "pass",
+  "score": 10,
+  "programmatic_gates": {
+    "schema_valid": true,
+    "ac_coverage_complete": true,
+    "dependency_graph_valid": true,
+    "task_count_in_range": true,
+    "all_gates_passed": true
+  },
+  "rubric_results": {
+    "ac_coverage": {
+      "result": "pass",
+      "details": "AC1 is mapped to all four tasks (TASK-001 through TASK-004). TASK-002 is the implementing task; TASK-003 is the dedicated test task. ac_coverage_matrix confirms exhaustive mapping.",
+      "missing_acs": []
+    },
+    "entity_mapping": {
+      "result": "pass",
+      "details": "The top-level entity_mapping block and TASK-001 findings together pin every AC noun to an exact code entity: component (TestPillComponent), HTML file (full path), template binding ([pTooltip]=\"cancelledTooltipTemplate\" on <span data-test-id=\"tp-cancelled-by-tooltip-trigger\">), ng-template ref (#cancelledTooltipTemplate), tooltip content string, locator file (full path with named exports), Cypress spec (full path), and NX project (specimen-accessioning-orders-ui). No vague references detected.",
+      "missing_acs": []
+    },
+    "pipeline_trace": {
+      "result": "pass",
+      "details": "pipeline_trace_note provides a numbered 6-step trace: hover → @if(isCanceled) guard → [pTooltip] mouseenter listener → ng-template overlay → rendered content → data origin (TestModel.isCanceled via input signal). TASK-002 repeats the trace inline with the specific fix pathway. Both ends of the pipeline (trigger and fix) are covered.",
+      "cycles_detected": [],
+      "ordering_issues": []
+    },
+    "decision_gate": {
+      "result": "pass",
+      "details": "decision_gate documents the binary question (guard tweak vs. new pathway), records the decision (GUARD TWEAK — remove pTooltip binding), and provides supporting evidence: the icon span is already inside @if(tst.isCanceled) so no new conditional is needed; the fix is a ~6-line template deletion; no new component/service/route required. The decision is traceable and falsifiable.",
+      "micro_step_violations": [],
+      "vague_tasks": []
+    },
+    "cypress_coverage": {
+      "result": "pass",
+      "details": "TASK-003 is a dedicated test task that explicitly names the .cy.ts file (test-pill.component.cy.ts), identifies the exact existing test block (~lines 806-815), specifies the inversion (assert tooltip does NOT appear), names the locator file and specific exports to keep/remove, and confirms no separate test-harness file. TASK-002 DoD and TASK-004 both include nx component-test specimen-accessioning-orders-ui as a required gate.",
+      "micro_step_violations": [],
+      "vague_tasks": []
+    },
+    "ui_qa_flag": {
+      "result": "pass",
+      "details": "ui_qa_note at the top level explicitly marks UI QA MANDATORY and NOT skippable with three verifiable checklist items: (a) no tooltip on hover, (b) icon still renders, (c) receipted-tooltip regression check. TASK-004 repeats the checklist (a)–(d) and appends a fourth item for multi-specimen info tooltip, also labeled NOT skippable.",
+      "vague_tasks": []
+    },
+    "scope_discipline": {
+      "result": "pass",
+      "details": "All tasks are tightly scoped to: test-pill.component.html (template deletion), test-pill.component.cy.ts (test inversion), test-pill.locators.ts (locator update), and lint/component-test verification. The notes section opens with an explicit SCOPE statement. No unrelated files, services, or features are introduced.",
+      "micro_step_violations": []
+    },
+    "dod_specificity": {
+      "result": "pass",
+      "details": "All DoD items are checkbox-checkable and cite exact artifacts: TASK-002 lists seven individual attribute/element removal steps plus import verification; TASK-003 lists specific test-name changes and locator decisions; TASK-004 requires zero-error exit codes from exact nx commands and named UI QA items. No vague 'ensure it works' language detected.",
+      "vague_tasks": []
+    },
+    "dependency_ordering": {
+      "result": "pass",
+      "details": "Linear chain TASK-001 → TASK-002 → TASK-003 → TASK-004 is correct: exploration gates implementation (entity mapping + decision gate must precede template edit); implementation gates test update (test inversion depends on template change being in place); test update gates verification (component-test run depends on updated spec). No cycles; topological sort trivially succeeds.",
+      "cycles_detected": [],
+      "ordering_issues": []
+    },
+    "risk_identification": {
+      "result": "pass",
+      "details": "Three risks are explicitly noted: (1) receipted-tooltip in test-pill-common.component.html uses a similar PrimeNG pattern — confirm no accidental mutation; (2) TooltipModule import must NOT be removed (still required for multi-specimen info tooltip and full-name tooltip); (3) existing Cypress test at ~line 806 asserts tooltip IS shown — this MUST be inverted in TASK-003 or it will fail post-TASK-002. All three are actionable and assigned to specific tasks.",
+      "vague_tasks": []
+    }
+  },
+  "issues": [],
+  "actionable_fixes_summary": [],
+  "escalation_recommendation": null,
+  "notes": "Exemplary plan for a focused UI fix. The mandatory-lesson annotations (entity_mapping, pipeline_trace_note, decision_gate, ui_qa_note) are all present and substantive. The explicit call-out of the existing test inversion risk at line ~806 is particularly valuable — it pre-empts the most likely implementation failure mode. No revisions required."
+}

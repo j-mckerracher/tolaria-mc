@@ -1,0 +1,21 @@
+{
+  "log_type": "orchestrator",
+  "event_type": "agent_dispatch",
+  "timestamp": "2026-03-26T04:38:00Z",
+  "change_id": "WI-4933065",
+  "workflow_state": {
+    "current_state": "EVAL_TASK_PLAN",
+    "previous_state": "TASK_PLAN",
+    "iteration_counts": { "task_plan": 1 }
+  },
+  "event_details": {
+    "agent": "task-plan-evaluator",
+    "model": "claude-opus-4.6",
+    "input_artifacts": ["intake/story.yaml", "planning/tasks.yaml"],
+    "expected_output": "evaluation pass/fail with feedback"
+  },
+  "next_action": "Evaluate task plan quality and AC coverage",
+  "notes": "Task generator found critical AC4 conflict with existing canceled+receipted condition. 3 tasks generated.",
+  "execution_blockers": [],
+  "context_confidence_score": 9
+}

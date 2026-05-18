@@ -1,0 +1,178 @@
+{
+  "change_id": "4729040",
+  "generated_at": "2026-01-28T17:50:34Z",
+  "story_summary": "Make Person IDs clickable hyperlinks in tooltips (Cancelled by, Notes, Receipted fields) that open quarterly.mayo.edu in a new tab, with tooltips that stay open on hover.",
+  "knowledge_referenced": [],
+  "knowledge_contributed": ["L001", "L002", "L003", "L004", "L005", "L006"],
+  "codebase_analysis": {
+    "tooltip_components": [
+      "libs/shared/ui/design-system/src/lib/overlays/tooltip-default.stories.ts",
+      "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.ts",
+      "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts",
+      "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.ts"
+    ],
+    "target_fields": {
+      "cancelled_by": {
+        "file": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.ts",
+        "component": "TestPillComponent",
+        "tooltip_method": "generateCancelTooltip (line 557-563)",
+        "template_line": "line 71 in test-pill.component.html",
+        "data_field": "canceledBy (TestModel.canceledBy)"
+      },
+      "notes": {
+        "file": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.ts",
+        "component": "NoteComponent",
+        "template_file": "note.component.html line 5",
+        "data_field": "actor (NoteModel.actor)"
+      },
+      "receipted": {
+        "file": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/tests.middleware.ts",
+        "component": "TestsMiddleware",
+        "tooltip_method": "generateReceiptedTooltip (line 301-314)",
+        "template_location": "test-pill-common.component.html line 148",
+        "data_field": "receiptedBy (TestModel.receiptedBy)"
+      }
+    },
+    "existing_patterns": [
+      "PrimeNG pTooltip directive used for tooltips throughout the application",
+      "Tooltips display person IDs as plain text currently",
+      "Quarterly URL pattern: https://quarterly.mayo.edu/directoryui/personDetails/{personID}",
+      "Cypress tests exist in note.component.cy.ts (lines 94-135) with expected behavior for person ID links",
+      "Angular signals used extensively (input(), computed(), signal())",
+      "ChangeDetectionStrategy.OnPush used as standard pattern"
+    ],
+    "observations": "The codebase uses PrimeNG tooltip components extensively. Three distinct locations need person ID links: 1) Cancelled by field in test-pill component (cancelToolTip computed signal), 2) Actor field in notes component (plain text interpolation), 3) Receipted by field in test-pill-common (receiptToolTip via tests.middleware). The Cypress test file for notes already contains tests for person ID links with quarterly URLs (lines 94-135), indicating expected implementation pattern. Current pTooltip does not support interactive content - need custom solution."
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "title": "Create Person ID Link Component",
+      "description": "Create a reusable Angular standalone component (mcs-person-id-link) in libs/shared/ui/components that displays a person ID as a clickable hyperlink. The component should: 1) Accept a personId input signal, 2) Construct the quarterly URL (https://quarterly.mayo.edu/directoryui/personDetails/{personID}), 3) Render an anchor tag with target=\"_blank\" and rel=\"noopener noreferrer\" for security. Include appropriate data-test-id attributes.",
+      "acceptance_criteria_mapped": ["AC2", "AC3"],
+      "dependencies": [],
+      "priority": "high",
+      "estimated_complexity": "simple",
+      "technical_approach": "Create component at libs/shared/ui/components/src/lib/person-id-link/ with input signal for personId and computed signal for the full URL. Template: <a [href]=\"quarterlyUrl()\" target=\"_blank\" rel=\"noopener noreferrer\" data-test-id=\"person-id-link\">{{ personId() }}</a>",
+      "files_likely_affected": [
+        "libs/shared/ui/components/src/lib/person-id-link/person-id-link.component.ts",
+        "libs/shared/ui/components/src/lib/person-id-link/person-id-link.component.html",
+        "libs/shared/ui/components/src/lib/person-id-link/person-id-link.component.cy.ts",
+        "libs/shared/ui/components/src/index.ts"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "title": "Create Interactive Tooltip Component",
+      "description": "Create a reusable interactive tooltip component (mcs-interactive-tooltip) that stays open when the user hovers over it (AC1). This component wraps content and displays tooltip content on hover with a delay before hiding when mouse leaves. Uses ng-content for both trigger and tooltip content projection.",
+      "acceptance_criteria_mapped": ["AC1"],
+      "dependencies": [],
+      "priority": "high",
+      "estimated_complexity": "moderate",
+      "technical_approach": "Create component at libs/shared/ui/components/src/lib/interactive-tooltip/. Use mouseenter/mouseleave events with a timeout (300-500ms) to keep tooltip open when hovering over content. Use Angular's positioning utilities or CSS for tooltip placement. The tooltip should remain visible when mouse moves from trigger to tooltip content.",
+      "files_likely_affected": [
+        "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.ts",
+        "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.html",
+        "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.scss",
+        "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.cy.ts",
+        "libs/shared/ui/components/src/index.ts"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "title": "Update Receipted Tooltip with Person ID Link",
+      "description": "Modify the receipt tooltip in test-pill-common.component.html (line 148) to use the interactive-tooltip component and display the receiptedBy person ID as a clickable link. Replace the pTooltip directive with the new mcs-interactive-tooltip component containing mcs-person-id-link for the person ID.",
+      "acceptance_criteria_mapped": ["AC1", "AC2", "AC3", "AC6"],
+      "dependencies": ["T1", "T2"],
+      "priority": "high",
+      "estimated_complexity": "moderate",
+      "technical_approach": "1. Import InteractiveTooltipComponent and PersonIdLinkComponent. 2. Replace [pTooltip]=\"receiptToolTip(testIndex())\" with <mcs-interactive-tooltip>. 3. Display: '<mcs-person-id-link [personId]=\"test().receiptedBy\"/> on {formatted date}'. 4. Add data-test-id attributes for testing.",
+      "files_likely_affected": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "title": "Update Cancel Tooltip with Person ID Link",
+      "description": "Modify the cancel tooltip in test-pill.component.html (line 71) to use the interactive-tooltip component and display the canceledBy person ID as a clickable link. The tooltip currently shows 'Canceled by: {actor} on {date} Reason: {reason}' - update to make the actor a clickable link.",
+      "acceptance_criteria_mapped": ["AC1", "AC2", "AC3", "AC4"],
+      "dependencies": ["T1", "T2"],
+      "priority": "high",
+      "estimated_complexity": "moderate",
+      "technical_approach": "1. Import InteractiveTooltipComponent and PersonIdLinkComponent in test-pill.component.ts. 2. Replace [pTooltip]=\"cancelToolTip()\" with <mcs-interactive-tooltip>. 3. Display: 'Canceled by: <mcs-person-id-link [personId]=\"test().canceledBy\"/> on {date}. Reason: {reason}'. 4. Add data-test-id attributes.",
+      "files_likely_affected": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.html",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.ts"
+      ]
+    },
+    {
+      "task_id": "T5",
+      "title": "Update Notes Display with Person ID Link",
+      "description": "Modify note.component.html to render the actor field (person ID) as a clickable hyperlink using the mcs-person-id-link component. The current implementation displays {{ note()?.actor }} as plain text at line 5.",
+      "acceptance_criteria_mapped": ["AC2", "AC3", "AC5"],
+      "dependencies": ["T1"],
+      "priority": "high",
+      "estimated_complexity": "simple",
+      "technical_approach": "1. Import PersonIdLinkComponent in note.component.ts. 2. Replace <span class=\"note-actor\" data-test-id=\"note-actor\">{{ note()?.actor }}</span> with <mcs-person-id-link [personId]=\"note()?.actor\" data-test-id=\"note-actor-link\"/>. 3. Update styles if needed to maintain layout.",
+      "files_likely_affected": [
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.html",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.ts",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/sidebars/notes/notes-container/note/note.component.cy.ts",
+        "libs/pearls/specimen-accessioning/common/src/testing/locators/notes.locators.ts"
+      ]
+    },
+    {
+      "task_id": "T6",
+      "title": "Write Unit and Component Tests",
+      "description": "Write comprehensive Cypress component tests and unit tests for all new and modified components. Tests should verify: 1) Person ID displays as a link with correct quarterly URL, 2) Link opens in new tab (target=_blank), 3) Tooltip stays open when hovered over, 4) Tests cover all three fields (Cancelled by, Notes, Receipted).",
+      "acceptance_criteria_mapped": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6"],
+      "dependencies": ["T1", "T2", "T3", "T4", "T5"],
+      "priority": "medium",
+      "estimated_complexity": "moderate",
+      "technical_approach": "Add Cypress tests for: 1) person-id-link.component.cy.ts - verify link href and target. 2) interactive-tooltip.component.cy.ts - verify hover-to-stay behavior. 3) test-pill.component.cy.ts - verify cancel tooltip integration. 4) test-pill-common.component.cy.ts - verify receipt tooltip integration. 5) note.component.cy.ts - verify actor link integration.",
+      "files_likely_affected": [
+        "libs/shared/ui/components/src/lib/person-id-link/person-id-link.component.cy.ts",
+        "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.cy.ts",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.cy.ts",
+        "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component_notDefaults_receipted.cy.ts"
+      ]
+    }
+  ],
+  "ac_coverage_matrix": {
+    "AC1": ["T2", "T3", "T4", "T6"],
+    "AC2": ["T1", "T3", "T4", "T5", "T6"],
+    "AC3": ["T1", "T3", "T4", "T5", "T6"],
+    "AC4": ["T4", "T6"],
+    "AC5": ["T5", "T6"],
+    "AC6": ["T3", "T6"]
+  },
+  "task_order": ["T1", "T2", "T3", "T4", "T5", "T6"],
+  "notes": "CODEBASE ANALYSIS (2026-01-27):\n\n1. **Tooltips**: Currently use PrimeNG v19 pTooltip directive with static text. The directive does NOT natively support staying open on hover or HTML content. Need to create a custom interactive tooltip component.\n\n2. **Person ID Fields Identified**:\n   - Receipted: TestModel.receiptedBy displayed via generateReceiptedTooltip() in tests.middleware.ts\n   - Cancelled by: TestModel.canceledBy displayed via generateCancelTooltip() in test-pill.component.ts\n   - Notes: NoteModel.actor displayed in note.component.html\n\n3. **URL Pattern**: https://quarterly.mayo.edu/directoryui/personDetails/{personID}\n\n4. **Required New Components**:\n   - mcs-person-id-link: Reusable link component for quarterly URL\n   - mcs-interactive-tooltip: Custom tooltip that stays open on hover\n\n5. **Integration Points**: Both new components will be created in libs/shared/ui/components for reuse across specimen-accessioning and shared components.",
+  "risks": [
+    {
+      "description": "Person identifier format may vary (email, name, employee ID)",
+      "mitigation": "The quarterly URL should work with any valid person identifier. Test with actual data from the system."
+    },
+    {
+      "description": "Interactive tooltip positioning in crowded test-pill UI",
+      "mitigation": "Use flexible positioning with fallbacks. Test with various screen sizes and dropdown states."
+    },
+    {
+      "description": "PrimeNG pTooltip does not support interactive content",
+      "mitigation": "Need to create custom interactive tooltip component or use PrimeNG OverlayPanel"
+    },
+    {
+      "description": "Changing tooltip behavior may have accessibility implications",
+      "mitigation": "Verify with screen readers and ensure ARIA attributes are properly set"
+    }
+  ],
+  "risks_and_assumptions": [
+    "ASSUMPTION: Person IDs follow a consistent format that can be URL-encoded for the quarterly link",
+    "ASSUMPTION: The quarterly URL pattern https://quarterly.mayo.edu/directoryui/personDetails/{personID} is correct and stable",
+    "RISK: PrimeNG pTooltip may not support interactive content - may need to use OverlayPanel or custom solution",
+    "RISK: Changing tooltip behavior may have unintended accessibility implications",
+    "ASSUMPTION: Existing tests in note.component.cy.ts indicate the expected implementation pattern",
+    "RISK: Tooltip hover behavior timing may vary between browsers"
+  ],
+  "task_sequence": ["T1", "T2", "T3", "T4", "T5", "T6"]
+}

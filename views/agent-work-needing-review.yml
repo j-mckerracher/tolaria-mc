@@ -1,0 +1,13 @@
+name: Agent Work Needing Review
+icon: alert-circle
+color: orange
+sort: "property:date:desc"
+filters:
+  all:
+    - field: type
+      op: equals
+      value: Conversation
+    - field: status
+      op: equals
+      value: Needs Review
+

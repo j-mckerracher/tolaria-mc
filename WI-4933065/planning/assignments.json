@@ -1,0 +1,99 @@
+{
+  "story_id": "WI-4933065",
+  "execution_schedule": [
+    {
+      "batch": 1,
+      "uows": [
+        {
+          "uow_id": "UOW-001",
+          "source_task_ids": ["T1", "T2", "T3"],
+          "title": "Implement status-based unreceipt gating with Canceled exception",
+          "assigned_role": "software-engineer",
+          "priority_in_batch": 1,
+          "rationale": "All three tasks modify the same two files (test-pill-common.component.ts and its spec). T1 adds Revised/Partial/Final blocking conditions, T2 fixes the Canceled+Receipted conflict to allow unreceipt, and T3 is build/test verification. Combining into a single UoW eliminates handoff overhead and avoids merge conflicts on tightly-coupled changes to the same computed signal (~5-10 lines production code, ~60-80 lines tests).",
+          "ac_mapping": ["AC1", "AC2", "AC3", "AC4"],
+          "definition_of_done": [
+            "receiptDisabled returns true when test.status is Revised (AC1)",
+            "receiptDisabled returns true when test.status is Partial (AC2)",
+            "receiptDisabled returns true when test.status is Final (AC3)",
+            "Canceled+Receipted test has receiptDisabled === false — toggle is interactive, unreceipt allowed (AC4)",
+            "Canceled tests are NOT blocked by any new status conditions",
+            "Jest unit tests added for each new status condition (Revised, Partial, Final)",
+            "Existing canceled-related test updated to reflect new expected behavior per AC4",
+            "New explicit test: Canceled test that is receipted can be unreceipted (toggle enabled)",
+            "Existing receiptDisabled tests still pass (no regressions)",
+            "receiptDisabled behavior unchanged for non-AC statuses (Unknown, Posted, Receipted, Received)",
+            "nx test orders-ui passes with zero failures",
+            "nx build (affected) completes without errors",
+            "No TypeScript compilation errors in modified files"
+          ],
+          "key_files": [
+            {
+              "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts",
+              "action": "modify",
+              "detail": "Add Revised, Partial, Final conditions to receiptDisabled computed signal (lines 231-240); analyze and adjust canceled+receipted condition (lines 233-235) to comply with AC4"
+            },
+            {
+              "path": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.spec.ts",
+              "action": "modify",
+              "detail": "Add 3 new test cases for Revised/Partial/Final status conditions; update existing canceled+receipted test (line 314) to expect false; add AC4-specific test for Canceled unreceipt"
+            }
+          ],
+          "dependencies": [],
+          "execution_order": 1,
+          "risk_level": "high",
+          "risk_notes": "T2 component modifies EXISTING canceled+receipted behavior — the current condition blocks unreceipt for Canceled tests which conflicts with AC4. Requires careful analysis of whether isCanceled boolean and TestStatus.Canceled are always in sync."
+        }
+      ],
+      "parallel_execution": false,
+      "batch_rationale": "Single batch with one UoW. All three tasks (T1, T2, T3) modify or verify the same two files. The total change is small (~5-10 lines production, ~60-80 lines tests) and the tasks are tightly coupled — T1 adds new blocking conditions to receiptDisabled while T2 adjusts the existing canceled condition in the same signal. Combining avoids merge conflicts and unnecessary handoffs."
+    }
+  ],
+  "critical_path": ["UOW-001"],
+  "risk_ordered_items": [
+    {
+      "uow_id": "UOW-001",
+      "risk_reason": "Contains T2 (high risk) — modifies existing canceled+receipted disable behavior that directly conflicts with AC4. The existing test asserts receiptDisabled === true for Canceled+Receipted tests, but AC4 requires the opposite.",
+      "early_placement": true
+    }
+  ],
+  "estimated_total_batches": 1,
+  "parallelization_opportunities": {},
+  "scheduling_metadata": {
+    "task_to_uow_mapping": {
+      "T1": "UOW-001",
+      "T2": "UOW-001",
+      "T3": "UOW-001"
+    },
+    "ac_coverage": {
+      "AC1": "UOW-001",
+      "AC2": "UOW-001",
+      "AC3": "UOW-001",
+      "AC4": "UOW-001"
+    },
+    "consolidation_rationale": "T1 and T2 modify the same computed signal in the same file — executing them separately would require the second UoW to re-read and re-understand changes made by the first, with merge conflict risk. T3 is pure verification (run tests, check build) which is standard DoD for any implementation UoW. Consolidating all three into UOW-001 produces the simplest, safest schedule."
+  },
+  "metacognitive_context": {
+    "decision_rationale": "Consolidated all 3 tasks into a single UoW because: (1) all tasks modify the same 2 files — parallel execution would cause merge conflicts, (2) T1 and T2 are logically coupled modifications to the same computed signal (receiptDisabled), (3) T3 is verification-only work that naturally becomes DoD items, (4) total change is ~5-10 lines production code + ~60-80 lines tests — trivially small for one session. This is the simplest robust schedule.",
+    "alternatives_discarded": [
+      {
+        "approach": "Two UoWs: UOW-001 (T1+T2 implementation) and UOW-002 (T3 verification)",
+        "reason_rejected": "T3 is standard verification (run tests, check build) that any implementation UoW should do as part of its DoD. Creating a separate UoW adds scheduling overhead with zero benefit — the SE agent must verify its work regardless."
+      },
+      {
+        "approach": "Three UoWs: one per task, sequential execution",
+        "reason_rejected": "Maximum overhead for minimum benefit. T1 and T2 modify the same function in the same file — splitting them forces unnecessary context switching. The second UoW would need to re-read and understand changes from the first, doubling effort for ~5 lines of code."
+      },
+      {
+        "approach": "Two parallel UoWs: UOW-001 (T1) and UOW-002 (T2) in same batch",
+        "reason_rejected": "Unsafe — both tasks modify the exact same computed signal in the same file. Parallel execution would cause merge conflicts. Additionally, T2 depends on T1 (must understand what new conditions were added before fixing the canceled logic)."
+      }
+    ],
+    "knowledge_gaps": [
+      "Whether the existing canceled+receipted disable was intentionally bidirectional (blocking both receipt and unreceipt) or an oversight",
+      "Whether isCanceled boolean and TestStatus.Canceled are always in sync or can diverge",
+      "Whether there are E2E or integration tests beyond unit tests that cover receipt toggling"
+    ],
+    "tool_anomalies": []
+  }
+}

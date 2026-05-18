@@ -1,0 +1,169 @@
+uow_id: 'UOW-001'
+status: 'complete'
+implementation_summary: |
+  Created the TriageWorklistService data service and API endpoint configuration
+  for the Triage Worklist feature.  The service follows the OrdersSearchService
+  pattern exactly — signal-based state, rxResource for reactive data fetching,
+  and a single computed that always includes ALL state (filters + pagination +
+  sort) in every request.
+
+  Three files were created/modified:
+    1. Added TRIAGE_WORKLIST_V1 enum entry to EndpointUrl
+    2. Created TriageWorklistSearchParams interface model
+    3. Created TriageWorklistService with full reactive signal architecture
+    4. Updated barrel exports in orders-data-access index.ts
+
+librarian_queries:
+  - query: 'OrdersSearchService pattern — signal state, rxResource, buildQueryParameters'
+    confidence_received: 'full'
+    answer_summary: |
+      Studied OrdersSearchService directly — uses signal() for each state dimension,
+      computed() to merge all state into OrdersConsumerSearchParams, rxResource from
+      @angular/core/rxjs-interop for auto-refetch, buildQueryParameters from @rls/core
+      for URL construction, linkedSignal for sort reset and first-row offset.
+  - query: 'buildQueryParameters array support for repeated query params'
+    confidence_received: 'full'
+    answer_summary: |
+      buildQueryParameters in libs/shared/core/src/lib/utils/url.ts line 51-52:
+      Array.isArray(value) branch calls params.append(key, item) for each element,
+      producing repeated query params (e.g. ?triageReason=X&triageReason=Y).
+  - query: 'TRIAGE_MAPPINGS structure and types'
+    confidence_received: 'full'
+    answer_summary: |
+      TRIAGE_MAPPINGS is a 71-entry const object mapping display names (keys) to
+      API codes (values). TriageMappingKey = keyof typeof TRIAGE_MAPPINGS,
+      TriageMappingValue = value type. Located in triageReasonTypes.ts.
+  - query: 'Existing triage worklist infrastructure'
+    confidence_received: 'full'
+    answer_summary: |
+      Triage worklist feature exists at libs/pearls/specimen-accessioning/features/
+      triage-worklist-feat/ with table component at ui/triage-worklist-ui/.
+      Table already uses SpecimenModel[] and TRIAGE_WORKLIST_TABLE_HEADERS with
+      multiselect filter for triageReasons using Object.keys(TRIAGE_MAPPINGS).
+      No data service existed prior to this implementation.
+
+library_research:
+  - feature_needed: 'reactive data fetching with signal-based state'
+    libraries_checked:
+      - '@angular/core signals (signal, computed, linkedSignal, untracked)'
+      - '@angular/core/rxjs-interop (rxResource)'
+      - '@rls/core (buildQueryParameters, getFullApiUrl, EndpointUrl, PagedResult)'
+    documentation_consulted: 'Studied OrdersSearchService in-repo as canonical pattern'
+    existing_solution_found: true
+    solution_used: |
+      rxResource from @angular/core/rxjs-interop for reactive data fetching,
+      buildQueryParameters from @rls/core for URL construction with native array support.
+      No custom implementations needed — all existing utilities were sufficient.
+
+files_modified:
+  - path: 'libs/shared/core/src/lib/constants.ts'
+    change_type: 'modified'
+    change_summary: "Added TRIAGE_WORKLIST_V1 = '/v1/triage-worklist' to EndpointUrl enum"
+  - path: 'libs/shared/data-access/orders-data-access/src/lib/models/triageWorklistSearchParamsModel.ts'
+    change_type: 'created'
+    change_summary: |
+      New TriageWorklistSearchParams interface with fields: patientLast, patientFirst,
+      patientMiddle, testId (text filters), triageReason (string[] for API codes),
+      page, pageSize, orderBy. Includes DOD-001-6 decision documentation in JSDoc.
+  - path: 'libs/shared/data-access/orders-data-access/src/lib/services/triage-worklist.service.ts'
+    change_type: 'created'
+    change_summary: |
+      New TriageWorklistService — @Injectable providedIn root, signal-based state for
+      triageReasons (TriageMappingKey[]), textFilters (Record<string,string>), pagination
+      (page, pageSize), sort (McsSortEvent). Uses rxResource for reactive fetching,
+      buildQueryParameters for URL construction. Exposes computed signals: searchResults,
+      isLoading, totalRecords, currentPage, currentPageSize, pageCount, searchError.
+      Includes display-name → API-code translation via TRIAGE_MAPPINGS.
+  - path: 'libs/shared/data-access/orders-data-access/src/index.ts'
+    change_type: 'modified'
+    change_summary: 'Added barrel exports for triageWorklistSearchParamsModel and triage-worklist.service'
+
+definition_of_done_status:
+  'DOD-001-1 — EndpointUrl enum contains TRIAGE_WORKLIST_V1':
+    met: true
+    evidence: "Added TRIAGE_WORKLIST_V1 = '/v1/triage-worklist' to EndpointUrl enum in constants.ts line 20"
+  'DOD-001-2 — TriageWorklistService exists as @Injectable providedIn root with signal-based state':
+    met: true
+    evidence: |
+      triage-worklist.service.ts: @Injectable({ providedIn: 'root' }) class TriageWorklistService
+      Signal state: _triageReasons (TriageMappingKey[]), _textFilters (Record<string,string>),
+      _pageNumber (number), _pageSize (number), _searchInitialized (boolean),
+      _sort (McsSortEvent via linkedSignal), _first (linkedSignal).
+  'DOD-001-3 — Service uses rxResource from @angular/core/rxjs-interop':
+    met: true
+    evidence: |
+      Lines 243-252: triageWorklistResults = rxResource<PagedResult<SpecimenModel>,
+      TriageWorklistSearchParams>({ request: () => ..., loader: ({ request }) => ... })
+      Auto-re-fetches when searchParamsComputedLazy changes.
+  'DOD-001-4 — buildQueryParameters used for URL construction with array support':
+    met: true
+    evidence: |
+      Line 310: const url = buildQueryParameters(this.apiUrl, params);
+      triageReason is string[] in TriageWorklistSearchParams; buildQueryParameters
+      iterates arrays via params.append(key, item), producing ?triageReason=X&triageReason=Y.
+  'DOD-001-5 — Service returns PagedResult<SpecimenModel> and exposes computed signals':
+    met: true
+    evidence: |
+      rxResource typed as PagedResult<SpecimenModel>. Exposed computed signals:
+      searchResults (data array), isLoading (boolean), totalRecords (count),
+      currentPage, currentPageSize, pageCount, searchError.
+  'DOD-001-6 — Filter value decision documented with mapping logic':
+    met: true
+    evidence: |
+      Decision documented in three places:
+      1. TriageWorklistSearchParams JSDoc (model file lines 3-13)
+      2. TriageWorklistService class JSDoc (service lines 38-53)
+      3. searchParamsComputed inline comment (service line 203)
+      Decision: UI sends display-name keys → service translates to API code values
+      via TRIAGE_MAPPINGS[key]. Rationale: back-end expects codes; front-end shows
+      human-readable names; centralising translation in service decouples components.
+  'DOD-001-7 — Service follows OrdersSearchService pattern with all state in every request':
+    met: true
+    evidence: |
+      searchParamsComputed (lines 199-221) is a single computed that reads ALL signals:
+      _textFilters, _triageReasons, pageNumber, pageSize, orderBy. Every HTTP request
+      includes all dimensions. No alternative entry path exists — fetchTriageWorklist
+      is private and only called by the rxResource loader.
+
+commands_executed:
+  - command: 'npx nx lint orders-data-access'
+    result: 'pass'
+    output_summary: 'All files pass linting (0 errors, 0 warnings)'
+  - command: 'npx nx lint core'
+    result: 'pass'
+    output_summary: 'All files pass linting (0 errors, 0 warnings)'
+  - command: 'npx tsc --noEmit --project libs/shared/data-access/orders-data-access/tsconfig.lib.json'
+    result: 'pass'
+    output_summary: 'TypeScript type-checking passed with no errors'
+
+risks_identified:
+  - type: 'tech_debt'
+    description: |
+      The API endpoint path '/v1/triage-worklist' is a placeholder. The actual
+      endpoint path must match the back-end API contract. If the real path differs,
+      only the EndpointUrl enum value needs updating.
+    mitigation: 'Single-line change in constants.ts if path differs'
+    requires_escalation: false
+  - type: 'tech_debt'
+    description: |
+      The API config key 'rlsOrdersConsumerApi' is used (same as OrdersSearchService).
+      If the triage worklist API is served from a different base URL / service, the
+      ApiEndpoints interface and config will need a new key.
+    mitigation: 'Add new ApiEndpoints key + config entry if needed'
+    requires_escalation: false
+
+notes: |
+  Implementation decisions:
+  1. Placed service in orders-data-access library (same as OrdersSearchService) because
+     it uses SpecimenModel, TRIAGE_MAPPINGS, and the same API infrastructure.
+  2. Default page size is 5 (matches TRIAGE_RESULT_PAGE_SIZE constant in specimen-accessioning/common).
+  3. Sort resets when filters change (via linkedSignal dependency on filter signals) —
+     same pattern as OrdersSearchService.
+  4. The TextFilters type uses Record<string,string> keyed by column sortKey for flexibility,
+     matching the TRIAGE_WORKLIST_TABLE_HEADERS column definitions.
+  5. setTriageReasons() accepts TriageMappingKey[] (display-name keys) so the UI layer
+     can pass multiselect values directly without worrying about API encoding.
+
+revision_history:
+  - attempt: 1
+    feedback_addressed: 'Initial implementation — no prior feedback.'

@@ -1,0 +1,164 @@
+change_id: WI-4933065
+qa_status: pass
+overall_assessment: >
+  All four acceptance criteria are correctly implemented and verified by passing unit tests.
+  The receiptDisabled computed signal now blocks unreceipt for Revised, Partial, and Final
+  statuses (AC1-AC3), while allowing Canceled tests to be unreceipted (AC4) by removing the
+  prior canceled+receipted blocking condition. Full test suite passes (47 suites, 1413 tests,
+  0 failures). Build succeeds. Only 2 files changed, both in the target component directory.
+  Code follows existing patterns. No regressions detected.
+
+ac_validation:
+  - ac_id: AC1
+    status: pass
+    evidence: >
+      Test "should return true if test status is Revised (AC1)" at spec line 404 sets
+      status=TestStatus.Revised and asserts receiptDisabled()===true. Test passes.
+      Component code at line 237: this.test()?.status === TestStatus.Revised.
+    issues: []
+
+  - ac_id: AC2
+    status: pass
+    evidence: >
+      Test "should return true if test status is Partial (AC2)" at spec line 423 sets
+      status=TestStatus.Partial and asserts receiptDisabled()===true. Test passes.
+      Component code at line 238: this.test()?.status === TestStatus.Partial.
+    issues: []
+
+  - ac_id: AC3
+    status: pass
+    evidence: >
+      Test "should return true if test status is Final (AC3)" at spec line 442 sets
+      status=TestStatus.Final and asserts receiptDisabled()===true. Test passes.
+      Component code at line 239: this.test()?.status === TestStatus.Final.
+    issues: []
+
+  - ac_id: AC4
+    status: pass
+    evidence: >
+      Two tests confirm AC4:
+      (1) Updated test at spec line 315: "should return false if test is canceled, canceled on
+      date is not null, and test is receipted (AC4 — unreceipt allowed)" — expectation changed
+      from true to false. Passes.
+      (2) New test at spec line 461: "should return false if test is Canceled and receipted —
+      unreceipt is allowed (AC4)" — sets status=TestStatus.Canceled, isReceipted=true,
+      isCanceled=true, canceledOnUtc=new Date(), asserts receiptDisabled()===false. Passes.
+      Component code: the prior (isCanceled && canceledOnUtc !== null && isReceipted()) blocking
+      condition was removed. TestStatus.Canceled is intentionally omitted from blocking conditions.
+    issues: []
+
+test_execution:
+  command: "npx nx test specimen-accessioning-orders-ui --ci"
+  result: pass
+  details: >
+    47 test suites passed (47 total). 1413 tests passed, 6 skipped (pre-existing),
+    0 failures. Execution time: 16s. The test-pill-common.component.spec.ts suite
+    passes including all 4 new tests and the 1 modified test.
+
+build_verification:
+  command: "npx nx build rls-specimen-accessioning"
+  result: pass
+  details: >
+    Successfully ran target build for project rls-specimen-accessioning and 1 dependent task.
+    Application bundle generation complete (9.561s). Only pre-existing budget warnings
+    (bundle size, SCSS component budgets, CommonJS dependencies). No new warnings introduced.
+
+code_review_findings:
+  - finding: >
+      receiptDisabled computed signal correctly implements all 4 ACs. The 3 new OR conditions
+      use this.test()?.status === TestStatus.X pattern matching the existing TestStatus.Received
+      style. Inline comments reference WI number and AC for traceability.
+    severity: info
+    recommendation: "No action needed — code is clean and well-documented."
+
+  - finding: >
+      The removed canceled+receipted condition (isCanceled === true && canceledOnUtc !== null &&
+      isReceipted()) was a bidirectional toggle disable. Its removal enables both receipting AND
+      unreceipting for Canceled tests. AC4 says "CAN be unreceipted" but the implementation also
+      allows re-receipting. This is noted as a design consideration in the impl report.
+    severity: info
+    recommendation: >
+      Acceptable per the AC as written. The existing isPendingCancel() condition still guards
+      during active cancellation flows. If directional gating is ever needed (allow unreceipt
+      but block receipt for Canceled), that would require a separate work item with handler-level
+      logic changes. No action needed now.
+
+  - finding: >
+      Pre-existing test issue (NOT introduced by this change): test at spec line 371
+      "should return true if test is pending cancel" has expectation expect(result).toBe(false).
+      The test title says "true" but asserts "false". This appears to be a pre-existing bug in
+      the test description or the spy setup (isPendingCancel is assigned by reference at
+      construction time, so the post-construction spy may not take effect). Not introduced by
+      this change and does not affect validation.
+    severity: warning
+    recommendation: >
+      Consider filing a separate cleanup task to fix this pre-existing test title/assertion
+      mismatch. It does not affect the correctness of the WI-4933065 changes.
+
+edge_cases_analyzed:
+  - scenario: "Test with undefined/null status"
+    result: >
+      Optional chaining (this.test()?.status) returns undefined. Undefined does not match any
+      TestStatus enum value, so none of the blocking conditions fire. receiptDisabled returns
+      false (assuming other conditions are also false). This is correct — a test without a
+      defined status should not have receipt artificially disabled by the status conditions.
+    risk_level: low
+
+  - scenario: "Test with Unknown or Posted status"
+    result: >
+      Neither Unknown nor Posted match any blocking condition (only Received, Revised, Partial,
+      Final are blocked). Receipt toggle would be enabled. This matches existing behavior — the
+      Received check was a prior change (#4188887) and Unknown/Posted were never blocked.
+    risk_level: low
+
+  - scenario: "isPendingCancel alongside removed canceled condition"
+    result: >
+      isPendingCancel() condition is preserved in receiptDisabled. During active cancellation
+      flow (before cancellation completes), the toggle remains disabled. After cancellation
+      completes (isPendingCancel=false, isCanceled=true), the toggle is now enabled per AC4.
+      The two conditions are complementary and non-conflicting.
+    risk_level: low
+
+  - scenario: "Interaction between isCanceled boolean and TestStatus.Canceled"
+    result: >
+      The isCanceled boolean is no longer referenced in receiptDisabled at all (removed with
+      the old condition). TestStatus.Canceled is intentionally NOT listed in blocking conditions.
+      The AC4 test explicitly sets both isCanceled=true and status=TestStatus.Canceled and
+      confirms receiptDisabled===false. No interaction conflict exists.
+    risk_level: low
+
+  - scenario: "Test with Receipted status (TestStatus.Receipted)"
+    result: >
+      TestStatus.Receipted is NOT in the blocking conditions (only Received is). This is
+      correct and consistent with the prior implementation — Receipted status was never blocked.
+      Only the Received status (a different workflow state) was blocked by #4188887.
+    risk_level: low
+
+regression_check:
+  files_changed: 2
+  unrelated_changes: 0
+  existing_tests_passing: true
+  details: >
+    Only 2 files modified, both in test-pill-common component directory. 85 lines added,
+    7 lines removed. Git diff confirms changes are limited to: (1) receiptDisabled computed
+    signal logic, (2) test file imports, test description update, expectation change, and 4
+    new test cases. All 47 pre-existing test suites pass. No files outside the target
+    component were touched.
+
+recommendations:
+  - >
+    The pre-existing test at spec line 371 ("should return true if test is pending cancel"
+    with expect(false)) should be investigated as a separate cleanup task — the title and
+    assertion may be mismatched.
+  - >
+    If business rules later require that Canceled tests can be UN-receipted but NOT
+    RE-receipted, a separate work item should be filed to add directional gating in the
+    handleReceipted handler rather than the receiptDisabled computed signal.
+
+risks:
+  - >
+    Low risk: The bidirectional nature of the receipt toggle means removing the
+    canceled+receipted block enables both directions (receipt and unreceipt) for Canceled
+    tests. Per AC4 wording this is acceptable, but it's worth stakeholder awareness.
+
+final_recommendation: approve

@@ -1,0 +1,119 @@
+{
+  "evaluation_id": "eval-impl-UOW-002-attempt-1",
+  "artifact_evaluated": "impl_report.yaml",
+  "uow_id": "UOW-002",
+  "attempt_number": 1,
+  "overall_result": "pass",
+  "score": 95,
+
+  "programmatic_gates": {
+    "dotnet_build_passed": true,
+    "dotnet_test_passed": true,
+    "schema_valid": true,
+    "all_dod_items_met": true,
+    "all_gates_passed": true,
+    "gate_details": {
+      "typescript_typecheck": {
+        "design_system": "pass — tsc --noEmit exit 0",
+        "triage_worklist_ui": "pass — tsc --noEmit exit 0",
+        "triage_worklist_feat": "pass — tsc --noEmit exit 0"
+      },
+      "lint": {
+        "design_system": "pass — nx lint exit 0, 0 errors",
+        "triage_worklist_ui": "pass — nx lint exit 0, 0 errors",
+        "triage_worklist_feat": "pass — nx lint exit 0, 0 errors"
+      },
+      "impl_report_schema": "valid — all required sections present: uow_id, status, implementation_summary, librarian_queries, library_research, files_modified, definition_of_done_status, commands_executed, risks_identified, notes, revision_history",
+      "dod_coverage": "all 8 DoD items report met: true with non-empty evidence"
+    }
+  },
+
+  "rubric_results": {
+    "dod_completion": {
+      "result": "pass",
+      "details": "All 8 DoD items verified with concrete code evidence. Each item's claim in impl_report.yaml was cross-referenced against the actual source files and found accurate.",
+      "dod_item_status": {
+        "DOD-002-1": {
+          "met": true,
+          "evidence": "triage-worklist-feat.component.ts line 38: `protected readonly triageWorklistService = inject(TriageWorklistService);`. No x=1 hack, no stub ngOnInit. Component has full service injection, signal bindings (lines 43-51), ngOnInit triggers initial fetch (line 58), and 4 event handlers (lines 72-147)."
+        },
+        "DOD-002-2": {
+          "met": true,
+          "evidence": "Signal aliases in feat component: searchResults (line 43), loading/isLoading (line 44), totalRecords (line 45), first (line 46), rows/currentPageSize (line 47), searchInitialized (line 48), searchError (lines 49-51). Template bindings in feat HTML lines 3-9: [results], [loading], [totalRecords], [first], [rows], [searchInitialized], [searchError]. Table component inputs verified at triage-worklist-table.component.ts lines 46-52."
+        },
+        "DOD-002-3": {
+          "met": true,
+          "evidence": "Full chain verified: PrimeMCSTableComponent.handleLazyLoad (line 213-215) emits lazyLoadFn → triage-worklist-table.component.html (line 48) `(lazyLoadFn)=\"onLazyLoad($event)\"` → triage-worklist-table.component.ts onLazyLoad (line 136-138) forwards to output → feat HTML (line 10) `(lazyLoadFn)=\"onLazyLoad($event)\"` → feat.onLazyLoad (lines 72-87) extracts sortField/sortOrder, compares with current service sort, calls triageWorklistService.setSort() only when sort changed. Guard logic (line 80) prevents double-fetch when both lazyLoadFn and searchResultPage fire on pagination."
+        },
+        "DOD-002-4": {
+          "met": true,
+          "evidence": "Full chain verified: PrimeMCSTableComponent.pageChange (line 180-184) emits searchResultPage → triage-worklist-table.component.html (line 49) `(searchResultPage)=\"onSearchResultPage($event)\"` → triage-worklist-table.component.ts onSearchResultPage (lines 140-142) forwards to output → feat HTML (line 11) `(searchResultPage)=\"onSearchResultPage($event)\"` → feat.onSearchResultPage (lines 96-101) computes 1-based pageNumber via Math.floor(event.first/event.rows)+1, calls setPageSize, setPageNumber, setFirst."
+        },
+        "DOD-002-5": {
+          "met": true,
+          "evidence": "Full multiselect filter pipeline traced through 6 components: (1) PrimeNG p-multiSelect fires (onChange) with MultiSelectChangeEvent — multi-select.component.html line 23. (2) ds-multiselect.onHandleChange emits handleChange output (typed unknown) — multi-select.component.ts lines 91-93. (3) PrimeMCSTableComponent template passes to onDropdownFilterChange(header.sortKey, $event) — primemcs-table.component.html lines 95-97. (4) PrimeMCSTableComponent.onDropdownFilterChange emits filterChange output {field, value} — primemcs-table.component.ts line 160. (5) triage-worklist-table.component.html line 50 `(filterChange)=\"onFilterChange($event)\"` → triage-worklist-table.component.ts line 144-145 forwards to filterChange output. (6) feat HTML line 12 `(filterChange)=\"onFilterChange($event)\"` → feat.onFilterChange (lines 118-129) extracts selectedReasons from event.value.value (TriageMappingKey[]), calls triageWorklistService.setTriageReasons(). Pipeline fully documented in JSDoc on all filterChange outputs and handlers."
+        },
+        "DOD-002-6": {
+          "met": true,
+          "evidence": "Both filter handlers in feat component reset pagination: onFilterChange lines 126-127: `setPageNumber(1)`, `setFirst(0)`. onTextFilterChange lines 144-146: `setPageNumber(1)`, `setFirst(0)`. Additionally, service's _sort linkedSignal (service lines 93-98) resets sort on filter signal changes, providing complete state reset."
+        },
+        "DOD-002-7": {
+          "met": true,
+          "evidence": "All 6 entry paths verified to flow through service's single searchParamsComputed (service lines 199-221) which reads ALL signal dimensions: (1) Initial load: ngOnInit → setSearchInitialized(true) → rxResource request function (line 247-250) emits searchParamsComputedLazy which includes all state. (2) Pagination: onSearchResultPage → setPageSize/setPageNumber/setFirst → searchParamsComputed reads pageNumber() and pageSize(). (3) Sort: onLazyLoad → setSort → searchParamsComputed reads orderBy() which reads sort(). (4) Multiselect filter: onFilterChange → setTriageReasons + page reset → searchParamsComputed reads _triageReasons(). (5) Text filter: onTextFilterChange → setTextFilter + page reset → searchParamsComputed reads _textFilters(). (6) Page-size change: same as (2), routed via onSearchResultPage. There is NO alternative fetch path — fetchTriageWorklist is private (service line 307) and only called by rxResource loader."
+        },
+        "DOD-002-8": {
+          "met": true,
+          "evidence": "feat.onFilterChange line 121-122: extracts full array `changeEvent?.value ?? []` typed as TriageMappingKey[]. Service.setTriageReasons (service line 263-264) accepts TriageMappingKey[]. searchParamsComputed (service lines 204-207) maps ALL keys to API codes via TRIAGE_MAPPINGS[key]. buildQueryParameters (service line 310) natively supports arrays — produces repeated query params (?triageReason=X&triageReason=Y&triageReason=Z)."
+        }
+      }
+    },
+
+    "scope_control": {
+      "result": "pass",
+      "details": "All 5 modified files are within scope. 4 are explicitly listed in tasks.yaml T2 scope ('Key files to modify'). The 5th (PrimeMCSTableComponent) was anticipated in the task description ('Possibly: libs/shared/ui/design-system/.../primemcs-table.component.ts (if filter output needed)'). No formatting changes to untouched code. No unnecessary refactoring. No dependency changes.",
+      "out_of_scope_changes": []
+    },
+
+    "breaking_change_risk": {
+      "result": "none",
+      "details": "The only shared component change is adding a single `filterChange` output (line 135) and a single `this.filterChange.emit()` call (line 160) to PrimeMCSTableComponent. Verified all 9 other consumers of ds-primemcs-table: NONE bind to (filterChange). The output is purely additive — Angular outputs that are not bound by a parent component have zero effect. No existing inputs, methods, templates, or behavior were modified.",
+      "breaking_changes": []
+    },
+
+    "code_quality": {
+      "result": "pass",
+      "details": "Implementation follows established codebase patterns faithfully. Signal aliases pattern matches orders-search-feat reference. Event handler layering (PrimeMCSTable → Table wrapper → Feat → Service) is clean and idiomatic Angular. Text filter subscription uses viewChild + FormControl.valueChanges with 300ms debounce — appropriate for avoiding excessive API calls. Sort change detection guard in onLazyLoad (line 80) correctly prevents double-fetch on pagination events. JSDoc documentation is thorough, documenting the full pipeline at each layer. Separation of concerns is maintained across all 3 architectural layers.",
+      "concerns": [
+        {
+          "severity": "low",
+          "description": "The _first linkedSignal in TriageWorklistService (from UOW-001) computes pageNumber * pageSize which for page 1 gives 5 not 0. The feat component works around this by always calling setFirst() after setPageNumber(). This is a pre-existing tech debt from UOW-001, not introduced by UOW-002, and is consistent with the orders-search-feat reference pattern.",
+          "location": "triage-worklist-feat.component.ts lines 99-100, 126-127, 144-146"
+        },
+        {
+          "severity": "low",
+          "description": "The onFilterChange handler only processes events where field === 'triageReasons', silently ignoring other multiselect fields. This is correct for the current scope (triageReasons is the only multiselect column) but creates implicit coupling with TRIAGE_WORKLIST_TABLE_HEADERS configuration. If additional multiselect columns are added later, this handler would need updating.",
+          "location": "triage-worklist-feat.component.ts line 119"
+        }
+      ]
+    },
+
+    "documentation_first": {
+      "result": "pass",
+      "details": "Library research thoroughly documented with 2 research items. 4 librarian queries logged with full confidence answers. No custom components or utilities created — implementation uses existing Angular outputs, PrimeNG events, and established patterns (OrdersSearchService, orders-search-feat). The filterChange output on PrimeMCSTableComponent was the minimal additive change needed rather than a custom propagation mechanism.",
+      "library_research_present": true,
+      "missed_library_features": []
+    }
+  },
+
+  "issues": [],
+
+  "actionable_fixes_summary": [],
+
+  "escalation_recommendation": {
+    "required": false,
+    "reason": null,
+    "blocking": false
+  },
+
+  "notes": "Strong implementation that follows established patterns faithfully. The full filter propagation pipeline was traced end-to-end through 6 component layers (PrimeNG p-multiSelect → ds-multiselect → PrimeMCSTableComponent → TriageWorklistTableComponent → TriageWorklistFeatComponent → TriageWorklistService) and confirmed correct at each stage. The shared component modification (PrimeMCSTableComponent) was verified non-breaking against all 9 other consumers in the monorepo — none bind to the new filterChange output. All 6 entry paths (initial load, pagination, sort, multiselect filter, text filter, page-size change) flow through the single searchParamsComputed in the service, guaranteeing no entry path can produce a partial request. Implementation decisions (sort change detection guard, debounced text filters, signal aliases pattern) are well-reasoned and documented. Two low-severity observations noted in code_quality concerns — both are pre-existing patterns (tech debt from UOW-001 and implicit field-name coupling), not defects introduced by this UoW."
+}

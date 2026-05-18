@@ -1,0 +1,98 @@
+=== Test Results for U01 ===
+
+=== Test 1: Dry run shows output without creating file ===
+=== DRY RUN MODE ===
+
+Would create file: /Users/mckerracher.joshua/Documents/sbx-rls-iac-josh/Work/Orchestrated-agent-work/CHG-20260126-person-id-hyperlink-tooltips/progress/CHG-20260126-test-progress.md
+
+=== FILE CONTENT ===
+---
+tags: [progress, incremental]
+change_id: "CHG-20260126-test"
+workstream_id: "CHG-20260126-test"
+is_hotfix: false
+created: "2026-01-26"
+updated: "2026-01-26"
+log_root: "/Users/mckerracher.joshua/Documents/sbx-rls-iac-josh/Work/Orchestrated-agent-work/CHG-20260126-person-id-hyperlink-tooltips"
+planning_folder: "/Users/mckerracher.joshua/Documents/sbx-rls-iac-josh/Work/Orchestrated-agent-work/CHG-20260126-person-id-hyperlink-tooltips/planning/"
+links:
+  intent: "[[planning/00-change-intent]]"
+  triage: "[[planning/01-triage]]"
+  impact: "[[planning/02-impact-analysis]]"
+  micro_plan: "[[planning/03-incremental-micro-plan]]"
+  decomposition: "[[planning/04-work-decomposer-output]]"
+status: "pending"
+completion:
+  total_uows: 0
+  done_uows: 0
+  percent: 0
+---
+
+# Progress — CHG-20260126-test
+
+## Summary
+
+Progress tracking for CHG-20260126-test
+
+## Units of Work
+
+_(Units of work will be added by the work decomposer)_
+
+## Blockers
+
+_(none)_
+
+## Status History (Workstream-Level)
+
+- 2026-01-26T21:08:28Z — Progress file created
+
+=== END DRY RUN ===
+Exit code: 0
+
+=== Test 2: Idempotent - skip when file already exists ===
+Progress file already exists: /Users/mckerracher.joshua/Documents/sbx-rls-iac-josh/Work/Orchestrated-agent-work/CHG-20260126-person-id-hyperlink-tooltips/progress/CHG-20260126-person-id-hyperlink-tooltips-progress.md
+Skipping initialization (idempotent behavior)
+Exit code: 4
+
+=== Test 3: Invalid change ID format ===
+Error: Invalid change ID format: W1
+Expected format: CHG-YYYYMMDD-<slug> (e.g., CHG-20260126-my-feature)
+  - Must start with 'CHG-'
+  - Followed by 8-digit date (YYYYMMDD)
+  - Followed by lowercase slug with dashes
+Exit code: 2
+
+=== Test 4: Missing log root directory ===
+Error: Log root directory does not exist: /nonexistent
+Exit code: 3
+
+=== Test 5: Missing required arguments ===
+Error: Missing required argument: --change-id
+
+Usage: init-change.sh --change-id <CHANGE_ID> --log-root <LOG_ROOT> [OPTIONS]
+
+Initialize a progress file for a CHG workstream.
+
+Required Arguments:
+  --change-id     CHG-YYYYMMDD-<slug> format (e.g., CHG-20260126-my-feature)
+  --log-root      Absolute path to change log folder
+
+Optional Arguments:
+  --is-hotfix     Flag indicating this is a hotfix change
+  --title         Human-readable title for the change summary
+  --dry-run       Show what would be created without writing files
+
+Exit Codes:
+  0 - Success
+  1 - Missing required argument
+  2 - Invalid change ID format
+  3 - Log root directory doesn't exist
+  4 - Progress file already exists
+
+Example:
+  ./init-change.sh \
+    --change-id "CHG-20260126-person-id-hyperlink-tooltips" \
+    --log-root "/path/to/change/folder"
+Exit code: 1
+
+=== All tests passed ===

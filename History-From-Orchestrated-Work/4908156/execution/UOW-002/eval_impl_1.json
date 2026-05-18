@@ -1,0 +1,132 @@
+{
+  "evaluation_id": "eval-impl-uow002-attempt1-20250630",
+  "artifact_evaluated": "impl_report.yaml",
+  "uow_id": "UOW-002",
+  "attempt_number": 1,
+  "overall_result": "pass",
+  "score": 93,
+  "rubric_results": {
+    "dod_completion": {
+      "result": "pass",
+      "details": "All 9 Definition of Done items are met with verifiable evidence from the code diff and test output.",
+      "dod_item_status": {
+        "1. TriageHeaderComponent uses OnPush change detection and inject() for dependencies": {
+          "met": true,
+          "evidence": "component.ts line 22: changeDetection: ChangeDetectionStrategy.OnPush. Lines 25-26: inject(TriageFilterService) and inject(DestroyRef). Spec includes OnPush assertion test."
+        },
+        "2. TRIAGE_MAPPINGS transformed to {label, value}[] options on the component": {
+          "met": true,
+          "evidence": "component.ts lines 28-33: Object.entries(TRIAGE_MAPPINGS).map(([key, value]) => ({ label: key, value })). Spec test 'should include all TRIAGE_MAPPINGS as multiselect options' validates the full mapping."
+        },
+        "3. FormControl<string[]> declared and initialized from filterService.selectedTriageReasons() in ngOnInit": {
+          "met": true,
+          "evidence": "component.ts lines 34-36: FormControl<string[]>([], { nonNullable: true }). Line 39 in ngOnInit: this.triageReasonControl.setValue(this.filterService.selectedTriageReasons()). Spec test 'should initialize form control from TriageFilterService on ngOnInit' validates init from signal."
+        },
+        "4. ds-multiselect rendered in template with required bindings": {
+          "met": true,
+          "evidence": "component.html lines 17-26: <ds-multiselect> with [filter]=\"true\", [filterPlaceHolder]=\"'Search triage reasons...'\", [showToggleAll]=\"true\", [inputFormControl]=\"triageReasonControl\", name=\"triage-reason-filter\", [options]=\"triageReasonOptions\". All required bindings present."
+        },
+        "5. MultiSelectComponent and ReactiveFormsModule added to component imports": {
+          "met": true,
+          "evidence": "component.ts line 19: imports: [CommonModule, CardModule, ReactiveFormsModule, MultiSelectComponent]. Both added alongside existing CommonModule."
+        },
+        "6. FormControl -> Signal bridge wired via valueChanges + takeUntilDestroyed -> filterService.setTriageReasons()": {
+          "met": true,
+          "evidence": "component.ts lines 41-45: this.triageReasonControl.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((value) => { this.filterService.setTriageReasons(value || []); }). Spec test 'should call setTriageReasons when form control value changes' validates the bridge."
+        },
+        "7. triage-filter.service.spec.ts: all 8 test scenarios covered": {
+          "met": true,
+          "evidence": "service.spec.ts contains 8 distinct tests: (1) initial empty state, (2) setTriageReasons + sessionStorage persistence, (3) clearFilters + storage removal, (4) constructor restore from sessionStorage, (5) hasActiveFilters computed, (6) filterCount computed, (7) invalid JSON handling, (8) non-array JSON handling. All 8 pass."
+        },
+        "8. triage-header.component.spec.ts: all 6 test scenarios covered": {
+          "met": true,
+          "evidence": "component.spec.ts contains 6 distinct tests: (1) ds-multiselect rendered, (2) all TRIAGE_MAPPINGS as options, (3) filter=true bound, (4) FormControl init from service, (5) valueChanges → setTriageReasons, (6) OnPush verified. All 6 pass."
+        },
+        "9. All new Jest tests pass": {
+          "met": true,
+          "evidence": "nx test specimen-accessioning-triage-worklist-ui: 6/6 passed. nx test specimen-accessioning-triage-worklist-feat: 9/9 passed (8 new service tests + 1 existing component test). Both suites exit 0."
+        }
+      }
+    },
+    "scope_control": {
+      "result": "warn",
+      "details": "4 of 4 UoW-listed files modified correctly. One additional file (test-harness.ts) was modified outside the UoW's files_to_create_or_modify list, and the Card→CardModule import rename was a gratuitous change. Both are minor and justified.",
+      "out_of_scope_changes": [
+        {
+          "file": "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.test-harness.ts",
+          "change": "Added triageReasonFilter() selector and shouldDisplayTriageReasonFilter() assertion to Cypress harness (3 lines). Supports e2e testing of the new filter element.",
+          "severity": "minor"
+        },
+        {
+          "file": "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.ts",
+          "change": "Changed import from 'Card' (standalone PrimeNG component) to 'CardModule' (NgModule wrapper). Both work for <p-card>, but standalone Card is the modern PrimeNG pattern. This is a gratuitous rename in an already-modified file.",
+          "severity": "minor"
+        }
+      ]
+    },
+    "breaking_change_risk": {
+      "result": "none",
+      "details": "All changes are additive. The TriageHeaderComponent gains new functionality but its selector and existing template structure remain unchanged. No existing public APIs are modified. The Card→CardModule swap is functionally equivalent.",
+      "breaking_changes": []
+    },
+    "code_quality": {
+      "result": "pass",
+      "details": "Clean Angular 19 patterns throughout. Proper use of inject(), DestroyRef, takeUntilDestroyed for subscription management, nonNullable FormControl, and signal-based service mocking in tests. Tests use TestBed with proper fixture lifecycle.",
+      "concerns": [
+        "OnPush test accesses __annotations__ which is JIT-only metadata. Works in Jest but is fragile under AOT. Consider using reflectComponentType() from @angular/core as a more robust alternative. This is a low-severity observation, not a blocker.",
+        "Card→CardModule rename diverges from PrimeNG standalone component convention. Consider reverting to 'Card' import to stay consistent with modern PrimeNG patterns."
+      ]
+    },
+    "documentation_first": {
+      "result": "pass",
+      "details": "Library research is well-documented with 6 librarian queries covering ds-multiselect API, TRIAGE_MAPPINGS structure, filter service patterns, and test harness usage. Existing ds-multiselect component was correctly identified and used instead of building a custom multiselect UI.",
+      "library_research_present": true,
+      "missed_library_features": []
+    }
+  },
+  "programmatic_gates": {
+    "dotnet_build_passed": true,
+    "dotnet_test_passed": true,
+    "schema_valid": true,
+    "all_dod_items_met": true,
+    "all_gates_passed": true,
+    "notes": "Project is Angular/TypeScript, not .NET. Build/test gates executed via 'nx test' (Jest). Both specimen-accessioning-triage-worklist-ui (6/6 tests) and specimen-accessioning-triage-worklist-feat (9/9 tests) pass cleanly."
+  },
+  "issues": [
+    {
+      "issue_id": "ISS-001",
+      "severity": "low",
+      "category": "scope",
+      "description": "Test harness file modified but not listed in UoW files_to_create_or_modify. The change is a small, logical extension (3 lines) that supports Cypress testing of the new filter element.",
+      "location": "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.test-harness.ts",
+      "actionable_fix": "No fix required. The change is justified and minimal. For future UoWs, include harness files in files_to_create_or_modify when adding new testable UI elements."
+    },
+    {
+      "issue_id": "ISS-002",
+      "severity": "low",
+      "category": "quality",
+      "description": "OnPush change detection test uses __annotations__ property which is only available under JIT compilation. This pattern works in Jest but could break if the test setup changes to AOT.",
+      "location": "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.spec.ts:83-85",
+      "actionable_fix": "Consider replacing __annotations__-based access with reflectComponentType(TriageHeaderComponent)?.changeDetection for a more robust check. Not blocking."
+    },
+    {
+      "issue_id": "ISS-003",
+      "severity": "low",
+      "category": "quality",
+      "description": "Card import renamed from standalone 'Card' to NgModule 'CardModule'. PrimeNG v17+ recommends standalone component imports. This is a gratuitous change that diverges from the modern convention.",
+      "location": "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.ts:11,19",
+      "actionable_fix": "Consider reverting to: import { Card } from 'primeng/card' and imports: [..., Card, ...] to stay aligned with PrimeNG standalone patterns. Not blocking."
+    }
+  ],
+  "actionable_fixes_summary": [
+    "ISS-001: No action needed — harness update is justified. Future UoWs should list harness files in scope.",
+    "ISS-002 (optional): Replace __annotations__-based OnPush test with reflectComponentType() for AOT-safe metadata access.",
+    "ISS-003 (optional): Revert CardModule → Card standalone import to follow modern PrimeNG conventions."
+  ],
+  "escalation_recommendation": {
+    "required": false,
+    "reason": null,
+    "blocking": false
+  },
+  "notes": "Solid implementation that meets all 9 Definition of Done items. The engineer correctly used existing ds-multiselect from the design system library, wired the FormControl→Signal bridge with proper lifecycle management via takeUntilDestroyed, and delivered comprehensive unit tests (8 service + 6 component) covering all required scenarios. All tests pass. Three low-severity observations noted for future improvement but none are blocking. PASS."
+}

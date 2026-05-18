@@ -1,0 +1,79 @@
+uow_id: "UOW-002"
+status: "complete"
+implementation_summary: "Implemented triage reason ds-multiselect in TriageHeaderComponent with OnPush + inject() dependencies, added FormControl-to-signal synchronization with TriageFilterService, created comprehensive triage-filter service unit tests, expanded triage-header component unit tests, and updated the triage-header Cypress test harness for the new filter control."
+library_research:
+  feature_needed: "Triage reason multi-select filter UI with search/toggle-all and reactive form binding"
+  libraries_checked:
+    - "@rls/shared/ui/design-system MultiSelectComponent (ds-multiselect)"
+    - "Angular Reactive Forms"
+    - "Angular rxjs-interop takeUntilDestroyed"
+    - "PrimeNG CardModule"
+  documentation_consulted: "Repository-local component/test patterns and librarian-provided knowledge (including ds-multiselect usage and TRIAGE_MAPPINGS export path)."
+  existing_solution_found: true
+  solution_used: "Used existing ds-multiselect component and ReactiveFormsModule with FormControl<string[]> and valueChanges bridge to TriageFilterService."
+librarian_queries:
+  - query: "Existing Angular standalone test patterns, TRIAGE_MAPPINGS import path, and triage-header harness style for UOW-002"
+    confidence_received: "full"
+    answer_summary: "Confirmed TRIAGE_MAPPINGS import via @rls/shared/data-access/orders-data-access, TestBed pattern for component+template assertions, and existing Cypress triage-header test harness location/style."
+librarian_exploration_summaries:
+  - query: "Where is TRIAGE_MAPPINGS exported and how should triage-header harness be handled?"
+    summary_received: "TRIAGE_MAPPINGS exported from orders-data-access barrel; triage-header Cypress harness exists and was updated for triage-reason-filter presence assertion."
+files_modified:
+  - path: "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.ts"
+    change_type: "modified"
+    change_summary: "Added inject()-based service dependencies, OnInit setup, TRIAGE_MAPPINGS to options transform, FormControl<string[]> initialization, and valueChanges->setTriageReasons bridge with takeUntilDestroyed."
+  - path: "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.html"
+    change_type: "modified"
+    change_summary: "Rendered ds-multiselect with required bindings: filter, filter placeholder, showToggleAll, options, inputFormControl, and triage-reason-filter identifiers."
+  - path: "libs/pearls/specimen-accessioning/features/triage-worklist-feat/src/lib/services/triage-filter.service.spec.ts"
+    change_type: "created"
+    change_summary: "Added service tests for initial state, persistence, clear behavior, constructor restore, active/filter count computed values, invalid JSON handling, and non-array JSON handling."
+  - path: "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.spec.ts"
+    change_type: "modified"
+    change_summary: "Replaced minimal test with TestBed-based tests covering multiselect render, option mapping completeness, filter=true binding, FormControl init from service signal, valueChanges calling setTriageReasons, and OnPush metadata verification."
+  - path: "libs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/triage-header.component.test-harness.ts"
+    change_type: "modified"
+    change_summary: "Extended existing Cypress harness with triage reason filter existence assertion."
+definition_of_done_status:
+  "1. TriageHeaderComponent uses OnPush change detection and inject() for dependencies":
+    met: true
+    evidence: "Component uses changeDetection: ChangeDetectionStrategy.OnPush and inject(TriageFilterService)/inject(DestroyRef); spec includes OnPush assertion."
+  "2. TRIAGE_MAPPINGS transformed to {label, value}[] options on the component":
+    met: true
+    evidence: "triageReasonOptions computed via Object.entries(TRIAGE_MAPPINGS).map(([key, value]) => ({label: key, value})); validated in triage-header.component.spec.ts."
+  "3. FormControl<string[]> declared and initialized from filterService.selectedTriageReasons() in ngOnInit":
+    met: true
+    evidence: "triageReasonControl declared as FormControl<string[]> (nonNullable) and setValue called from selectedTriageReasons() in ngOnInit; verified by unit test."
+  "4. ds-multiselect rendered in template with required bindings":
+    met: true
+    evidence: "Template includes ds-multiselect with [filter]=true, [filterPlaceHolder]='Search triage reasons...', [showToggleAll]=true, [inputFormControl], name='triage-reason-filter'."
+  "5. MultiSelectComponent and ReactiveFormsModule added to component imports":
+    met: true
+    evidence: "Component decorator imports now include ReactiveFormsModule and MultiSelectComponent."
+  "6. FormControl -> Signal bridge wired via valueChanges + takeUntilDestroyed -> filterService.setTriageReasons()":
+    met: true
+    evidence: "ngOnInit subscribes to triageReasonControl.valueChanges.pipe(takeUntilDestroyed(destroyRef)) and calls setTriageReasons(value || [])."
+  "7. triage-filter.service.spec.ts covers all required scenarios":
+    met: true
+    evidence: "8 unit tests implemented for initial state, persistence, clear, constructor restore, hasActiveFilters, filterCount, invalid JSON, and non-array JSON."
+  "8. triage-header.component.spec.ts covers all required scenarios":
+    met: true
+    evidence: "6 unit tests implemented for ds-multiselect render, all TRIAGE_MAPPINGS options, filter=true binding, FormControl initialization from service, valueChanges->setTriageReasons, and OnPush verification."
+  "9. All new Jest tests pass":
+    met: true
+    evidence: "npx nx test specimen-accessioning-triage-worklist-ui and npx nx test specimen-accessioning-triage-worklist-feat both passed (UI: 6/6 tests, Feat: 9/9 tests including new service spec)."
+commands_executed:
+  - command: "npx nx show projects | grep triage-worklist"
+    result: "pass"
+    output_summary: "Resolved target projects: specimen-accessioning-triage-worklist-ui and specimen-accessioning-triage-worklist-feat."
+  - command: "npx nx test specimen-accessioning-triage-worklist-ui"
+    result: "pass"
+    output_summary: "triage-header.component.spec.ts passed with 6/6 tests."
+  - command: "npx nx test specimen-accessioning-triage-worklist-feat"
+    result: "pass"
+    output_summary: "triage-filter.service.spec.ts and triage-worklist-feat.component.spec.ts passed; 9/9 tests total."
+risks_identified: []
+notes: "Used existing design-system ds-multiselect instead of custom UI implementation. Kept scope focused to requested files plus the existing triage-header test harness update requested in UoW context."
+revision_history:
+  - attempt: 1
+    feedback_addressed: "Initial implementation for UOW-002; no evaluator revision feedback provided in this run."

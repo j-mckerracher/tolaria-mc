@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-03-05",
+  "entries": [
+    {
+      "lesson_id": "LSN-4727830-03-NEW-PATHWAY-GATE",
+      "target_agents": ["03-task-assigner"],
+      "workflow_stages": ["assignment", "planning"],
+      "trigger_context": ["guard tweak", "new output type", "scope broadening"],
+      "prevention_rule": "Add a decision gate: if existing method semantics do not exactly match AC behavior, assign a new-pathway UOW instead of only a guard tweak.",
+      "source": "agent-context/lessons.md"
+    },
+    {
+      "lesson_id": "LSN-20260305-03-ROUTE-OWNERSHIP",
+      "target_agents": ["03-task-assigner"],
+      "workflow_stages": ["assignment"],
+      "trigger_context": ["shared route registration file", "startup/readiness/liveness UOW split", "concurrent writes"],
+      "prevention_rule": "Create a single owner UOW for shared route registration file edits before endpoint-specific handler UOWs; handler UOWs should avoid concurrent writes to shared registration files.",
+      "source": "agent-context/lessons.md"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+
+> nx run design-system:lint  [existing outputs match the cache, left as is]
+
+
+Linting "design-system"...
+
+✔ All files pass linting
+
+
+
+
+ NX   Successfully ran target lint for project design-system
+
+Nx read the output from the cache instead of running the command for 1 out of 1 tasks.
+

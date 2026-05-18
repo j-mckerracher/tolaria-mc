@@ -1,0 +1,25 @@
+{
+  "questions": [
+    {
+      "id": "Q-001",
+      "question": "What format is the person identifier stored in for canceledBy, receiptedBy, and actor fields?",
+      "context": "Test data shows values like 'john.doe@mayo.edu', 'Billy Bob', 'Smith, Jane'. The QuarterlyUrlService expects a personId that gets appended to the URL. Need to confirm if these field values are suitable for the quarterly URL or if extraction/transformation is needed.",
+      "status": "answered",
+      "answer": "The fields store LAN IDs (e.g., john.doe@mayo.edu) which should work directly with the quarterly URL service."
+    },
+    {
+      "id": "Q-002",
+      "question": "Should the tooltip show both a display name AND the person ID link, or just the linked person ID?",
+      "context": "Currently, the cancel tooltip shows 'Canceled by: {actor} on {date}'. The actor might be a display name. Do we want to show the display name with the person ID as a separate link, or convert the existing text into a link?",
+      "status": "open",
+      "answer": null
+    },
+    {
+      "id": "Q-003",
+      "question": "Are the locators for testPillCancelledByTooltip* supposed to exist already?",
+      "context": "The test-harness file imports these locators from @rls/specimen-accessioning/common/testing but they don't appear to be defined in any locator file. This may indicate incomplete prior work.",
+      "status": "answered",
+      "answer": "No, they need to be created as part of TASK-001. The test-harness was created in anticipation of the feature implementation."
+    }
+  ]
+}

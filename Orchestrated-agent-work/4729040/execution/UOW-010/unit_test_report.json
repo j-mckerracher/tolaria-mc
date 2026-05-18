@@ -1,0 +1,69 @@
+{
+  "uow_id": "UOW-010",
+  "title": "Write Cancel Tooltip Tests",
+  "status": "completed",
+  "tests_added": {
+    "file": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.cy.ts",
+    "describe_block": "cancel tooltip person ID link",
+    "tests": [
+      {
+        "name": "should display interactive tooltip on canceled test hover",
+        "description": "Verifies that the interactive tooltip appears when hovering over the cancel icon on a canceled test",
+        "requirement": "Test verifies cancel tooltip stays open on hover"
+      },
+      {
+        "name": "should keep tooltip open when mouse moves to tooltip content",
+        "description": "Verifies the tooltip remains visible when the user moves their mouse from the trigger to the tooltip content area",
+        "requirement": "Test verifies cancel tooltip stays open on hover"
+      },
+      {
+        "name": "should display canceledBy as clickable quarterly link",
+        "description": "Verifies that the canceledBy person ID is rendered as a clickable link with the correct quarterly URL pattern",
+        "requirement": "Test verifies canceledBy displays as clickable link; Test verifies link href contains quarterly URL"
+      },
+      {
+        "name": "should include date and reason in tooltip content",
+        "description": "Verifies the tooltip content includes 'Canceled by:', the person ID, 'on', and the reason for cancellation",
+        "requirement": "Test verifies tooltip content includes date and reason"
+      },
+      {
+        "name": "should display canceledBy person ID as link text",
+        "description": "Verifies the person ID is displayed as the link text within the PersonIdLinkComponent",
+        "requirement": "Test verifies canceledBy displays as clickable link"
+      },
+      {
+        "name": "should open quarterly link in new tab",
+        "description": "Verifies the link has target='_blank' and rel='noopener noreferrer' attributes for secure new tab opening",
+        "requirement": "Test verifies link href contains quarterly URL"
+      }
+    ]
+  },
+  "selectors_used": [
+    "cancel-tooltip",
+    "interactive-tooltip-trigger",
+    "interactive-tooltip-content",
+    "cancel-person-id-link",
+    "person-id-link"
+  ],
+  "test_setup": {
+    "description": "Tests use a canceled test with canceledBy='m123456', canceledReason='DUPLICATE TEST REQUESTED', and canceledOnUtc set",
+    "mock_data": {
+      "canceledBy": "m123456",
+      "canceledReason": "DUPLICATE TEST REQUESTED",
+      "isCanceled": true,
+      "canceledOnUtc": "2025-02-03T03:03:03"
+    }
+  },
+  "definition_of_done": {
+    "tooltip_stays_open_on_hover": true,
+    "canceledBy_displays_as_clickable_link": true,
+    "link_href_contains_quarterly_url": true,
+    "tooltip_content_includes_date_and_reason": true
+  },
+  "notes": [
+    "Tests are added to the existing test-pill.component.cy.ts file",
+    "Tests follow the existing pattern and style used in the file",
+    "Uses the InteractiveTooltipComponent and PersonIdLinkComponent which are already imported in the component",
+    "The data-test-id selectors used are already defined in the component HTML template"
+  ]
+}

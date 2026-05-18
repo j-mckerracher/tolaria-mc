@@ -1,0 +1,48 @@
+{
+  "change_id": "4729040",
+  "code_repo": "https://dev.azure.com/mclm/Mayo%20Collaborative%20Services/_git/mcs-products-mono-ui",
+  "local_repo_path": "/Users/mckerracher.joshua/Code/mcs-products-mono-ui",
+  "created_at": "2026-01-28T05:46:19Z",
+  "model_assignments": {
+    "task_generator": "claude-opus-4.5",
+    "task_plan_evaluator": "claude-opus-4.5",
+    "uow_decomposer": "claude-opus-4.5",
+    "uow_plan_evaluator": "claude-opus-4.5",
+    "assignment": "claude-opus-4.5",
+    "assignment_evaluator": "claude-opus-4.5",
+    "software_engineer": "claude-opus-4.5",
+    "implementation_evaluator": "claude-opus-4.5",
+    "unit_test_writer": "claude-opus-4.5",
+    "unit_test_evaluator": "claude-opus-4.5",
+    "integration_test_writer": "claude-opus-4.5",
+    "integration_test_evaluator": "claude-opus-4.5",
+    "qa": "claude-opus-4.5",
+    "qa_evaluator": "claude-opus-4.5",
+    "reference_librarian": "gpt-5.2-high-reasoning"
+  },
+  "iteration_limits": {
+    "task_plan": 3,
+    "uow_plan": 3,
+    "assignment": 2,
+    "implementation": 3,
+    "unit_testing": 3,
+    "integration_testing": 3,
+    "qa": 2
+  },
+  "options": {
+    "parallel_uows": false,
+    "auto_escalate": true,
+    "run_full_test_suite": true,
+    "preserve_attempt_artifacts": true
+  },
+  "resume": {
+    "enabled": false,
+    "resume_at": "POST_QA_REVIEW",
+    "feedback_file": "feedback/feedback.json"
+  },
+  "run_metadata": {
+    "status": "intake_complete",
+    "current_stage": "intake",
+    "started_at": "2026-01-28T17:49:12Z"
+  }
+}

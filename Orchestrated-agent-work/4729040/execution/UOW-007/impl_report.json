@@ -1,0 +1,30 @@
+{
+  "uow_id": "UOW-007",
+  "title": "Update Receipted Tooltip with Person ID Link",
+  "status": "COMPLETED",
+  "changes": [
+    {
+      "file": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts",
+      "action": "modified",
+      "description": "Added imports for InteractiveTooltipComponent and PersonIdLinkComponent from @mcs/shared/ui/components. Added both to the @Component imports array. Added computed signals receiptedBy() and receiptedAtFormatted() for interactive tooltip content."
+    },
+    {
+      "file": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html",
+      "action": "modified",
+      "description": "Replaced pTooltip directive with mcs-interactive-tooltip component. Added mcs-person-id-link for the receiptedBy field. Tooltip format: '{personIdLink} on {formatted date}'. Added data-test-id attributes for testing: receipted-tooltip, receipted-tooltip-content, receipted-person-id-link."
+    }
+  ],
+  "verification": {
+    "typescript_check": "PENDING_MANUAL_VERIFICATION",
+    "notes": "Bash environment unavailable for build verification. Manual verification required: run 'npx nx build orders-ui --skip-nx-cache' to confirm compilation."
+  },
+  "definition_of_done": {
+    "interactive_tooltip_imported": true,
+    "person_id_link_imported": true,
+    "pTooltip_replaced_with_interactive_tooltip": true,
+    "receipted_by_displays_as_person_id_link": true,
+    "tooltip_format_person_id_link_on_date": true,
+    "data_test_id_attributes_present": true,
+    "component_compiles_without_errors": "pending_manual_verification"
+  }
+}

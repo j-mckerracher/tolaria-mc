@@ -1,0 +1,219 @@
+evaluation_id: "eval-impl-UOW001-attempt1"
+artifact_evaluated: "impl_report.yaml"
+uow_id: "UOW-001"
+attempt_number: 1
+timestamp: "2025-07-16"
+
+# ───────────────────────────────────────────────
+#  VERDICT
+# ───────────────────────────────────────────────
+verdict: PASS
+score: 10
+
+rationale: |
+  Implementation is clean, minimal, and fully addresses all four Acceptance Criteria.
+  Production change is a focused 8-line modification to a single computed signal.
+  Test suite is comprehensive with 4 new tests covering every AC plus an updated
+  existing test. All 1413 tests pass, build succeeds, no scope creep.
+
+# ───────────────────────────────────────────────
+#  PROGRAMMATIC GATES
+# ───────────────────────────────────────────────
+programmatic_gates:
+  nx_build_passed: true
+  nx_build_evidence: "npx nx build rls-specimen-accessioning — exited 0, output to dist/apps/rls-specimen-accessioning"
+  nx_test_passed: true
+  nx_test_evidence: "47 suites, 1413 passed, 6 skipped (pre-existing), 0 failures"
+  nx_test_targeted_passed: true
+  nx_test_targeted_evidence: "1 suite, 82 passed, 1 skipped (pre-existing), 0 failures"
+  typescript_compilation: true
+  schema_valid: true
+  all_dod_items_claimed_met: true
+  all_gates_passed: true
+
+# ───────────────────────────────────────────────
+#  ACCEPTANCE CRITERIA ASSESSMENT
+# ───────────────────────────────────────────────
+acceptance_criteria:
+  AC1_revised_cannot_unreceipt:
+    met: true
+    evidence: |
+      Production: line 237 adds `this.test()?.status === TestStatus.Revised` to receiptDisabled.
+      Test: line 404 "should return true if test status is Revised (AC1)" — sets status to
+      TestStatus.Revised, asserts receiptDisabled() === true. Test passes.
+
+  AC2_partial_cannot_unreceipt:
+    met: true
+    evidence: |
+      Production: line 238 adds `this.test()?.status === TestStatus.Partial` to receiptDisabled.
+      Test: line 423 "should return true if test status is Partial (AC2)" — sets status to
+      TestStatus.Partial, asserts receiptDisabled() === true. Test passes.
+
+  AC3_final_cannot_unreceipt:
+    met: true
+    evidence: |
+      Production: line 239 adds `this.test()?.status === TestStatus.Final` to receiptDisabled.
+      Test: line 442 "should return true if test status is Final (AC3)" — sets status to
+      TestStatus.Final, asserts receiptDisabled() === true. Test passes.
+
+  AC4_canceled_can_unreceipt:
+    met: true
+    evidence: |
+      Production: removed the old `(isCanceled === true && canceledOnUtc !== null && isReceipted())`
+      blocking condition. TestStatus.Canceled is intentionally NOT in the new blocking list.
+      Tests:
+        - Line 315: existing test updated, expectation changed from true→false, confirms
+          Canceled+Receipted has receiptDisabled === false.
+        - Line 461: new explicit AC4 test sets status=TestStatus.Canceled + isReceipted=true,
+          asserts receiptDisabled() === false. Both pass.
+
+# ───────────────────────────────────────────────
+#  DEFINITION OF DONE — PER-ITEM ASSESSMENT
+# ───────────────────────────────────────────────
+definition_of_done:
+  1_revised_returns_true:
+    met: true
+    evidence: "Line 237: TestStatus.Revised condition added; test at spec:404 passes"
+
+  2_partial_returns_true:
+    met: true
+    evidence: "Line 238: TestStatus.Partial condition added; test at spec:423 passes"
+
+  3_final_returns_true:
+    met: true
+    evidence: "Line 239: TestStatus.Final condition added; test at spec:442 passes"
+
+  4_canceled_receipted_false:
+    met: true
+    evidence: "Old blocking condition removed; test at spec:461 asserts false; passes"
+
+  5_canceled_not_blocked:
+    met: true
+    evidence: "TestStatus.Canceled absent from blocking list; AC4 test confirms false"
+
+  6_jest_tests_for_new_statuses:
+    met: true
+    evidence: "3 new tests added — Revised (spec:404), Partial (spec:423), Final (spec:442)"
+
+  7_existing_canceled_test_updated:
+    met: true
+    evidence: "spec:315 description updated, expectation changed from toBe(true) to toBe(false)"
+
+  8_explicit_canceled_receipted_test:
+    met: true
+    evidence: "spec:461 new test with status=Canceled, isReceipted=true → false"
+
+  9_no_regressions:
+    met: true
+    evidence: "Full suite: 47 suites, 1413 tests passed, 0 failures"
+
+  10_non_ac_statuses_unchanged:
+    met: true
+    evidence: |
+      No conditions removed for Unknown, Posted, Receipted, Received.
+      Received check preserved at line 236. Full suite passes confirming no regressions.
+
+  11_nx_test_passes:
+    met: true
+    evidence: "47 suites, 1413 passed, 0 failures"
+
+  12_nx_build_passes:
+    met: true
+    evidence: "nx build rls-specimen-accessioning — exit 0"
+
+  13_no_typescript_errors:
+    met: true
+    evidence: "Build succeeded without compilation errors"
+
+# ───────────────────────────────────────────────
+#  RUBRIC RATINGS
+# ───────────────────────────────────────────────
+rubric_results:
+  dod_completion:
+    result: pass
+    details: "All 13 DoD items met with verifiable evidence"
+
+  scope_control:
+    result: pass
+    details: |
+      Exactly 2 files modified, both within the test-pill-common component.
+      Production change: 8-line modification to receiptDisabled computed signal.
+      Test change: 1 import added, 1 test updated, 4 tests added.
+      No unrelated refactoring, no formatting changes, no dependency updates.
+    out_of_scope_changes: []
+
+  breaking_change_risk:
+    result: low
+    details: |
+      The removal of the canceled+receipted blocking condition is an intentional
+      behavior reversal per AC4. Previously Canceled+Receipted tests could NOT be
+      unreceipted; now they CAN. This is explicitly required by the acceptance criteria.
+      The impl_report correctly identifies the domain concern about bidirectional
+      toggle control (receipting vs. unreceipting), which is an appropriate
+      observation but out of scope for this UoW.
+    breaking_changes:
+      - type: behavior_change
+        location: "test-pill-common.component.ts:231-240 (receiptDisabled)"
+        impact: "Canceled+Receipted tests now have enabled receipt toggle (was disabled)"
+        requires_escalation: false
+        rationale: "Explicitly required by AC4"
+
+  code_quality:
+    result: pass
+    details: |
+      - Follows existing code patterns (individual OR conditions matching TestStatus.Received style)
+      - Good inline comments with WI number and AC references for traceability
+      - Tests follow consistent arrange/act/assert pattern with proper isolation
+      - Minimal, focused diff — no over-engineering
+      - Uses the existing TestStatus enum values correctly (verified against enum definition)
+
+  documentation_first:
+    result: pass
+    details: |
+      This is a pure logic change extending an existing computed signal pattern.
+      No library features are applicable. The library_research section in the
+      impl_report correctly notes this as "N/A — pure logic change."
+    library_research_present: true
+    missed_library_features: []
+
+# ───────────────────────────────────────────────
+#  RISKS AND CONCERNS
+# ───────────────────────────────────────────────
+risks:
+  - severity: low
+    category: domain
+    description: |
+      The receiptDisabled signal controls both receipting and unreceipting directions.
+      Removing the old canceled+receipted condition allows BOTH directions for Canceled
+      tests. The ACs only mention unreceipting. If only unreceipting should be allowed
+      (but not re-receipting Canceled tests), directional gating would need to be
+      added in the handleReceipted handler — but that would be a separate UoW.
+    mitigation: |
+      The impl_report documents this concern correctly. The isPendingCancel guard
+      still prevents toggling during active cancellation flows. If directional
+      control is needed, it should be filed as a separate story.
+
+# ───────────────────────────────────────────────
+#  ISSUES
+# ───────────────────────────────────────────────
+issues: []
+# No issues found. Implementation is clean and complete.
+
+# ───────────────────────────────────────────────
+#  ESCALATION
+# ───────────────────────────────────────────────
+escalation_recommendation:
+  required: false
+  reason: null
+  blocking: false
+
+# ───────────────────────────────────────────────
+#  REQUIRED FIXES
+# ───────────────────────────────────────────────
+required_fixes: []
+# None. Verdict is PASS.
+
+notes: |
+  This is an exemplary implementation: minimal scope, clean code, comprehensive tests,
+  well-documented report with honest risk identification. The 85-line diff (mostly tests)
+  achieves all 4 ACs with zero regressions across 1413 tests.

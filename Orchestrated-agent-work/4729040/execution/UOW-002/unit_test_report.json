@@ -1,0 +1,29 @@
+{
+  "uow_id": "UOW-002",
+  "status": "complete",
+  "completed_at": "2025-01-25T04:18:00.000Z",
+  "test_file": "libs/shared/ui/components/src/lib/person-id-link.component.cy.ts",
+  "test_count": 4,
+  "definition_of_done_checklist": [
+    {
+      "requirement": "Test verifies personId is displayed as link text",
+      "satisfied": true,
+      "test_name": "should display the person ID as link text"
+    },
+    {
+      "requirement": "Test verifies href contains correct quarterly URL with personId",
+      "satisfied": true,
+      "test_name": "should have href containing correct quarterly URL with personId"
+    },
+    {
+      "requirement": "Test verifies target='_blank' attribute is present",
+      "satisfied": true,
+      "test_name": "should have target=\"_blank\" attribute"
+    },
+    {
+      "requirement": "Test verifies rel='noopener noreferrer' attribute is present",
+      "satisfied": true,
+      "test_name": "should have rel=\"noopener noreferrer\" attribute"
+    }
+  ]
+}

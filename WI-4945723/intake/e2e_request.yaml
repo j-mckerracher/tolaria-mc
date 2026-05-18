@@ -1,0 +1,40 @@
+story_id: 4945723
+story_title: 'Add health endpoints'
+story_type: 'Support Request'
+board_column: 'Ready for E2E'
+area_path: 'Mayo Collaborative Services\PEaRLS\Portal - Operations\Specimen Accessioning'
+iteration_path: 'Mayo Collaborative Services\2026 Q1\Sprint 6'
+repo_path: '/Users/mckerracher.joshua/Code/mcs-products-mono-ui'
+working_branch: 'feature/4945723-E2E'
+target_app: 'rls-specimen-accessioning'
+target_e2e_project: 'rls-specimen-accessioning-e2e'
+e2e_project_path: 'apps/pearls/rls-specimen-accessioning-e2e'
+
+test_cases:
+  - work_item_id: 4977461
+    title: 'MCS_PEaRLS_Orders_UIContainerHealthChecks_Startup'
+    steps_count: 3
+    source: 'ado_fetch'
+    endpoint: '/startup'
+  - work_item_id: 4977463
+    title: 'MCS_PEaRLS_Orders_UIContainerHealthChecks_Readiness'
+    steps_count: 3
+    source: 'ado_fetch'
+    endpoint: '/readiness'
+  - work_item_id: 4977465
+    title: 'MCS_PEaRLS_Orders_UIContainerHealthChecks_Liveness'
+    steps_count: 3
+    source: 'ado_fetch'
+    endpoint: '/liveness'
+
+scope_summary: >
+  Automate three E2E test cases that verify the UI container health check endpoints
+  (/startup, /readiness, /liveness) return a healthy JSON response. All three follow
+  the same pattern: HTTP GET to the endpoint, verify 200 status and "healthy" status
+  in the JSON body. These are container-level health probes, not API-level checks.
+
+constraints:
+  - E2E-only changes; do not modify application code
+  - Follow existing health check spec pattern from sendouts-ui-e2e and prodcat-nexus-app-e2e
+  - Use cy.request() for HTTP-level endpoint validation
+  - Must work in both local dev and CI environments

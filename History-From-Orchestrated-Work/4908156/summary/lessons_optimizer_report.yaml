@@ -1,0 +1,49 @@
+run_id: '4908156-lessons-optimizer-001'
+session_review:
+  lessons_reviewed: 4
+  signatures_extracted: 4
+mistake_rate:
+  baseline_repeat_rate: 0.0
+  post_iteration_repeat_rate: 0.0
+  improved: true
+recommended_rules:
+  - target_agent: 'software-engineer'
+    rule: 'Before introducing a shared state/service, run an Nx boundary placement check: if both type:ui and type:feature consume it, place it in a dependency-safe layer before wiring imports.'
+    rationale: 'Prevents type:ui ↔ type:feature cycles and late lint-gate failures by enforcing placement decisions before implementation.'
+    trigger_check: 'Trigger: new service used by more than one library type. Check: verify allowed dependency directions against Nx tags and confirm no reverse import path is introduced.'
+    source_lessons: ['QA-001 Circular Dependency']
+  - target_agent: 'software-engineer'
+    rule: 'Do not use optional DI or production fallback logic to satisfy tests when the service is a required runtime dependency; fix test providers instead.'
+    rationale: 'Eliminates dead code paths and ensures production behavior matches tests.'
+    trigger_check: 'Trigger: inject(..., { optional: true }) appears in feature component with required domain behavior. Check: require explicit provider setup in specs and keep runtime injection non-optional.'
+    source_lessons: ['ISS-001 Over-Defensive Injection']
+  - target_agent: 'software-engineer'
+    rule: 'For PrimeNG overlays in Cypress harnesses, scope selectors to visible component-specific overlay classes and include mounted-parent context in harness methods.'
+    rationale: 'Reduces flaky and failing interactions caused by generic overlay/filter selectors in nested mount scenarios.'
+    trigger_check: 'Trigger: harness interacts with overlay-based controls. Check: use .p-multiselect-overlay:visible and .p-multiselect-filter:visible (or equivalent component-specific selectors) and validate in mounted-parent test case.'
+    source_lessons: ['UOW-004 Cypress Overlay Interaction']
+  - target_agent: 'software-engineer'
+    rule: 'Avoid as any in tests for private/static constants or metadata access; prefer typed literals, typed helper APIs, or ReflectionCapabilities.'
+    rationale: 'Prevents no-explicit-any regressions and preserves type-safety in test suites.'
+    trigger_check: 'Trigger: test needs private/static or Angular metadata access. Check: block merge if new as any appears without documented exception and typed alternative review.'
+    source_lessons: ['QA-003 no-explicit-any Lint Failures']
+recommended_prompt_updates:
+  - prompt_file: '.github/agents/04-software-engineer.agent.md'
+    update_type: 'refine'
+    recommendation: 'Add a mandatory "Boundary Preflight" checklist item requiring dependency-direction validation before creating/relocating shared services used across library types.'
+  - prompt_file: '.github/agents/04-software-engineer.agent.md'
+    update_type: 'refine'
+    recommendation: 'Add explicit prohibition: optional DI cannot be used as a test workaround for required dependencies; tests must provide providers/mocks.'
+  - prompt_file: '.github/agents/04-software-engineer.agent.md'
+    update_type: 'add'
+    recommendation: 'Add "Overlay Harness Selector Rule" under testing guidance for PrimeNG overlays (require visible, component-specific selectors in Cypress harnesses).' 
+  - prompt_file: '.github/agents/05-qa.agent.md'
+    update_type: 'add'
+    recommendation: 'Add QA check to verify overlay selector robustness for mounted parent contexts when UI uses overlay-driven components.'
+  - prompt_file: '.github/agents/04-software-engineer.agent.md'
+    update_type: 'add'
+    recommendation: 'Add lint-safe testing rule: use typed alternatives to any for static constants and Angular metadata assertions.'
+escalations:
+  needs_human_intervention: false
+  unresolved_patterns: []
+notes: 'Parsed 4 workflow issues and normalized 4 signatures. Baseline repeat rate is already at floor (0.0), so no numerical reduction is possible this run. Iteration focused on strengthening enforceability: explicit triggers, concrete checks, and prompt-target mapping for software-engineer and QA agents.'

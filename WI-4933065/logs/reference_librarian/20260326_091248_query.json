@@ -1,0 +1,58 @@
+{
+  "log_type": "reference_librarian",
+  "timestamp": "2026-03-26T15:12:48Z",
+  "change_id": "WI-4933065",
+  "iteration": 1,
+  "session_summary": {
+    "input_artifacts_read": [
+      "/Users/mckerracher.joshua/Code/mcs-products-mono-ui/agent-context/knowledge/accumulated-knowledge.md",
+      "/Users/mckerracher.joshua/Code/mcs-products-mono-ui/agent-context/WI-4933065/summary/final_summary.md",
+      "/Users/mckerracher.joshua/Code/mcs-products-mono-ui/agent-context/WI-4933065/execution/UOW-001/impl_report.yaml",
+      "/Users/mckerracher.joshua/Code/mcs-products-mono-ui/agent-context/WI-4933065/intake/story.yaml",
+      "/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts",
+      "/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html",
+      "/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.spec.ts",
+      "/Users/mckerracher.joshua/Code/mcs-products-mono-ui/libs/shared/data-access/orders-data-access/src/lib/types/testStatusTypes.ts"
+    ],
+    "output_artifacts_written": [
+      "/Users/mckerracher.joshua/Code/mcs-products-mono-ui/agent-context/knowledge/accumulated-knowledge.md",
+      "/Users/mckerracher.joshua/Code/mcs-products-mono-ui/agent-context/WI-4933065/logs/reference_librarian/20260326_091248_query.json"
+    ]
+  },
+  "requesting_agent": "user",
+  "query": "Persist workflow knowledge gained during WI-4933065 into accumulated knowledge files",
+  "response_summary": {
+    "confidence": "full",
+    "viking_uris_accessed": [],
+    "search_queries_executed": [],
+    "tiers_loaded": [],
+    "requires_exploration": false,
+    "explorer_invoked": false,
+    "waited_for_explorer_response": false
+  },
+  "knowledge_updates": {
+    "written": [
+      "/Users/mckerracher.joshua/Code/mcs-products-mono-ui/agent-context/knowledge/accumulated-knowledge.md"
+    ],
+    "linked": []
+  },
+  "execution_blockers": [
+    {
+      "blocker": "OpenViking CLI unavailable in this environment",
+      "resolution": "Persisted knowledge directly into agent-context/knowledge/accumulated-knowledge.md using the existing markdown structure instead of ov add-resource."
+    }
+  ],
+  "context_confidence_score": 9,
+  "decisions_made": [
+    {
+      "decision": "Append a new WI-4933065 section instead of restructuring accumulated knowledge",
+      "rationale": "The existing file is organized as workflow-specific markdown sections separated by horizontal rules, so appending preserved the established retrieval pattern."
+    },
+    {
+      "decision": "Capture both verified code locations and workflow intake notes in the same entry",
+      "rationale": "Future librarian queries about receipt toggling, TestStatus, unit test patterns, or ADO AC extraction should resolve from one searchable section."
+    }
+  ],
+  "issues_encountered": [],
+  "notes": "Verified the persisted entry against workflow artifacts and source files before finalizing. Recorded the pre-existing spec title/assertion mismatch as known historical context rather than a new defect."
+}

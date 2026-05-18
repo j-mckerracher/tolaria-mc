@@ -1,0 +1,188 @@
+{
+  "taxonomy": {
+    "categories": [
+      "Architecture/DataService",
+      "Architecture/ContainerRuntime",
+      "Architecture/DesignSystem",
+      "Architecture/ErrorHandling",
+      "Architecture/Printing",
+      "Architecture/TriageWorklist",
+      "Domain/Orders",
+      "Domain/Specimens",
+      "Domain/TriageReasons",
+      "Feature/Accessioning",
+      "QA/Validation",
+      "Testing/Standards"
+    ],
+    "keyword_index": {
+      "zero-specimen-printing": [
+        "LRN-002",
+        "LRN-003",
+        "LRN-005"
+      ],
+      "save-middleware-tests": [
+        "LRN-001",
+        "LRN-005"
+      ],
+      "test-model-fields": [
+        "LRN-004"
+      ],
+      "label-rules": [
+        "LRN-002",
+        "LRN-003"
+      ],
+      "jest-patterns": [
+        "LRN-001"
+      ],
+      "qa-validation-4727830": [
+        "LRN-005"
+      ],
+      "regression-testing": [
+        "LRN-005"
+      ],
+      "triage-worklist-architecture": [
+        "LRN-006",
+        "LRN-018"
+      ],
+      "triage-reasons-model": [
+        "LRN-007"
+      ],
+      "primemcs-table-design-system": [
+        "LRN-008",
+        "LRN-011",
+        "LRN-015",
+        "LRN-016",
+        "LRN-019"
+      ],
+      "signal-based-service-pattern": [
+        "LRN-009",
+        "LRN-018"
+      ],
+      "rxResource-pattern": [
+        "LRN-009",
+        "LRN-018"
+      ],
+      "server-side-pagination": [
+        "LRN-008",
+        "LRN-009"
+      ],
+      "multiselect-filter": [
+        "LRN-008",
+        "LRN-010",
+        "LRN-011",
+        "LRN-019"
+      ],
+      "paged-result": [
+        "LRN-009"
+      ],
+      "triage-mappings": [
+        "LRN-007"
+      ],
+      "ds-multiselect-api": [
+        "LRN-010"
+      ],
+      "primeng-multiselect-wrapping": [
+        "LRN-010"
+      ],
+      "type-ahead-filter": [
+        "LRN-010",
+        "LRN-011"
+      ],
+      "maxSelectedLabels": [
+        "LRN-010"
+      ],
+      "body-template-pattern": [
+        "LRN-011"
+      ],
+      "displayFn-cell-rendering": [
+        "LRN-011"
+      ],
+      "array-cell-rendering": [
+        "LRN-011"
+      ],
+      "triage-worklist-gaps": [
+        "LRN-011"
+      ],
+      "empty-state-handling": [
+        "LRN-015"
+      ],
+      "loading-state-skeleton": [
+        "LRN-016"
+      ],
+      "error-handling-patterns": [
+        "LRN-017",
+        "LRN-018"
+      ],
+      "searchError-signal": [
+        "LRN-015",
+        "LRN-017",
+        "LRN-018"
+      ],
+      "error-service-banner": [
+        "LRN-017"
+      ],
+      "filter-values-mechanism": [
+        "LRN-019"
+      ],
+      "text-filter-formcontrol": [
+        "LRN-019"
+      ],
+      "triage-worklist-service": [
+        "LRN-018",
+        "LRN-020"
+      ],
+      "qa-validation-4908156": [
+        "LRN-020"
+      ],
+      "pagination-offset-bug": [
+        "LRN-020"
+      ],
+      "pagination-offset-fix-verified": [
+        "LRN-020"
+      ],
+      "triage-worklist-qa": [
+        "LRN-020"
+      ],
+      "qa-reverification-4908156": [
+        "LRN-020"
+      ],
+      "ui-container-runtime": [
+        "LRN-021"
+      ],
+      "express-static-serving": [
+        "LRN-021"
+      ],
+      "docker-runtime-node": [
+        "LRN-021"
+      ],
+      "health-endpoints-absence-web-server": [
+        "LRN-021"
+      ],
+      "server-env-handling-process-env": [
+        "LRN-021"
+      ],
+      "server-logging-console": [
+        "LRN-021"
+      ],
+      "nx-apps-structure-overview": [
+        "LRN-021"
+      ],
+      "test-infrastructure-jest-cypress": [
+        "LRN-021"
+      ],
+      "canceled-test-tooltip": [
+        "LRN-022",
+        "LRN-023"
+      ],
+      "unsaved-cancel-state": [
+        "LRN-022",
+        "LRN-023"
+      ],
+      "test-pill-cancel-behavior": [
+        "LRN-022",
+        "LRN-023"
+      ]
+    }
+  },
+  "schema_version": "1.5"
+}

@@ -1,0 +1,543 @@
+npm warn Unknown project config "always-auth". This will stop working in the next major version of npm.
+
+> nx run orders-data-access:test  [existing outputs match the cache, left as is]
+
+[33m[1m[1m●[22m[1m Validation Warning[22m:[39m
+[33m[39m
+[33m  Unknown option [1m"reporters"[22m with value [1m["default", ["/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-junit/index.js", {"outputDirectory": "reports/libs/shared/data-access/orders-data-access"}]][22m was found.[39m
+[33m  This is probably a typing mistake. Fixing it will remove this message.[39m
+[33m[39m
+[33m  [1mConfiguration Documentation:[22m[39m
+[33m  https://jestjs.io/docs/configuration[39m
+[33m[39m
+[1m[2mDetermining test suites to run...[22m[22m[999D[K
+
+[1mTest Suites: [22m0 of 9 total
+[1mTests:       [22m0 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        0 s, estimated 25 s
+[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mbrowser.storage.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mfile.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/models/[22m[1mrecentOrderModel.spec.ts[22m
+
+[1mTest Suites: [22m0 of 9 total
+[1mTests:       [22m0 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        0 s, estimated 25 s
+[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mbrowser.storage.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mfile.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/models/[22m[1mrecentOrderModel.spec.ts[22m
+
+[1mTest Suites: [22m0 of 9 total
+[1mTests:       [22m0 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        1 s, estimated 25 s
+[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mbrowser.storage.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mfile.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/models/[22m[1mrecentOrderModel.spec.ts[22m
+
+[1mTest Suites: [22m0 of 9 total
+[1mTests:       [22m0 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        2 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mbrowser.storage.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mfile.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/models/[22m[1mrecentOrderModel.spec.ts[22m
+
+[1mTest Suites: [22m0 of 9 total
+[1mTests:       [22m0 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        3 s, estimated 25 s
+[32m��[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mbrowser.storage.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mfile.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/models/[22m[1mrecentOrderModel.spec.ts[22m
+
+[1mTest Suites: [22m0 of 9 total
+[1mTests:       [22m0 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        4 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/models/[22m[1mrecentOrderModel.spec.ts[22m
+
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mbrowser.storage.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mfile.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/models/[22m[1mrecentOrderModel.spec.ts[22m
+
+[1mTest Suites: [22m0 of 9 total
+[1mTests:       [22m0 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        4 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mbrowser.storage.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mfile.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/models/[22m[1mrecentOrderModel.spec.ts[22m
+
+[1mTest Suites: [22m0 of 9 total
+[1mTests:       [22m0 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        4 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mfile.service.spec.ts[22m
+
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mbrowser.storage.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mfile.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/models/[22m[1mrecentOrderModel.spec.ts[22m
+
+[1mTest Suites: [22m0 of 9 total
+[1mTests:       [22m0 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        4 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mbrowser.storage.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m2 passed[39m[22m, 2 of 9 total
+[1mTests:       [22m[1m[32m8 passed[39m[22m, 8 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        4 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mbrowser.storage.service.spec.ts[22m
+
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mbrowser.storage.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m2 passed[39m[22m, 2 of 9 total
+[1mTests:       [22m[1m[32m8 passed[39m[22m, 8 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        4 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m���[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        4 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        5 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        6 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        7 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        8 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        9 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        10 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        11 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        12 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        13 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        14 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        15 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        16 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        17 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        18 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m ([0m[1m[41m17.582 s[49m[22m[0m)
+
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        18 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m ([0m[1m[41m17.572 s[49m[22m[0m)
+
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        18 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m ([0m[1m[41m17.587 s[49m[22m[0m)
+
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        18 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m ([0m[1m[41m17.59 s[49m[22m[0m)
+
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mlabels.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders.service.deeplink.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1maccounts.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m3 passed[39m[22m, 3 of 9 total
+[1mTests:       [22m[1m[32m25 passed[39m[22m, 25 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        18 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m7 passed[39m[22m, 7 of 9 total
+[1mTests:       [22m[1m[32m79 passed[39m[22m, 79 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        18 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m7 passed[39m[22m, 7 of 9 total
+[1mTests:       [22m[1m[32m79 passed[39m[22m, 79 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        19 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m ([0m[1m[41m18.514 s[49m[22m[0m)
+
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1mtests.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m7 passed[39m[22m, 7 of 9 total
+[1mTests:       [22m[1m[32m79 passed[39m[22m, 79 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        19 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m8 passed[39m[22m, 8 of 9 total
+[1mTests:       [22m[1m[32m90 passed[39m[22m, 90 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        19 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m8 passed[39m[22m, 8 of 9 total
+[1mTests:       [22m[1m[32m90 passed[39m[22m, 90 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        20 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m8 passed[39m[22m, 8 of 9 total
+[1mTests:       [22m[1m[32m103 passed[39m[22m, 103 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        21 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m ([0m[1m[41m19.803 s[49m[22m[0m)
+
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m8 passed[39m[22m, 8 of 9 total
+[1mTests:       [22m[1m[32m103 passed[39m[22m, 103 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        21 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A  [1m● [22mConsole
+
+    [2m[31mconsole.error[39m[22m
+[31m      Error This is an error for test[39m
+[2m[22m
+[2m    [0m [90m 196 |[39m       catchError((e[33m:[39m [33mHttpErrorResponse[39m) [33m=>[39m {[22m
+[2m     [90m 197 |[39m         [36mconst[39m errorMessage [33m=[39m e[33m?[39m[33m.[39merror[33m?[39m[33m.[39mmessage [33m||[39m [32m'Unknown error occurred'[39m[33m;[39m[22m
+[2m    [31m[1m>[22m[2m[39m[90m 198 |[39m         console[33m.[39merror([32m'Error'[39m[33m,[39m errorMessage)[33m;[39m[22m
+[2m     [90m     |[39m                 [31m[1m^[22m[2m[39m[22m
+[2m     [90m 199 |[39m         [36mreturn[39m throwError(() [33m=>[39m e)[33m;[39m[22m
+[2m     [90m 200 |[39m       })[22m
+[2m     [90m 201 |[39m     )[33m;[39m[0m[22m
+[2m[22m
+[2m      [2mat console.<anonymous> ([22m[2m../../../../node_modules/jest-mock/build/index.js[2m:794:25)[22m[2m[22m
+[2m      [2mat [22m[2msrc/lib/services/orders-search.service.ts[2m:198:17[22m[2m[22m
+[2m      [2mat [22m[2m../../../../node_modules/rxjs/src/internal/operators/catchError.ts[2m:115:35[22m[2m[22m
+[2m      [2mat OperatorSubscriber._this._error ([22m[2m../../../../node_modules/rxjs/src/internal/operators/OperatorSubscriber.ts[2m:79:13)[22m[2m[22m
+[2m      [2mat OperatorSubscriber.Object.<anonymous>.Subscriber.error ([22m[2m../../../../node_modules/rxjs/src/internal/Subscriber.ts[2m:86:12)[22m[2m[22m
+[2m      [2mat Observable.init [as _subscribe] ([22m[2m../../../../node_modules/rxjs/src/internal/observable/throwError.ts[2m:123:62)[22m[2m[22m
+[2m      [2mat Observable.Object.<anonymous>.Observable._trySubscribe ([22m[2m../../../../node_modules/rxjs/src/internal/Observable.ts[2m:235:19)[22m[2m[22m
+[2m      [2mat [22m[2m../../../../node_modules/rxjs/src/internal/Observable.ts[2m:225:18[22m[2m[22m
+[2m      [2mat Object.errorContext ([22m[2m../../../../node_modules/rxjs/src/internal/util/errorContext.ts[2m:29:5)[22m[2m[22m
+[2m      [2mat Observable.Object.<anonymous>.Observable.subscribe ([22m[2m../../../../node_modules/rxjs/src/internal/Observable.ts[2m:211:5)[22m[2m[22m
+[2m      [2mat [22m[2m../../../../node_modules/rxjs/src/internal/operators/catchError.ts[2m:113:23[22m[2m[22m
+[2m      [2mat SafeSubscriber.<anonymous> ([22m[2m../../../../node_modules/rxjs/src/internal/util/lift.ts[2m:24:18)[22m[2m[22m
+[2m      [2mat [22m[2m../../../../node_modules/rxjs/src/internal/Observable.ts[2m:217:22[22m[2m[22m
+[2m      [2mat Object.errorContext ([22m[2m../../../../node_modules/rxjs/src/internal/util/errorContext.ts[2m:29:5)[22m[2m[22m
+[2m      [2mat Observable.Object.<anonymous>.Observable.subscribe ([22m[2m../../../../node_modules/rxjs/src/internal/Observable.ts[2m:211:5)[22m[2m[22m
+[2m      [2mat ResourceImpl.stream [as loaderFn] ([22m[2m../../../../node_modules/@angular/core/fesm2022/rxjs-interop.mjs[2m:332:39)[22m[2m[22m
+[2m      [2mat [22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:40042:29[22m[2m[22m
+[2m      [2mat untracked ([22m[2m../../../../node_modules/@angular/core/fesm2022/untracked-BKcld_ew.mjs[2m:597:16)[22m[2m[22m
+[2m      [2mat untracked$1 ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:39496:12)[22m[2m[22m
+[2m      [2mat ResourceImpl.<anonymous> ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:40041:34)[22m[2m[22m
+[2m      [2mat [22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:53:61[22m[2m[22m
+[2m      [2mat new ZoneAwarePromise ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:2623:29)[22m[2m[22m
+[2m      [2mat __async ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:37:10)[22m[2m[22m
+[2m      [2mat ResourceImpl.loadEffect ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:40010:24)[22m[2m[22m
+[2m      [2mat Object.run ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:39719:18)[22m[2m[22m
+[2m      [2mat ZoneAwareEffectScheduler.flushQueue ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:23047:20)[22m[2m[22m
+[2m      [2mat [22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:23037:41[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invoke ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:416:32)[22m[2m[22m
+[2m      [2mat ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke ([22m[2m../../../../node_modules/zone.js/bundles/zone-testing.umd.js[2m:2177:43)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invoke ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:415:38)[22m[2m[22m
+[2m      [2mat ZoneImpl.run ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:147:47)[22m[2m[22m
+[2m      [2mat ZoneAwareEffectScheduler.flush ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:23037:26)[22m[2m[22m
+[2m      [2mat _ApplicationRef.synchronizeOnce ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:23708:38)[22m[2m[22m
+[2m      [2mat _ApplicationRef.synchronize ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:23691:18)[22m[2m[22m
+[2m      [2mat _ApplicationRef.tickImpl ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:23660:18)[22m[2m[22m
+[2m      [2mat _ApplicationRef._tick ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:23649:18)[22m[2m[22m
+[2m      [2mat [22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:35297:29[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invoke ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:416:32)[22m[2m[22m
+[2m      [2mat ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke ([22m[2m../../../../node_modules/zone.js/bundles/zone-testing.umd.js[2m:2177:43)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invoke ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:415:38)[22m[2m[22m
+[2m      [2mat Object.onInvoke ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:6568:33)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invoke ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:415:38)[22m[2m[22m
+[2m      [2mat ZoneImpl.run ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:147:47)[22m[2m[22m
+[2m      [2mat NgZone.run ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:6414:28)[22m[2m[22m
+[2m      [2mat _ChangeDetectionSchedulerImpl.tick ([22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:35295:25)[22m[2m[22m
+[2m      [2mat [22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:35235:108[22m[2m[22m
+[2m      [2mat [22m[2m../../../../node_modules/@angular/core/fesm2022/core.mjs[2m:6200:9[22m[2m[22m
+[2m      [2mat timer ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:1871:43)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invokeTask ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:449:37)[22m[2m[22m
+[2m      [2mat ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvokeTask ([22m[2m../../../../node_modules/zone.js/bundles/zone-testing.umd.js[2m:2208:43)[22m[2m[22m
+[2m      [2mat _ZoneDelegate.invokeTask ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:448:42)[22m[2m[22m
+[2m      [2mat ZoneImpl.runTask ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:196:51)[22m[2m[22m
+[2m      [2mat ZoneTask.invokeTask ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:531:38)[22m[2m[22m
+[2m      [2mat ZoneTask.invoke ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:520:52)[22m[2m[22m
+[2m      [2mat data.args.<computed> ([22m[2m../../../../node_modules/zone.js/bundles/zone.umd.js[2m:1839:36)[22m[2m[22m
+[2m      [2mat Timeout.task [as _onTimeout] ([22m[2m../../../../node_modules/jsdom/lib/jsdom/browser/Window.js[2m:520:19)[22m[2m[22m
+
+
+[0m[7m[33m[1m RUNS [22m[39m[27m[0m [0m[7m[37m orders-data-access [39m[27m[0m [2mlibs/shared/data-access/orders-data-access/src/lib/services/[22m[1morders-search.service.spec.ts[22m
+
+[1mTest Suites: [22m[1m[32m8 passed[39m[22m, 8 of 9 total
+[1mTests:       [22m[1m[32m103 passed[39m[22m, 103 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        21 s, estimated 25 s
+[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[32m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[37m█[39m[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[999D[K
+[1mTest Suites: [22m[1m[32m9 passed[39m[22m, 9 total
+[1mTests:       [22m[1m[32m108 passed[39m[22m, 108 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        21.137 s, estimated 25 s
+[2mRan all test suites[22m[2m.[22m
+
+
+
+ NX   Successfully ran target test for project orders-data-access
+
+Nx read the output from the cache instead of running the command for 1 out of 1 tasks.
+

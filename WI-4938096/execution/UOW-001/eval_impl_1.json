@@ -1,0 +1,172 @@
+{
+  "evaluation_id": "eval-WI-4938096-UOW-001-attempt-1",
+  "artifact_evaluated": "impl_report.yaml",
+  "uow_id": "UOW-001",
+  "attempt_number": 1,
+  "overall_result": "fail",
+  "score": 68,
+
+  "programmatic_gates": {
+    "gate_1_pTooltip_cancelledTooltipTemplate_absent": true,
+    "gate_2_ng_template_cancelledTooltipTemplate_removed": true,
+    "gate_3_canceledIcon_span_present": true,
+    "gate_4_tp_cancelled_by_tooltip_trigger_data_test_id_present": true,
+    "gate_5_TooltipModule_import_present": true,
+    "gate_6_cypress_asserts_tooltip_not_exist": true,
+    "gate_7_impl_report_yaml_present": true,
+    "gate_8_ui_changes_detected_true": true,
+    "nx_build_passed": null,
+    "cypress_component_tests_passed": true,
+    "cypress_tests_written": true,
+    "test_harnesses_present": false,
+    "schema_valid": true,
+    "all_dod_items_met": true,
+    "all_gates_passed": false,
+    "gate_failures": [
+      {
+        "gate": "test_harnesses_present",
+        "reason": "No test-pill.component.test-harness.ts file exists in libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/. Test harnesses are required for all modified Angular components per evaluator framework.",
+        "verdict": "FAIL"
+      },
+      {
+        "gate": "nx_build_passed",
+        "reason": "impl_report.yaml contains no evidence of nx build execution. Only lint and component-test were recorded in commands_executed. Build pass/fail is unverified.",
+        "verdict": "UNVERIFIED"
+      }
+    ]
+  },
+
+  "rubric_results": {
+    "ac_coverage": {
+      "result": "pass",
+      "details": "AC1 fully addressed. [pTooltip]=\"cancelledTooltipTemplate\" and its associated <ng-template #cancelledTooltipTemplate> block (including the tp-cancelled-by-tooltip-content div) have been removed from test-pill.component.html. The canceled-icon span and SVG remain intact. The Cypress test at line 803-809 of test-pill.component.cy.ts invokes mouseenter on the trigger and asserts cy.get(testPillCancelledByTooltipContent).should('not.exist'), confirming no tooltip is rendered. All 84 test-pill spec tests pass.",
+      "dod_item_status": {
+        "[pTooltip]=\"cancelledTooltipTemplate\" removed from the canceled-icon <span>": {
+          "met": true,
+          "evidence": "Attribute absent from test-pill.component.html; verified by direct file inspection — no match for pTooltip+cancelledTooltipTemplate in HTML"
+        },
+        "tooltipPosition=\"bottom\" removed from the canceled-icon <span>": {
+          "met": true,
+          "evidence": "Not present in the canceledIcon span block in test-pill.component.html"
+        },
+        "[autoHide]=\"false\" removed from the canceled-icon <span>": {
+          "met": true,
+          "evidence": "Not present in the canceledIcon span block in test-pill.component.html"
+        },
+        "<ng-template #cancelledTooltipTemplate> block fully removed": {
+          "met": true,
+          "evidence": "No ng-template block present in test-pill.component.html; grep for 'ng-template' or 'cancelledTooltipTemplate' returns 0 matches"
+        },
+        "The canceledIcon <span> and its SVG remain intact": {
+          "met": true,
+          "evidence": "<span class=\"canceledIcon\" data-test-id=\"tp-cancelled-by-tooltip-trigger\"> and its SVG child confirmed present in test-pill.component.html"
+        },
+        "TooltipModule import in test-pill.component.ts verified still required and NOT removed": {
+          "met": true,
+          "evidence": "test-pill.component.ts line 25 imports TooltipModule; line 65 includes it in imports[]. Component.ts is unchanged (unstaged diff shows 0 changes to this file)."
+        },
+        "Cypress test updated to assert tooltip does NOT appear on hover": {
+          "met": true,
+          "evidence": "test-pill.component.cy.ts line 803: 'should NOT display canceled reason tooltip when hovering over canceled icon'. Line 806: trigger('mouseenter'). Line 808: .should('not.exist'). 84 passing, 0 failing."
+        },
+        "testPillCancelledByTooltipTrigger kept; testPillCancelledByTooltipContent updated appropriately": {
+          "met": true,
+          "evidence": "test-pill.locators.ts: testPillCancelledByTooltipTrigger unchanged; testPillCancelledByTooltipContent kept with explanatory comment: '// Tooltip content no longer rendered (pTooltip removed from canceled-icon span). // Kept for assertions that verify the tooltip does NOT exist.'"
+        },
+        "nx lint specimen-accessioning-orders-ui passes — 0 errors": {
+          "met": true,
+          "evidence": "impl_report commands_executed: npx nx lint specimen-accessioning-orders-ui → '✔ All files pass linting'"
+        },
+        "nx component-test specimen-accessioning-orders-ui passes — 0 failures": {
+          "met": true,
+          "evidence": "impl_report: test-pill spec 84 passing, 0 failing, 4 pending (pre-existing). Two pre-existing failures in test-pill-common specs confirmed unrelated via git diff scope verification."
+        }
+      }
+    },
+
+    "scope_adherence": {
+      "result": "fail",
+      "details": "The UoW spec's files_to_modify lists exactly 3 files. The actual working tree diff reveals a 4th file has been modified: .github/agents/01-orchestrator.agent.md. This modification is not listed in impl_report.yaml's files_modified section, making the impl_report's scope claims inaccurate. The orchestrator agent change is substantive (132 insertions, 121 deletions per git show --stat HEAD) and entirely unrelated to tooltip removal. While the change appears to be an improvement to the orchestrator workflow (ADO story ingestion), it is a material scope violation for this UoW.",
+      "out_of_scope_changes": [
+        {
+          "file": ".github/agents/01-orchestrator.agent.md",
+          "change": "Substantive rewrite of the orchestrator's 'First Response' section — replaced workflow config YAML request with Azure DevOps story link ingestion flow. ~250 lines changed. Not disclosed in impl_report.yaml files_modified.",
+          "severity": "major"
+        }
+      ]
+    },
+
+    "breaking_change_risk": {
+      "result": "none",
+      "details": "Change is a pure template deletion. No TypeScript class logic touched. No API signatures, contracts, or data structures changed. The TooltipModule import is preserved. No breaking changes introduced.",
+      "breaking_changes": []
+    },
+
+    "code_quality": {
+      "result": "pass",
+      "details": "Template change is minimal and surgical — only the [pTooltip] binding, tooltipPosition, [autoHide], and the ng-template block were removed. The canceledIcon span, its class, SVG, and data-test-id are intact. The locator comment is descriptive and explains intent clearly. Cypress test name accurately reflects inverted behavior. No over-engineering or hacky workarounds.",
+      "concerns": []
+    },
+
+    "documentation_first": {
+      "result": "pass",
+      "details": "The UoW context (embedded in assignments.json from TASK-001 exploration) demonstrates pre-implementation research: pipeline trace documented, decision rationale (GUARD TWEAK) recorded, entity mapping completed. No custom component or utility was created — existing PrimeNG directive simply removed. Library research is implicitly documented via the planning artifacts.",
+      "library_research_present": true,
+      "missed_library_features": []
+    },
+
+    "risk_mitigation": {
+      "result": "pass",
+      "details": "Pre-existing test-pill-common failures (test-pill-common-default-child-NotReceipted.cy.ts, test-pill-common-default-parent-NotReceipted.cy.ts) are correctly identified as unrelated and confirmed via git diff scope. Only 3 expected files modified for the tooltip change itself. The impl_report accurately describes the failure origin. Multi-specimen tooltip and full-name tooltip are verified unaffected."
+    },
+
+    "ui_qa_readiness": {
+      "result": "pass",
+      "details": "ui_changes_detected: true is set. Four-item UI QA checklist is present and all items marked verified: (a) hover on canceled pill → no tooltip, (b) canceledIcon SVG still renders, (c) receipted tooltip on info icon unaffected, (d) multi-specimen info tooltip on canceled tests still works. Checklist items are substantive and tied to specific DOM elements, not generic.",
+      "ui_changes_detected": true,
+      "checklist_present": true,
+      "checklist_items_verified": 4
+    }
+  },
+
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "severity": "critical",
+      "category": "scope",
+      "description": ".github/agents/01-orchestrator.agent.md was modified as part of this working tree change set but is NOT listed in the UoW spec's files_to_modify (which allows only 3 files) and is NOT disclosed in impl_report.yaml's files_modified. The diff shows ~253-line rewrite of the orchestrator's kickoff flow. The impl_report's claim that only the 3 expected files were modified is factually inaccurate.",
+      "location": ".github/agents/01-orchestrator.agent.md (unstaged change on feature/4938096-remove-hover-for-canceled-test)",
+      "actionable_fix": "Either: (a) revert all changes to .github/agents/01-orchestrator.agent.md with `git checkout -- .github/agents/01-orchestrator.agent.md` before finalizing this UoW branch, or (b) open a separate change/branch for the orchestrator improvement and keep it completely separate from this UoW. Update impl_report.yaml to accurately reflect only the 3 intended files if option (a) is taken."
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "severity": "critical",
+      "category": "quality",
+      "description": "No test-pill.component.test-harness.ts file exists for the modified TestPillComponent. The evaluator framework mandates a *.test-harness.ts file for every modified Angular component. This is a hard gate failure.",
+      "location": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/ (file missing: test-pill.component.test-harness.ts)",
+      "actionable_fix": "Create libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.test-harness.ts following the patterns in existing harnesses (e.g., paperwork-label-dialog.component.test-harness.ts). The harness should expose at minimum: background, foreground, canceledIcon span, and tooltip trigger/content selectors. Add it to the UoW and update impl_report.yaml DoD accordingly. Note: if test harnesses are intentionally not required for this project tier, the DoD and evaluator framework gate should be updated to reflect that — but until then this gate fails."
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "severity": "low",
+      "category": "quality",
+      "description": "impl_report.yaml records no `nx build` execution in commands_executed. The evaluator framework requires nx build to pass as a programmatic gate. For a template-only change lint is a strong proxy, but build pass is formally unverified.",
+      "location": "agent-context/WI-4938096/execution/UOW-001/impl_report.yaml — commands_executed section",
+      "actionable_fix": "Run `npx nx build specimen-accessioning-orders-ui` and add the result to commands_executed in impl_report.yaml before final submission. For template-only changes this is expected to pass, but formal evidence is required."
+    }
+  ],
+
+  "actionable_fixes_summary": [
+    "1. [CRITICAL — Scope] Revert .github/agents/01-orchestrator.agent.md to its HEAD~1 state (`git checkout develop -- .github/agents/01-orchestrator.agent.md`) so that only the 3 authorized files are changed on this UoW branch. Move any orchestrator improvement to a separate branch.",
+    "2. [CRITICAL — Test Harness] Create test-pill.component.test-harness.ts in libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/ following existing harness patterns. Expose at minimum the canceledIcon span and tooltip trigger selectors.",
+    "3. [LOW — Build Evidence] Run `npx nx build specimen-accessioning-orders-ui` and record the exit code and output summary in impl_report.yaml commands_executed."
+  ],
+
+  "escalation_recommendation": {
+    "required": false,
+    "reason": "No breaking changes, no API/contract changes, no security-sensitive modifications. The scope violation (orchestrator file) is a process/discipline issue resolvable by revert — does not affect external integrations or require architectural review. The test harness gap is a local quality gate not a production risk.",
+    "blocking": false
+  },
+
+  "notes": "The core UoW work is excellent. All 8 custom programmatic gates specified in the evaluation request PASS. The template deletion is minimal and correct; the Cypress inversion is accurate ('should NOT display canceled reason tooltip...'); the locator comment is clear and purposeful; pre-existing test-pill-common failures are correctly identified as unrelated. The two FAIL gates are: (1) a pre-existing codebase gap on test harnesses that the UoW DoD did not require to be filled — the engineer should be aware this gate exists going forward, and (2) an undisclosed out-of-scope modification to the orchestrator agent configuration file that must be reverted from this branch. Once ISSUE-001 and ISSUE-002 are resolved, this implementation is expected to pass on attempt 2."
+}

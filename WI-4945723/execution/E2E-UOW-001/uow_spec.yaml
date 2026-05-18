@@ -1,0 +1,63 @@
+uow_id: 'E2E-UOW-001'
+title: 'Create UI container health check E2E spec'
+repo_path: '/Users/mckerracher.joshua/Code/mcs-products-mono-ui'
+working_branch: 'feature/4945723-E2E'
+target_e2e_project: 'rls-specimen-accessioning-e2e'
+e2e_project_path: 'apps/pearls/rls-specimen-accessioning-e2e'
+
+spec_selection:
+  mode: 'create_new_spec'
+  target_path: 'apps/pearls/rls-specimen-accessioning-e2e/src/e2e/app-health-check.cy.ts'
+  rationale: >
+    No existing health check spec exists in specimen-accessioning-e2e. Other apps
+    (sendouts-ui-e2e, prodcat-nexus-app-e2e) use a dedicated app-health-check.cy.ts file.
+    Creating a new spec follows the established convention.
+
+test_case_mapping:
+  - test_case_id: 4977461
+    title: 'UIContainerHealthChecks_Startup'
+    steps: ['STEP-1', 'STEP-2', 'STEP-3']
+    endpoint: '/startup'
+    expected_checks:
+      - { name: 'asset_exists', status: 'pass' }
+  - test_case_id: 4977463
+    title: 'UIContainerHealthChecks_Readiness'
+    steps: ['STEP-1', 'STEP-2', 'STEP-3']
+    endpoint: '/readiness'
+    expected_checks:
+      - { name: 'asset_exists', status: 'pass' }
+      - { name: 'config_parse', status: 'pass' }
+  - test_case_id: 4977465
+    title: 'UIContainerHealthChecks_Liveness'
+    steps: ['STEP-1', 'STEP-2', 'STEP-3']
+    endpoint: '/liveness'
+    expected_checks:
+      - { name: 'asset_exists', status: 'pass' }
+      - { name: 'config_parse', status: 'pass' }
+      - { name: 'memory', status: 'pass' }
+      - { name: 'latency', status: 'pass' }
+
+reference_patterns:
+  - file: 'apps/pearls/rls-sendouts-ui-e2e/src/e2e/app-health-check.cy.ts'
+    pattern: 'cy.request() with status 200 and body validation'
+  - file: 'apps/product-catalog/prodcat-nexus-app-e2e/src/e2e/app-health-check.cy.ts'
+    pattern: 'Same pattern as sendouts'
+
+implementation_requirements:
+  - Create a single spec file with a describe block for UI Container Health Checks
+  - Three it() blocks, one per endpoint
+  - Use cy.request() with relative paths (health endpoints are same-origin as baseUrl)
+  - Assert response.status === 200
+  - Assert response.body.status === 'healthy'
+  - Assert response.body.endpoint matches the tested path
+  - Assert response.body.checks is an array with expected entries
+  - For checks that may be 'skip' (upstream_probe, disk), assert presence but allow skip status
+  - No login/auth required (health endpoints are unauthenticated probes)
+  - Do NOT import from _apiUrls.ts - these are same-origin endpoints
+
+definition_of_done:
+  - Spec file created at the target path
+  - Three test cases implemented matching ADO test case expectations
+  - Follows existing project conventions (TypeScript, Cypress patterns)
+  - No modifications to application source code
+  - Implementation report written to agent-context/WI-4945723/execution/E2E-UOW-001/impl_report.yaml

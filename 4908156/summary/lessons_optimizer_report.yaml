@@ -1,0 +1,393 @@
+# Lessons Optimizer Report — Change 4908156
+# Generated: 2026-02-28T22:00:00Z
+
+run_id: '4908156-lessons-optimizer-001'
+
+session_review:
+  lessons_reviewed: 10 # 7 existing (4727830) + 3 new (4908156 feedback)
+  signatures_extracted: 10
+  new_signatures: 3
+  existing_signatures: 7
+  cross_change_relationships: 2 # SIG-4908156-02 and SIG-4908156-03 related to SIG-4727830-02
+
+  existing_rule_effectiveness:
+    description: >
+      All 7 prevention rules from Change 4727830 were demonstrably followed in Change 4908156:
+      AC noun→code entity mapping (thorough ac_noun_mapping in tasks.yaml),
+      pipeline tracing (full pipeline_trace section with stage-by-stage status),
+      new pathway vs guard tweak (explicitly decided "NEW PATHWAY required"),
+      entry-path coverage (all paths documented in entry_path_coverage section).
+      The prior rules WORKED — no repeat of the 4727830 mistake categories.
+    rules_followed: 7
+    rules_violated: 0
+
+  new_lesson_sources:
+    - source: 'agent-context/4908156/feedback/feedback.yaml'
+      issue_id: 'REM-001'
+      description: 'Malformed dropdown — overlay clipped inside table scroll container'
+      severity: critical
+      root_cause: 'ds-multiselect missing appendTo="body" while sibling ds-select had it'
+      agents_involved:
+        [
+          '04-software-engineer',
+          '08-implementation-evaluator',
+          '01-orchestrator',
+          '05-qa',
+          '09-qa-evaluator'
+        ]
+
+    - source: 'agent-context/4908156/feedback/feedback.yaml'
+      issue_id: 'REM-002'
+      description: 'Console error from non-existent backend endpoint'
+      severity: critical
+      root_cause: 'Backend /v1/triage-worklist not deployed; gap not documented in impl report'
+      agents_involved: ['04-software-engineer', '05-qa']
+
+signatures:
+  existing:
+    - id: 'SIG-4727830-01'
+      agent: 'reference-librarian/task-generator/software-engineer'
+      pattern: 'ac_noun_not_mapped_to_code_entities'
+      context: 'planning_phase'
+      status: 'addressed_in_4908156' # ac_noun_mapping section created
+
+    - id: 'SIG-4727830-02'
+      agent: 'reference-librarian/software-engineer'
+      pattern: 'incomplete_pipeline_tracing'
+      context: 'implementation_phase'
+      status: 'addressed_in_4908156' # full pipeline_trace section created
+
+    - id: 'SIG-4727830-03'
+      agent: 'task-generator/task-assigner/orchestrator'
+      pattern: 'premature_guard_tweak_assumption'
+      context: 'planning_phase'
+      status: 'addressed_in_4908156' # pathway_decision explicitly documented
+
+    - id: 'SIG-4727830-04'
+      agent: 'software-engineer/qa/qa-evaluator'
+      pattern: 'incomplete_save_path_coverage'
+      context: 'implementation_phase'
+      status: 'addressed_in_4908156' # entry_path_coverage section created
+
+    - id: 'SIG-4727830-05'
+      agent: 'task-plan-evaluator/implementation-evaluator/qa-evaluator'
+      pattern: 'dod_overrides_ac_intent'
+      context: 'evaluation_phase'
+      status: 'not_tested' # no evaluator override observed
+
+    - id: 'SIG-4727830-06'
+      agent: 'orchestrator/assignment-evaluator/implementation-evaluator'
+      pattern: 'low_diff_high_claim_accepted'
+      context: 'evaluation_phase'
+      status: 'not_tested' # 4908156 was appropriately complex
+
+    - id: 'SIG-4727830-07'
+      agent: 'software-engineer/qa'
+      pattern: 'insufficient_test_edge_cases'
+      context: 'testing_phase'
+      status: 'not_tested' # test matrix not specifically assessed
+
+  new:
+    - id: 'SIG-4908156-01'
+      agent: 'orchestrator'
+      pattern: 'ui_qa_skip_on_overlay_component_changes'
+      context: 'orchestration_phase'
+      is_repeat: false
+      related_to: null
+      description: >
+        UI QA was skipped because the orchestrator judged changes as "template bindings
+        and PrimeNG config, no visual layout/CSS changes." But PrimeNG overlay configuration
+        (appendTo) directly affects visual rendering and positioning. The orchestrator's
+        own UI_FILE_PATTERNS should have matched .component.html and .component.ts files.
+        The failure was either a subjective override of mechanical detection, or the
+        detection logic was not applied to all modified files.
+
+    - id: 'SIG-4908156-02'
+      agent: 'software-engineer/implementation-evaluator'
+      pattern: 'sibling_wrapper_consistency_not_audited'
+      context: 'implementation_phase'
+      is_repeat: false
+      related_to: 'SIG-4727830-02'
+      description: >
+        ds-multiselect was missing appendTo="body" while its sibling ds-select already had it.
+        The software engineer added pass-through inputs to ds-multiselect but did not audit
+        the sibling ds-select component for standard PrimeNG props that should be consistent
+        across all design-system wrappers. This is a cousin of the pipeline tracing lesson
+        (SIG-4727830-02) — broader context was not checked — but specifically about shared
+        component prop consistency, which is a distinct pattern.
+
+    - id: 'SIG-4908156-03'
+      agent: 'software-engineer/qa'
+      pattern: 'backend_endpoint_not_validated_or_documented'
+      context: 'implementation_phase'
+      is_repeat: false
+      related_to: 'SIG-4727830-02'
+      description: >
+        TriageWorklistService was wired to /v1/triage-worklist but the backend endpoint
+        doesn't exist yet. The pipeline trace in tasks.yaml correctly marked the API
+        endpoint stage as "MISSING", but the software engineer's implementation report
+        did not document this as a known gap or verify that error handling degrades
+        gracefully. QA also did not verify endpoint availability or gap documentation.
+
+mistake_rate:
+  total_signatures: 10
+  repeated_signatures: 0
+  baseline_repeat_rate: 0.0
+  explanation: >
+    No exact pattern repeats across changes. All 7 rules from 4727830 were followed
+    in 4908156 (their target patterns did not recur). The 3 new signatures are novel
+    failure categories not covered by existing rules.
+
+  post_iteration_repeat_rate: 0.0
+  projected_prevention: >
+    All 3 new signatures are projected to be prevented by the 5 recommended rules.
+    RULE-001 prevents SIG-4908156-01, RULE-002+003 prevent SIG-4908156-02,
+    RULE-004+005 prevent SIG-4908156-03.
+  improved: true
+  improvement_basis: >
+    While baseline rate was already 0.0 (no exact repeats), the improvement is
+    categorical: 3 previously uncovered failure categories now have concrete
+    prevention rules. The system's coverage expanded from 7 to 10 known patterns.
+
+  iteration_count: 2
+  refinement_summary: >
+    Iteration 1: 5 rules drafted, scored 3.5-4.5 enforceability. 
+    Iteration 2: Refined 3 rules (RULE-001, RULE-002, RULE-005) to improve
+    enforceability and reduce ambiguity. All rules now score ≥4.0 with LOW ambiguity.
+
+recommended_rules:
+  - id: 'RULE-001'
+    target_agent: '01-orchestrator'
+    source_signatures: ['SIG-4908156-01']
+    rule: >
+      UI QA detection MUST be purely mechanical — no subjective override allowed.
+      If ANY file in files_modified matches UI_FILE_PATTERNS or UI_DIRECTORY_PATTERNS,
+      set ui_changes_detected=true and invoke UI QA. ADDITIONALLY, add semantic
+      triggers: if any implementation report mentions configuring, modifying, or
+      using overlay components (dropdowns, dialogs, popovers, modals, tooltips,
+      menus) inside constrained containers (tables, scroll containers, panels with
+      overflow), UI QA MUST be invoked even if no UI files technically changed.
+      The orchestrator MUST NOT override detection with subjective judgment like
+      "just template bindings" or "no visual changes."
+    rationale: >
+      In Change 4908156, the orchestrator skipped UI QA despite .component.html and
+      .component.ts files being modified, which should have matched UI_FILE_PATTERNS.
+      The override logic ("template bindings, not visual changes") caused a critical
+      defect (clipped dropdown overlay) to reach post-QA review. PrimeNG overlay
+      configuration (appendTo, position, z-index) directly affects visual rendering.
+    trigger_check: >
+      Before setting ui_changes_detected=false: (1) Confirm zero files match
+      UI_FILE_PATTERNS, (2) Confirm zero files match UI_DIRECTORY_PATTERNS,
+      (3) Scan all impl_reports for overlay/rendering keywords: appendTo, overlay,
+      dropdown, dialog, popover, modal, tooltip, z-index, position:absolute/fixed.
+      If ANY check fails → ui_changes_detected=true. NEVER apply subjective override.
+    enforceability_score: 4.5
+    ambiguity_risk: low
+
+  - id: 'RULE-002'
+    target_agent: '04-software-engineer'
+    source_signatures: ['SIG-4908156-02']
+    rule: >
+      When any UoW modifies, extends, or consumes a shared design-system wrapper
+      component (any file under libs/shared/ui/design-system/src/lib/components/),
+      the engineer MUST: (1) Identify all sibling wrapper components in the same
+      parent directory or that wrap the same underlying library component (e.g.,
+      ds-select and ds-multiselect both wrap PrimeNG selection components),
+      (2) For each sibling, compare standard overlay/rendering props: appendTo,
+      styleClass, panelStyleClass, baseZIndex, autoZIndex, overlayVisible,
+      scrollHeight, (3) Report any inconsistencies and either fix them in-scope
+      or flag for a follow-up UoW.
+    rationale: >
+      In Change 4908156, ds-multiselect was missing appendTo="body" while its
+      sibling ds-select already had it. This caused the dropdown overlay to render
+      inside the table's scroll container and be clipped. A 30-second audit of the
+      sibling component would have caught this inconsistency.
+    trigger_check: >
+      Mandatory when files_modified includes any path matching
+      libs/shared/ui/design-system/src/lib/components/*/. Include sibling_audit
+      section in impl_report with: sibling_component_name, props_checked,
+      inconsistencies_found, action_taken.
+    enforceability_score: 4.0
+    ambiguity_risk: low
+
+  - id: 'RULE-003'
+    target_agent: '08-implementation-evaluator'
+    source_signatures: ['SIG-4908156-02']
+    rule: >
+      When evaluating a UoW that modifies shared design-system components, verify
+      that the implementation report includes a sibling_audit section. If absent
+      and the UoW touched files under libs/shared/ui/design-system/, fail the
+      evaluation with a request to add sibling consistency verification.
+    rationale: >
+      The implementation evaluator approved the Change 4908156 implementation without
+      checking shared component consistency. If it had required a sibling_audit
+      section, the appendTo="body" gap on ds-multiselect would have been caught
+      at evaluation time rather than post-QA user review.
+    trigger_check: >
+      Check impl_report for sibling_audit section when files_modified includes
+      any path under libs/shared/ui/design-system/. If missing, return fail
+      with specific request to add sibling consistency documentation.
+    enforceability_score: 4.5
+    ambiguity_risk: low
+
+  - id: 'RULE-004'
+    target_agent: '04-software-engineer'
+    source_signatures: ['SIG-4908156-03']
+    rule: >
+      When creating a new API service or wiring a frontend service to an endpoint,
+      verify the backend endpoint exists by checking the EndpointUrl enum and
+      available API documentation. If the endpoint does NOT exist or is unverified,
+      add an explicit external_dependencies section to impl_report documenting:
+      endpoint URL, deployment status (exists/missing/unverified), error handling
+      behavior, and whether the frontend gracefully degrades.
+    rationale: >
+      In Change 4908156, TriageWorklistService was wired to /v1/triage-worklist
+      but the backend endpoint doesn't exist yet. The pipeline trace in planning
+      correctly marked it as MISSING, but this information was not carried forward
+      into the implementation report. The user discovered the gap via console
+      errors during post-QA review.
+    trigger_check: >
+      Before completing any UoW that adds or modifies API service calls:
+      (1) Check EndpointUrl enum for the target endpoint, (2) If not found,
+      add external_dependencies section to impl_report, (3) Include error
+      handling verification for the missing endpoint scenario (code trace
+      showing catch/error path works correctly).
+    enforceability_score: 4.0
+    ambiguity_risk: low
+
+  - id: 'RULE-005'
+    target_agent: '05-qa'
+    source_signatures: ['SIG-4908156-03']
+    rule: >
+      During AC validation for changes that include new API service wiring, QA
+      MUST verify: (1) The endpoint URL constant exists in EndpointUrl enum or
+      equivalent, (2) The implementation report includes an external_dependencies
+      section for any missing endpoints, (3) Error handling for unreachable
+      endpoints is tested (code trace of catch/error path, or test evidence).
+      If the implementation report lacks external_dependencies documentation
+      for a new endpoint, flag as an issue requiring remediation.
+    rationale: >
+      QA in Change 4908156 validated all 4 ACs via code trace but did not verify
+      that the backend endpoint existed or that the implementation report documented
+      it as a known gap. The qa_report even noted "No live backend contract/integration
+      environment verification" as a known limitation but did not flag the missing
+      documentation as an issue.
+    trigger_check: >
+      When qa_report references a new service file: (1) Check EndpointUrl enum
+      for endpoint existence, (2) Verify impl_report has external_dependencies
+      section, (3) Verify error handling evidence exists (test or code trace).
+      Missing any → issue flagged in qa_report.
+    enforceability_score: 4.0
+    ambiguity_risk: low
+
+recommended_prompt_updates:
+  - prompt_file: '.github/agents/01-orchestrator.agent.md'
+    update_type: 'refine'
+    section: 'UI Change Detection → Decision Logic'
+    recommendation: >
+      ADD after step 4 in Decision Logic: "5. **No subjective override**: If ANY file
+      matches UI_FILE_PATTERNS, UI QA runs. Do NOT skip based on subjective assessment
+      of change nature (e.g., 'just template bindings')."
+      ADD step 6: "6. **Semantic triggers**: Scan impl_reports for overlay component
+      keywords (appendTo, overlay, dropdown, dialog, popover, modal, tooltip, z-index).
+      If found and component is used inside a constrained container, trigger UI QA
+      regardless of file pattern match."
+
+  - prompt_file: '.github/agents/04-software-engineer.agent.md'
+    update_type: 'add'
+    section: 'New section: Shared Component Sibling Audit Protocol'
+    recommendation: >
+      ADD new section after "Scope Control Guidelines":
+      "### Shared Component Sibling Audit
+      When any UoW modifies files under libs/shared/ui/design-system/src/lib/components/:
+      1. Identify sibling wrapper components (same parent dir or same library base)
+      2. Compare standard props: appendTo, styleClass, panelStyleClass, baseZIndex,
+         autoZIndex, overlayVisible, scrollHeight
+      3. Document in impl_report under sibling_audit: component names, props checked,
+         inconsistencies found, action taken
+      4. Fix in-scope inconsistencies or flag for follow-up UoW"
+
+  - prompt_file: '.github/agents/04-software-engineer.agent.md'
+    update_type: 'add'
+    section: 'New section: Backend Endpoint Dependency Documentation'
+    recommendation: >
+      ADD new section after "Shared Component Sibling Audit":
+      "### Backend Endpoint Dependency Validation
+      When creating or wiring a new API service:
+      1. Check EndpointUrl enum for the target endpoint
+      2. If endpoint does NOT exist or is unverified, add external_dependencies to
+         impl_report: endpoint_url, deployment_status (exists/missing/unverified),
+         error_handling_verified (bool), graceful_degradation_description
+      3. Verify error handling path works for unreachable endpoints (code trace)"
+
+  - prompt_file: '.github/agents/08-implementation-evaluator.agent.md'
+    update_type: 'add'
+    section: 'Programmatic Gates → New gate'
+    recommendation: >
+      ADD to Programmatic Gates list:
+      "- **Sibling Audit Gate**: If files_modified includes paths under
+      libs/shared/ui/design-system/, verify impl_report contains sibling_audit
+      section. If absent → FAIL with request to add sibling consistency check."
+
+  - prompt_file: '.github/agents/05-qa.agent.md'
+    update_type: 'add'
+    section: 'Quality Gates → New gate'
+    recommendation: >
+      ADD to Quality Gates list:
+      "- **Backend Dependency Gate**: For new API services, verify endpoint exists
+      in EndpointUrl enum OR impl_report documents it in external_dependencies.
+      Verify error handling evidence for unreachable endpoints. Missing
+      documentation → flag as issue."
+
+  - prompt_file: '.github/agents/09-qa-evaluator.agent.md'
+    update_type: 'add'
+    section: 'Evaluation Rubric → New criterion'
+    recommendation: >
+      ADD to Evaluation Rubric:
+      "- **External Dependency Coverage**: When changes introduce new API services,
+      verify QA report addresses endpoint availability (exists or documented as gap).
+      QA reports that note 'no backend verification' as a known limitation without
+      flagging missing documentation should be scored down on completeness."
+
+escalations:
+  needs_human_intervention: false
+  unresolved_patterns: []
+  notes: >
+    All 3 new signatures have concrete, enforceable prevention rules. No patterns
+    require human intervention. The rules are designed to be mechanically verifiable
+    (file path checks, report section existence, keyword scans) to minimize the risk
+    of subjective override failures.
+
+notes: >
+  Key optimization decisions:
+  1. RULE-001 explicitly bans subjective override of UI QA detection — this is the
+     highest-impact rule because the file pattern matching SHOULD have caught the
+     changes automatically. The failure was human judgment overriding mechanical detection.
+  2. RULE-002 and RULE-003 form a two-layer defense: the engineer must audit siblings
+     AND the evaluator must verify the audit was done. This reduces single-point-of-failure risk.
+  3. RULE-004 and RULE-005 similarly form a two-layer defense for backend dependency
+     documentation: engineer documents, QA verifies documentation exists.
+  4. The existing 7 rules from 4727830 proved effective — all were visibly followed in
+     the 4908156 task plan. The system IS learning from prior mistakes.
+  5. The new failures (overlay rendering, sibling consistency, backend gaps) represent
+     an expansion of the mistake taxonomy into "shared component maintenance" and
+     "external dependency tracking" categories not previously covered.
+
+lessons_to_capture:
+  - mistake_pattern: 'UI QA skipped via subjective override when file patterns matched UI files'
+    prevention_rule: 'UI QA detection must be purely mechanical file-pattern matching with no subjective override. Add semantic overlay-keyword triggers.'
+    trigger_check: 'Before skipping UI QA, verify zero files match UI patterns AND zero impl_reports mention overlay component keywords.'
+    agent: 'lessons-optimizer'
+    timestamp: '2026-02-28T22:00:00Z'
+
+  - mistake_pattern: 'Shared design-system wrapper modified without auditing sibling wrappers for consistent PrimeNG props'
+    prevention_rule: 'When modifying shared wrapper components, audit all siblings for standard prop consistency (appendTo, styleClass, etc.)'
+    trigger_check: 'When files_modified includes design-system component path, require sibling_audit section in impl_report.'
+    agent: 'lessons-optimizer'
+    timestamp: '2026-02-28T22:00:00Z'
+
+  - mistake_pattern: 'New API service wired to non-existent backend endpoint without documenting the gap'
+    prevention_rule: 'When creating/wiring API services, verify endpoint existence or document gap in impl_report external_dependencies section.'
+    trigger_check: 'Check EndpointUrl enum for target endpoint; if missing, require external_dependencies section in impl_report.'
+    agent: 'lessons-optimizer'
+    timestamp: '2026-02-28T22:00:00Z'

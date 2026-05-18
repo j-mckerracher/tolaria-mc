@@ -1,0 +1,33 @@
+{
+  "log_type": "orchestrator",
+  "event_type": "session_start",
+  "timestamp": "2026-03-26T04:16:12Z",
+  "change_id": "WI-4933065",
+  "workflow_state": {
+    "current_state": "INTAKE",
+    "previous_state": null,
+    "iteration_counts": {}
+  },
+  "event_details": {
+    "story_title": "Statuses - Can't Unreceipt",
+    "ac_count": 4,
+    "models_configured": {
+      "task-generator": "claude-opus-4.6",
+      "software-engineer": "claude-opus-4.6",
+      "qa-engineer": "claude-opus-4.6",
+      "reference-librarian": "gpt-5.4",
+      "information-explorer": "claude-opus-4.6",
+      "lessons-optimizer": "gpt-5.4",
+      "evaluators": "claude-opus-4.6"
+    },
+    "ado_source": {
+      "work_item_id": 4933065,
+      "organization": "mclm",
+      "project": "Mayo Collaborative Services"
+    }
+  },
+  "next_action": "Present normalized ACs to user for confirmation, then proceed to TaskPlan",
+  "notes": "ACs extracted from System.Description (no separate AcceptanceCriteria field). AC4 is a positive case (CAN unreceipt) vs AC1-3 restrictions.",
+  "execution_blockers": [],
+  "context_confidence_score": 7
+}

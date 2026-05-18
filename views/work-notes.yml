@@ -1,0 +1,22 @@
+name: Work Notes
+icon: file-text
+color: amber
+sort: "modified:desc"
+filters:
+  any:
+    - field: type
+      op: equals
+      value: Work Note
+    - field: type
+      op: equals
+      value: workflow_moc
+    - field: type
+      op: equals
+      value: uow_execution
+    - field: type
+      op: equals
+      value: qa_report
+    - field: type
+      op: equals
+      value: agent_log
+

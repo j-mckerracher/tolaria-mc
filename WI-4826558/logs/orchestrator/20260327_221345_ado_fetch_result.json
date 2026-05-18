@@ -1,0 +1,29 @@
+{
+  "log_type": "orchestrator",
+  "event_type": "ado_fetch_result",
+  "timestamp": "2026-03-27T22:13:45Z",
+  "change_id": "WI-4826558",
+  "workflow_state": {
+    "current_state": "KICKOFF",
+    "previous_state": null,
+    "iteration_counts": {}
+  },
+  "event_details": {
+    "organization": "https://dev.azure.com/mclm",
+    "project": "Mayo Collaborative Services",
+    "work_item_id": 4826558,
+    "fields_included": ["System.Title", "System.Description", "System.Tags"],
+    "fields_absent": ["Microsoft.VSTS.Common.AcceptanceCriteria"],
+    "relations_summary": {
+      "parent": 4891780,
+      "children": [4984244, 4984245, 4984246, 4984247, 4984248, 4984249, 4984250, 4984251, 4984252],
+      "pr_links_found": 0,
+      "attachment_links_found": 0
+    },
+    "notes": "ACs embedded in System.Description field, not in a separate AcceptanceCriteria field. Tags are sprint/process (2026 Q2 Sprint 1), not technical constraints. Image embedded in description showing desired UI."
+  },
+  "next_action": "Prepare partial YAML for user completion",
+  "notes": "No separate AcceptanceCriteria field found. ACs extracted from System.Description.",
+  "execution_blockers": [],
+  "context_confidence_score": 8
+}

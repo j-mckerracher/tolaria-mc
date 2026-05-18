@@ -1,0 +1,11 @@
+
+> nx run specimen-accessioning-triage-worklist-ui:lint
+
+Linting "specimen-accessioning-triage-worklist-ui"...
+✔ All files pass linting
+
+
+
+ NX   Successfully ran target lint for project specimen-accessioning-triage-worklist-ui
+
+

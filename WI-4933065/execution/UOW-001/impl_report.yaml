@@ -1,0 +1,156 @@
+uow_id: "UOW-001"
+status: "complete"
+implementation_summary: |
+  Implemented status-based unreceipt gating for AC1-AC4 in the receiptDisabled computed signal.
+
+  1. Removed the canceled+receipted condition (isCanceled && canceledOnUtc !== null && isReceipted)
+     that was blocking unreceipt for Canceled tests — this directly conflicted with AC4.
+  2. Added three new OR conditions for TestStatus.Revised, TestStatus.Partial, and TestStatus.Final
+     to block unreceipting for those statuses (AC1-AC3).
+  3. Canceled tests are NOT blocked by any of the new conditions — TestStatus.Canceled is intentionally
+     omitted from the blocking conditions per AC4.
+  4. Updated existing canceled+receipted test to expect false (was true).
+  5. Added 4 new Jest unit tests: one each for Revised/Partial/Final blocking, plus an explicit
+     AC4 test confirming Canceled+Receipted allows unreceipt.
+
+librarian_queries:
+  - query: "What is the receiptDisabled computed signal logic and insertion point?"
+    confidence_received: "full"
+    answer_summary: "receiptDisabled in test-pill-common.component.ts (lines 231-240) controls p-toggleswitch disabled state"
+  - query: "What TestStatus enum values exist?"
+    confidence_received: "full"
+    answer_summary: "TestStatus enum: Unknown, Posted, Receipted, Received, Partial, Final, Revised, Canceled"
+  - query: "How does existing canceled logic interact with receipt toggle?"
+    confidence_received: "full"
+    answer_summary: "isCanceled && canceledOnUtc && isReceipted disables toggle — conflicts with AC4"
+
+files_modified:
+  - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts"
+    change_type: "modified"
+    change_summary: |
+      Modified receiptDisabled computed signal:
+      - Removed canceled+receipted condition (isCanceled === true && canceledOnUtc !== null && isReceipted())
+        to allow Canceled tests to be unreceipted per AC4.
+      - Added three new OR conditions:
+        this.test()?.status === TestStatus.Revised  (AC1)
+        this.test()?.status === TestStatus.Partial  (AC2)
+        this.test()?.status === TestStatus.Final    (AC3)
+      - Follows existing individual OR condition style matching TestStatus.Received pattern.
+  - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.spec.ts"
+    change_type: "modified"
+    change_summary: |
+      - Added TestStatus import from @rls/shared/data-access/orders-data-access
+      - Updated existing canceled+receipted test: changed expectation from true to false,
+        updated description to reflect AC4 behavior
+      - Added 4 new test cases in the receiptDisabled describe block:
+        1. Revised status → receiptDisabled true (AC1)
+        2. Partial status → receiptDisabled true (AC2)
+        3. Final status → receiptDisabled true (AC3)
+        4. Canceled+Receipted → receiptDisabled false, explicit AC4 test
+
+tests_written:
+  - path: "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.spec.ts"
+    type: "jest_unit"
+    new_cases:
+      - "should return true if test status is Revised (AC1)"
+      - "should return true if test status is Partial (AC2)"
+      - "should return true if test status is Final (AC3)"
+      - "should return false if test is Canceled and receipted — unreceipt is allowed (AC4)"
+    modified_cases:
+      - "should return false if test is canceled, canceled on date is not null, and test is receipted (AC4 — unreceipt allowed) — changed expectation from true to false"
+
+commands_executed:
+  - command: "npx nx test specimen-accessioning-orders-ui --testPathPattern=test-pill-common.component.spec"
+    result: "pass"
+    output_summary: "1 suite passed, 82 passed (1 skipped pre-existing), 0 failures"
+  - command: "npx nx test specimen-accessioning-orders-ui --ci"
+    result: "pass"
+    output_summary: "47 suites passed, 1413 passed (6 skipped pre-existing), 0 failures"
+  - command: "npx nx build rls-specimen-accessioning"
+    result: "pass"
+    output_summary: "Successfully ran target build for project rls-specimen-accessioning and 1 task it depends on"
+
+definition_of_done_status:
+  "receiptDisabled returns true when test.status is Revised (AC1)":
+    met: true
+    evidence: "Added condition this.test()?.status === TestStatus.Revised; test passes"
+  "receiptDisabled returns true when test.status is Partial (AC2)":
+    met: true
+    evidence: "Added condition this.test()?.status === TestStatus.Partial; test passes"
+  "receiptDisabled returns true when test.status is Final (AC3)":
+    met: true
+    evidence: "Added condition this.test()?.status === TestStatus.Final; test passes"
+  "Canceled+Receipted test has receiptDisabled === false — toggle is interactive, unreceipt allowed (AC4)":
+    met: true
+    evidence: "Removed canceled+receipted blocking condition; explicit AC4 test confirms receiptDisabled === false"
+  "Canceled tests are NOT blocked by any new status conditions":
+    met: true
+    evidence: "TestStatus.Canceled not included in blocking conditions; AC4 test with status Canceled confirms false"
+  "Jest unit tests added for each new status condition (Revised, Partial, Final)":
+    met: true
+    evidence: "3 new test cases added, all pass"
+  "Existing canceled-related test updated to reflect new expected behavior per AC4":
+    met: true
+    evidence: "Test description and expectation updated from true to false"
+  "New explicit test: Canceled test that is receipted can be unreceipted (toggle enabled)":
+    met: true
+    evidence: "New test 'should return false if test is Canceled and receipted — unreceipt is allowed (AC4)' added and passes"
+  "Existing receiptDisabled tests still pass (no regressions)":
+    met: true
+    evidence: "All pre-existing tests pass: unreceipted, canceled+null-date, canceled+not-receipted, pending-cancel, zero-specimens"
+  "receiptDisabled behavior unchanged for non-AC statuses (Unknown, Posted, Receipted, Received)":
+    met: true
+    evidence: "No conditions removed or modified for these statuses; Received check preserved; full suite passes"
+  "nx test orders-ui passes with zero failures":
+    met: true
+    evidence: "47 suites, 1413 tests passed, 0 failures"
+  "nx build (affected) completes without errors":
+    met: true
+    evidence: "nx build rls-specimen-accessioning succeeded"
+  "No TypeScript compilation errors in modified files":
+    met: true
+    evidence: "Build succeeded, no compilation errors"
+
+risks_identified:
+  - type: "behavior_change"
+    description: |
+      Removed the existing canceled+receipted condition that disabled the toggle for Canceled tests
+      that are already receipted. This is an intentional behavior change per AC4 but represents
+      a reversal of prior logic. Previously, Canceled+Receipted tests could not be unreceipted;
+      now they can.
+    mitigation: "AC4 explicitly requires this change. Updated test confirms new behavior. Full test suite passes."
+    requires_escalation: false
+  - type: "domain_concern"
+    description: |
+      The removed condition may have been intended to prevent RE-receipting of canceled tests
+      (not just un-receipting). Since receiptDisabled is a single boolean controlling both
+      directions, removing it allows both receipting and unreceipting of canceled tests.
+      If only unreceipting should be allowed (not receipting), the gating would need to be
+      moved to the handleReceipted handler for directional control.
+    mitigation: |
+      The ACs only mention unreceipting (AC4: "it CAN be unreceipted"). The isPendingCancel
+      condition still blocks during active cancellation flows. If directional gating is needed,
+      it would be a separate UoW.
+    requires_escalation: false
+
+notes: |
+  Design decisions:
+  1. Removed the entire canceled+receipted condition rather than refactoring it for directional
+     control, because receiptDisabled is inherently bidirectional and AC4 explicitly requires
+     the toggle to be interactive for Canceled tests.
+  2. Used individual OR conditions (not array.includes()) to match existing code style per the
+     Received status pattern.
+  3. Added inline comments with WI number and AC references for traceability.
+  4. The test1() factory defaults status to 'Active' which is not in the TestStatus enum —
+     this is fine because 'Active' doesn't match any blocking condition.
+
+library_research:
+  feature_needed: "N/A — pure logic change to existing computed signal"
+  libraries_checked: []
+  documentation_consulted: "N/A"
+  existing_solution_found: false
+  solution_used: "Extended existing receiptDisabled computed signal pattern"
+
+revision_history:
+  - attempt: 1
+    feedback_addressed: "Initial implementation — no prior feedback"

@@ -1,0 +1,38 @@
+{
+  "log_type": "log_archivist",
+  "timestamp": "2026-03-24T04:29:21.078Z",
+  "change_id": "WI-4963559",
+  "status": "complete",
+  "vault_root": "/Users/mckerracher.joshua/Library/CloudStorage/OneDrive-MayoClinic/main/Workflows/WI-4963559/",
+  "files_ingested": [
+    "intake/story.yaml",
+    "intake/config.yaml",
+    "intake/constraints.md",
+    "planning/tasks.yaml",
+    "planning/tasks-evaluation.yaml",
+    "planning/assignments.yaml",
+    "planning/assignments-evaluation.yaml",
+    "execution/uow-001-summary.md",
+    "execution/uow-002-summary.md",
+    "execution/uow-003-summary.md",
+    "logs/orchestrator/20260323_224314_session_start.json",
+    "logs/orchestrator/20260323_225814_state_transition.json",
+    "logs/orchestrator/20260323_230255_agent_dispatch.json",
+    "logs/task_generator/20260323_231139_session.json",
+    "logs/assignment/20260323_232156_session.json",
+    "logs/software_engineer/uow-001_session.json",
+    "qa/qa-report.md",
+    "qa/qa-evaluation.yaml"
+  ],
+  "files_written": [
+    "WI-4963559-MOC.md",
+    "WI-4963559-UOW-001-Execution.md",
+    "WI-4963559-UOW-002-Execution.md",
+    "WI-4963559-UOW-003-Execution.md",
+    "WI-4963559-QA-Report.md",
+    "WI-4963559-Orchestrator-Logs.md",
+    "WI-4963559-Task-Generator-Logs.md",
+    "WI-4963559-Task-Assigner-Logs.md"
+  ],
+  "notes": "All execution artifacts ingested and formatted as Obsidian Markdown MOC. No source code or original artifacts were modified."
+}

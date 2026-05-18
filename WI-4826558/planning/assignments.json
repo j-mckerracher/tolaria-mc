@@ -1,0 +1,80 @@
+{
+  "story_id": "WI-4826558",
+  "critical_path": [
+    "UOW-001",
+    "UOW-002"
+  ],
+  "risk_ordered_items": [
+    {
+      "uow_id": "UOW-001",
+      "risk_reason": "Array-type property (specimenAttributes as string[]) is a known risk for deep equality comparison. If hasMultiple fails for arrays, it blocks all downstream UI wiring and may require a middleware fix.",
+      "early_placement": true
+    }
+  ],
+  "estimated_total_batches": 2,
+  "parallelization_opportunities": {},
+  "merge_decisions": [
+    {
+      "merged_uow_id": "UOW-002",
+      "original_task_ids": [
+        "T2",
+        "T3"
+      ],
+      "merge_reason": "Both tasks modify test-pill-common.component.ts (adding linkedSignal properties) and test-pill-common.component.html (adding [labelOverride] and [nonPreferredStyles] bindings). Parallel execution would produce conflicting edits to the same files. The combined change is small enough for a single agent session and follows the identical pattern (triageReasonStyles \u2192 new property), making a single pass more efficient and less error-prone.",
+      "overlap_details": {
+        "shared_files": [
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.ts",
+          "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html"
+        ],
+        "conflict_type": "Both tasks add new properties/bindings to the same files \u2014 non-adjacent but structurally coupled additions"
+      }
+    }
+  ],
+  "metacognitive_context": {
+    "decision_rationale": "Two-batch sequential schedule with T2+T3 merged. The merge is the key decision: T2 and T3 both add linkedSignal properties to the same .ts file and [labelOverride]+[nonPreferredStyles] bindings to the same .html file. Even though the edits target different sections (specimenAttributes vs triageResolution), running them as separate parallel agents would require conflict resolution on two shared files. Merging is simpler, eliminates merge risk entirely, and the combined scope (~15 lines of production code + Cypress tests) is well within single-session capacity.",
+    "alternatives_discarded": [
+      {
+        "approach": "Keep T2 and T3 as separate parallel UoWs in Batch 2",
+        "reason_rejected": "Both modify test-pill-common.component.ts and .html. Even though edits target different lines, parallel agent sessions would produce independent diffs that require merge resolution. For ~5 lines each, the merge overhead exceeds the parallelization benefit."
+      },
+      {
+        "approach": "Three sequential UoWs (T1 \u2192 T2 \u2192 T3)",
+        "reason_rejected": "Unnecessarily sequential. T2 and T3 have no dependency on each other, only on T1. Making T3 wait for T2 wastes time when both follow the exact same pattern and can be implemented together in one pass."
+      }
+    ],
+    "knowledge_gaps": [
+      "Exact Cypress test data setup patterns \u2014 whether multi-specimen fixtures exist or need creation for both specimenAttributes and triageResolution scenarios"
+    ],
+    "tool_anomalies": []
+  },
+  "batches": [
+    {
+      "uows": [
+        {
+          "uow_id": "UOW-001",
+          "source_task_id": "T1",
+          "assigned_role": "software-engineer",
+          "priority_in_batch": 1,
+          "rationale": "Prerequisite validation \u2014 confirms hasMultiple() handles array-type (specimenAttributes) and scalar-type (triageResolution) properties correctly via Ramda deep equality. Must pass before wiring UI bindings in UOW-002."
+        }
+      ],
+      "parallel_execution": false,
+      "batch_rationale": "T1 is the sole dependency for all downstream work. It validates the middleware foundation that UOW-002 relies on. If hasMultiple fails for array properties, the fix must happen here before template wiring.",
+      "batch_id": 1
+    },
+    {
+      "uows": [
+        {
+          "uow_id": "UOW-002",
+          "source_task_id": "T2+T3",
+          "assigned_role": "software-engineer",
+          "priority_in_batch": 1,
+          "rationale": "Merged T2 and T3 into a single UoW because both tasks modify the same two files (test-pill-common.component.ts and .html). Parallelizing would cause merge conflicts on overlapping file edits. Combined scope is still small (~10 lines .ts, ~4 lines .html, plus Cypress tests) and fits comfortably in one agent session."
+        }
+      ],
+      "parallel_execution": false,
+      "batch_rationale": "Single UoW in this batch \u2014 no parallelization needed. Depends on UOW-001 completing successfully to confirm hasMultiple works for both property types.",
+      "batch_id": 2
+    }
+  ]
+}

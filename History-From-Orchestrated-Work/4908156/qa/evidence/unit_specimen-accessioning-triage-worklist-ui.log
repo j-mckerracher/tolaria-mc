@@ -1,0 +1,25 @@
+npm warn Unknown project config "always-auth". This will stop working in the next major version of npm.
+
+> nx run specimen-accessioning-triage-worklist-ui:test
+
+[33m[1m[1m●[22m[1m Validation Warning[22m:[39m
+[33m[39m
+[33m  Unknown option [1m"reporters"[22m with value [1m["default", ["/Users/mckerracher.joshua/Code/mcs-products-mono-ui/node_modules/jest-junit/index.js", {"outputDirectory": "reports/libs/pearls/specimen-accessioning/ui/triage-worklist-ui"}]][22m was found.[39m
+[33m  This is probably a typing mistake. Fixing it will remove this message.[39m
+[33m[39m
+[33m  [1mConfiguration Documentation:[22m[39m
+[33m  https://jestjs.io/docs/configuration[39m
+[33m[39m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-triage-worklist-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/services/[22m[1mtriage-filter.service.spec.ts[22m
+[0m[7m[1m[32m PASS [39m[22m[27m[0m [0m[7m[37m specimen-accessioning-triage-worklist-ui [39m[27m[0m [2mlibs/pearls/specimen-accessioning/ui/triage-worklist-ui/src/lib/components/triage-header/[22m[1mtriage-header.component.spec.ts[22m
+[1mTest Suites: [22m[1m[32m2 passed[39m[22m, 2 total
+[1mTests:       [22m[1m[32m14 passed[39m[22m, 14 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        3.043 s
+[2mRan all test suites[22m[2m.[22m
+
+
+
+ NX   Successfully ran target test for project specimen-accessioning-triage-worklist-ui
+
+

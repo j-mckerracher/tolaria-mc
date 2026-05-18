@@ -1,0 +1,106 @@
+{
+  "verified_at": "2026-01-28T00:00:00Z",
+  "change_id": "4729040",
+  "code_verifications": {
+    "person_id_link_component": {
+      "file": "libs/shared/ui/components/src/lib/person-id-link/person-id-link.component.ts",
+      "verified": true,
+      "key_implementations": [
+        "Uses input.required<string>() for personId",
+        "Uses computed() for quarterlyUrl",
+        "URL pattern: https://quarterly.mayo.edu/directoryui/personDetails/{personId}",
+        "ChangeDetectionStrategy.OnPush enabled"
+      ],
+      "template_verification": {
+        "file": "person-id-link.component.html",
+        "attributes": {
+          "href": "[href]=\"quarterlyUrl()\"",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "data-test-id": "person-id-link"
+        }
+      }
+    },
+    "interactive_tooltip_component": {
+      "file": "libs/shared/ui/components/src/lib/interactive-tooltip/interactive-tooltip.component.ts",
+      "verified": true,
+      "key_implementations": [
+        "isVisible signal for visibility state",
+        "mouseenter/mouseleave handlers on trigger and tooltip content",
+        "setTimeout-based hide delay (default 300ms)",
+        "cancelHideTimeout() method to prevent premature close",
+        "Configurable position (top, bottom, left, right)"
+      ]
+    },
+    "cancel_tooltip_integration": {
+      "file": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.html",
+      "lines": "73-102",
+      "verified": true,
+      "implementation_details": {
+        "tooltip_component": "mcs-interactive-tooltip with position='top'",
+        "person_link": "<mcs-person-id-link [personId]=\"tst.canceledBy\">",
+        "content_format": "Canceled by: {link} on {date}. Reason: {reason}",
+        "data_test_ids": [
+          "tp-cancelled-by-tooltip-container",
+          "tp-cancelled-by-tooltip-trigger",
+          "tp-cancelled-by-tooltip-content",
+          "tp-cancelled-by-person-id-link"
+        ]
+      }
+    },
+    "receipted_tooltip_integration": {
+      "file": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component.html",
+      "lines": "145-169",
+      "verified": true,
+      "implementation_details": {
+        "tooltip_component": "mcs-interactive-tooltip with position='left'",
+        "person_link": "<mcs-person-id-link [personId]=\"receiptedBy()\">",
+        "content_format": "{link} on {date}",
+        "data_test_ids": [
+          "tp-receipted-tooltip-container",
+          "tp-receipted-tooltip-trigger",
+          "tp-receipted-tooltip-content",
+          "tp-receipted-person-id-link"
+        ]
+      }
+    },
+    "notes_actor_integration": {
+      "file": "libs/shared/ui/components/src/lib/notes/notes-container/note/note.component.html",
+      "lines": "6-8",
+      "verified": true,
+      "implementation_details": {
+        "person_link": "<mcs-person-id-link [personId]=\"note()!.actor\">",
+        "null_handling": "@if (note()?.actor) guard",
+        "data_test_id": "note-actor-link"
+      }
+    }
+  },
+  "test_coverage_verification": {
+    "person_id_link_tests": {
+      "file": "person-id-link.component.cy.ts",
+      "test_count": 4,
+      "tests": [
+        "should display the person ID as link text",
+        "should have the correct href to quarterly",
+        "should open link in a new tab",
+        "should have security attributes"
+      ]
+    },
+    "interactive_tooltip_tests": {
+      "file": "interactive-tooltip.component.cy.ts",
+      "test_count": 10,
+      "tests": [
+        "should not show tooltip by default",
+        "should show tooltip on trigger hover",
+        "should hide tooltip after leaving trigger with delay",
+        "should stay open when mouse moves from trigger to tooltip content",
+        "should hide tooltip after leaving both trigger and content",
+        "should cancel hide when re-entering trigger",
+        "should support top position by default",
+        "should support bottom position",
+        "should support left position",
+        "should support right position"
+      ]
+    }
+  }
+}

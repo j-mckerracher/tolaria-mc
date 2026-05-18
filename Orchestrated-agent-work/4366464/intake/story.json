@@ -1,0 +1,23 @@
+{
+  "change_id": "4366464",
+  "title": "Notes and History disabled if no test is added",
+  "description": "As a user, I should not be able to access the Notes or History trays unless a test is added.",
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "description": "If no test is on an order, the Notes button is disabled",
+      "testable": true,
+      "notes": null
+    },
+    {
+      "id": "AC2",
+      "description": "If no test is on an order, the History button is disabled",
+      "testable": true,
+      "notes": null
+    }
+  ],
+  "examples": [],
+  "constraints": [],
+  "non_functional_requirements": [],
+  "raw_input": "AC - If no test is on an order, the Notes button is disabled\nAC - If no test is on an order, the History button is disabled"
+}

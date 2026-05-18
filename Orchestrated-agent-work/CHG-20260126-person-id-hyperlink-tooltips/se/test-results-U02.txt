@@ -1,0 +1,45 @@
+# U02 Test Results — update-change-status.sh
+# Date: 2026-01-26
+# Status: ALL PASSED
+
+## Test 1: Dry-run status update (pending → assigned)
+Command: ./progress/scripts/update-change-status.sh --change-id CHG-20260126-person-id-hyperlink-tooltips --unit U02 --status assigned --log-root ... --note "Assigned to SE" --dry-run
+Expected: Shows diff of changes without writing
+Result: PASS — Diff displayed, no file modified
+
+## Test 2: Invalid status validation
+Command: ./progress/scripts/update-change-status.sh --change-id CHG-20260126-person-id-hyperlink-tooltips --unit U01 --status invalid --log-root ...
+Expected: Error exit code 4, show valid options
+Result: PASS — Exit code 4, valid statuses listed
+
+## Test 3: Unit not found
+Command: ./progress/scripts/update-change-status.sh --change-id CHG-20260126-person-id-hyperlink-tooltips --unit U99 --status assigned --log-root ...
+Expected: Error exit code 3, show available units
+Result: PASS — Exit code 3, available units listed (U01 U02 U03 U04 U05)
+
+## Test 4: Progress file not found
+Command: ./progress/scripts/update-change-status.sh --change-id CHG-nonexistent --unit U01 --status assigned --log-root ...
+Expected: Error exit code 2
+Result: PASS — Exit code 2, error message shown
+
+## Test 5: Missing required argument
+Command: ./progress/scripts/update-change-status.sh --change-id CHG-20260126-person-id-hyperlink-tooltips --unit U01 --log-root ...
+Expected: Error exit code 1, usage displayed
+Result: PASS — Exit code 1, usage help shown
+
+## Test 6: Status → done with completion recalculation
+Command: ./progress/scripts/update-change-status.sh --change-id CHG-20260126-person-id-hyperlink-tooltips --unit U02 --status done --log-root ... --dry-run
+Expected: done_uows incremented, percent recalculated
+Result: PASS — done_uows: 1→2, percent: 20→40
+
+## Test 7: Actual update (not dry-run)
+Command: ./progress/scripts/update-change-status.sh --change-id CHG-20260126-person-id-hyperlink-tooltips --unit U02 --status assigned --log-root ... --note "SE implementation started"
+Expected: Backup created, file updated, log written
+Result: PASS — All three verified:
+  - Backup: progress/.backup/CHG-20260126-person-id-hyperlink-tooltips-progress.20260126T212208Z.md
+  - State updated: pending → assigned
+  - History appended: 2026-01-26T21:22:08Z — assigned (SE implementation started)
+  - Execution logged: meta/script-execution.log.md updated
+
+## Summary
+Tests passed: 7/7

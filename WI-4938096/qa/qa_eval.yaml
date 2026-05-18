@@ -1,0 +1,194 @@
+# ══════════════════════════════════════════════════════════════
+# QA EVALUATION — WI-4938096
+# ══════════════════════════════════════════════════════════════
+
+evaluation_id: "EVAL-QA-WI4938096-01"
+artifact_evaluated: "qa_report.yaml"
+story_id: "WI-4938096"
+attempt_number: 1
+
+# ──────────────────────────────────────────────────────────────
+# OVERALL RESULT
+# ──────────────────────────────────────────────────────────────
+overall_result: "pass"
+verdict: "PASS"
+score: 95
+
+# ──────────────────────────────────────────────────────────────
+# PROGRAMMATIC GATES
+# ──────────────────────────────────────────────────────────────
+programmatic_gates:
+  schema_valid: true
+  schema_valid_notes: >
+    qa_report.yaml is well-formed YAML with all expected top-level sections:
+    acceptance_criteria_validation, regression_risk_assessment, issues_found,
+    scope_verification, test_evidence, release_notes, evidence_manifest,
+    final_recommendation.
+  all_acs_have_validation: true
+  all_acs_have_validation_notes: >
+    AC1 is the sole acceptance criterion in story.yaml and has a full
+    validation entry in qa_report.yaml with status, validation_method,
+    evidence (4 items), and notes.
+  all_gates_passed: true
+
+# ──────────────────────────────────────────────────────────────
+# RUBRIC RESULTS
+# ──────────────────────────────────────────────────────────────
+rubric_results:
+
+  ac_validation_completeness:
+    result: "pass"
+    details: >
+      AC1 has two halves: (1) unsaved cancel → no tooltip, (2) saved cancel →
+      tooltip works normally. The QA report validates BOTH halves with distinct
+      test evidence and code-review logic analysis.
+    ac_status:
+      AC1:
+        validated: true
+        evidence_quality: "strong"
+    gaps: []
+
+  evidence_quality:
+    result: "pass"
+    details: >
+      Evidence is specific, traceable, and reproducible. Each evidence item
+      cites the exact test name (describe block + it block), Cypress assertion
+      method, and locator used. The code-review evidence walks through the
+      logic path for both states with line numbers. Test run stats are provided
+      (90 specs, 86 passing, 4 pending, 0 failing). Lint results included.
+    weak_evidence: []
+
+  regression_risk_assessment:
+    result: "pass"
+    details: >
+      Regression assessment identifies three distinct risk areas — other tooltips
+      in the same template (addedReason, reportedName, numberOfSpecimensInfoText),
+      receipted tooltip in test-pill-common, and canceled icon rendering — all
+      rated low with specific rationale and mitigation. The rationale is accurate:
+      the other pTooltip usages are independent directive instances and the
+      [tooltipDisabled] addition does not affect them.
+    risk_assessment_accurate: true
+    missing_risk_areas: []
+
+  release_notes_quality:
+    result: "pass"
+    details: >
+      Release notes are clear, accurate, and user-facing. The summary correctly
+      describes the behavioral change. No breaking changes or known limitations —
+      consistent with the minimal, additive nature of the change.
+    improvements_needed: []
+
+# ──────────────────────────────────────────────────────────────
+# EVALUATION CRITERIA (per user request)
+# ──────────────────────────────────────────────────────────────
+evaluation_criteria_assessment:
+
+  ac_coverage_both_halves:
+    result: "pass"
+    details: >
+      Unsaved=no tooltip: Validated by Cypress test 'pending cancel (unsaved) →
+      should NOT display tooltip when hovering over canceled icon' (PASSED) and
+      code-review logic analysis showing isCanceled()=false → tooltipDisabled=true.
+      Saved=tooltip works: Validated by existing Cypress test 'canceled → should
+      display canceled reason when hovering over canceled icon' (PASSED) and
+      code-review logic analysis showing isCanceled()=true → tooltipDisabled=false.
+
+  test_evidence_specificity:
+    result: "pass"
+    details: >
+      Four specific tests cited by full describe/it path with pass status:
+        1. 'pending cancel (unsaved) → should NOT display tooltip...' — PASSED
+        2. 'pending cancel (unsaved) → should display canceled icon' — PASSED
+        3. 'canceled → should display canceled reason when hovering...' — PASSED
+        4. 'canceled → should display canceled icon' — PASSED (implicit in existing_tests_still_passing)
+      All test names, locators, and assertion strategies are documented.
+
+  regression_check:
+    result: "pass"
+    details: >
+      Three other pTooltip usages in the template explicitly identified by line number
+      (100, 122, 183) and confirmed unaffected. Receipted tooltip in test-pill-common
+      confirmed in a separate component with no code path overlap. All 90 test-pill
+      specs pass (0 failures).
+
+  scope_verification:
+    result: "pass"
+    details: >
+      QA report lists 2 modified files (template + Cypress spec) and 2 files verified
+      unchanged (TypeScript component + locators file). Scope assessment confirms no
+      store, middleware, routing, or unrelated component changes. Spot-check of actual
+      files confirms all claims are accurate.
+
+  t3_disposition_ui_qa_coverage:
+    result: "pass"
+    details: >
+      All 4 UI QA items from assignments.json t3_disposition.qa_stage_items are addressed:
+        (a) 'Unsaved cancel hover → no tooltip' — AC1 evidence item 1 (Cypress test)
+        (b) 'Saved cancel hover → tooltip with content' — AC1 evidence item 3 (Cypress test)
+        (c) 'Canceled icon renders in both states' — AC1 evidence item 2 (unsaved) + regression risk area 3 (both states)
+        (d) 'No tooltip regression on other tooltips' — regression risk areas 1 and 2
+
+# ──────────────────────────────────────────────────────────────
+# SPOT-CHECK VERIFICATION
+# ──────────────────────────────────────────────────────────────
+spot_check_results:
+  - claim: "[tooltipDisabled]=\"!isCanceled()\" added at line 61 of template"
+    verified: true
+    method: "Direct file inspection"
+  - claim: "isCanceled computed checks isCanceled && canceledOnUtc !== undefined"
+    verified: true
+    method: "Direct file inspection of test-pill.component.ts lines 108-110"
+  - claim: "New 'pending cancel (unsaved)' describe block with 2 tests"
+    verified: true
+    method: "Direct file inspection of test-pill.component.cy.ts"
+  - claim: "Existing 'canceled' block sets canceledOnUtc = new Date (saved cancel)"
+    verified: true
+    method: "Direct file inspection of test-pill.component.cy.ts line ~752"
+
+# ──────────────────────────────────────────────────────────────
+# ISSUES
+# ──────────────────────────────────────────────────────────────
+issues: []
+
+failure_classification: []
+actionable_fixes_summary: []
+
+# ──────────────────────────────────────────────────────────────
+# FINAL VERDICT
+# ──────────────────────────────────────────────────────────────
+final_verdict:
+  ready_for_release: true
+  blocking_issues: []
+  conditions_for_approval: []
+
+escalation_recommendation:
+  required: false
+  reason: null
+
+# ──────────────────────────────────────────────────────────────
+# OBSERVATIONS (non-blocking)
+# ──────────────────────────────────────────────────────────────
+notes: |
+  This is a high-quality QA report. Specific strengths:
+
+  1. BOTH HALVES of AC1 explicitly validated — the report correctly identifies and separately
+     validates the unsaved-cancel (tooltip suppressed) and saved-cancel (tooltip shown) scenarios,
+     which is the key complexity of this AC.
+
+  2. EVIDENCE TRACEABILITY — each claim is backed by a named Cypress test with locator details
+     and by a code-review logic walkthrough with line numbers. This makes every assertion
+     independently verifiable.
+
+  3. REGRESSION COVERAGE — the report goes beyond "all tests pass" to enumerate the three other
+     pTooltip usages in the template by line number and explain why they are unaffected.
+
+  4. SCOPE DISCIPLINE — the report verifies both modified files AND explicitly confirms two
+     files that should NOT have been modified (component TS, locators) were unchanged.
+
+  Minor observations (non-blocking, score deductions -5):
+  - The impl_report notes 2 pre-existing failures in unrelated specs (test-pill-common border
+    focus timeout tests). The QA report's scoped test run (--spec flag) correctly excludes these,
+    but mentioning their pre-existing status would improve completeness.
+  - The evidence_manifest has no screenshots — only a Cypress video. For a tooltip story, a
+    screenshot showing tooltip present/absent would have been ideal, though the Cypress test
+    assertions provide equivalent programmatic evidence.

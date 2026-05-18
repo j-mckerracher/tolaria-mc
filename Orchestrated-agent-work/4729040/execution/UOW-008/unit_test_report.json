@@ -1,0 +1,43 @@
+{
+  "uowId": "UOW-008",
+  "title": "Write Receipted Tooltip Tests",
+  "status": "completed",
+  "testFile": "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-common/test-pill-common.component_notDefaults_receipted.cy.ts",
+  "testsAdded": [
+    {
+      "name": "should display interactive tooltip on receipted element hover",
+      "description": "Verifies that hovering on the receipted info icon triggers the tooltip to appear",
+      "definitionOfDoneCriteria": "Test verifies receipted tooltip stays open on hover"
+    },
+    {
+      "name": "should keep tooltip open when mouse moves to tooltip content",
+      "description": "Verifies that the tooltip remains visible when the mouse moves from the trigger to the tooltip content, enabling interaction with the tooltip",
+      "definitionOfDoneCriteria": "Test verifies receipted tooltip stays open on hover"
+    },
+    {
+      "name": "should display receiptedBy as clickable quarterly link",
+      "description": "Verifies that the receiptedBy person ID is displayed as a clickable link that points to the quarterly person details URL",
+      "definitionOfDoneCriteria": "Test verifies receiptedBy displays as clickable link and link href contains quarterly URL"
+    },
+    {
+      "name": "should include formatted date in tooltip content",
+      "description": "Verifies that the tooltip content includes the formatted receipted date",
+      "definitionOfDoneCriteria": "Test verifies tooltip content includes date"
+    }
+  ],
+  "definitionOfDoneChecklist": {
+    "tooltipStaysOpenOnHover": true,
+    "receiptedByDisplayedAsClickableLink": true,
+    "linkContainsQuarterlyUrl": true,
+    "tooltipIncludesDate": true,
+    "allTestsStructuredCorrectly": true
+  },
+  "dataTestIdSelectorsUsed": [
+    "receipted-tooltip",
+    "receipted-tooltip-content",
+    "receipted-person-id-link",
+    "interactive-tooltip-trigger",
+    "interactive-tooltip-content"
+  ],
+  "notes": "Tests added to existing receipted test file using established test patterns. The tests cover the InteractiveTooltipComponent and PersonIdLinkComponent integration within the test-pill-common component."
+}

@@ -1,0 +1,13 @@
+name: Work Items
+icon: ticket
+color: green
+sort: "title:asc"
+filters:
+  any:
+    - field: type
+      op: equals
+      value: Work Item
+    - field: type
+      op: equals
+      value: workflow_moc
+

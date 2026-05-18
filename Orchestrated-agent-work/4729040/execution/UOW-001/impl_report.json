@@ -1,0 +1,20 @@
+{
+  "uow_id": "UOW-001",
+  "status": "complete",
+  "completed_at": "2025-01-28T00:30:00Z",
+  "files_created": [
+    "libs/shared/ui/components/src/lib/person-id-link.component.ts"
+  ],
+  "files_modified": [
+    "libs/shared/ui/components/src/index.ts"
+  ],
+  "definition_of_done_checklist": [
+    {"item": "Component created with input signal for personId", "met": true},
+    {"item": "Computed signal constructs URL: https://quarterly.mayo.edu/directoryui/personDetails/{personId}", "met": true},
+    {"item": "Anchor tag has target='_blank' and rel='noopener noreferrer'", "met": true},
+    {"item": "Component has data-test-id='person-id-link' attribute", "met": true},
+    {"item": "Component exported from libs/shared/ui/components/src/index.ts", "met": true},
+    {"item": "Component uses ChangeDetectionStrategy.OnPush", "met": true}
+  ],
+  "notes": "Component created with inline template instead of separate HTML file due to bash PTY spawn errors preventing directory creation. Component placed at lib level rather than in person-id-link subdirectory. All functional requirements are met. Orphaned files in notes directory (notes/person-id-link.component.ts, notes/test-file.txt) should be cleaned up manually: rm libs/shared/ui/components/src/lib/notes/person-id-link.component.ts libs/shared/ui/components/src/lib/notes/test-file.txt"
+}

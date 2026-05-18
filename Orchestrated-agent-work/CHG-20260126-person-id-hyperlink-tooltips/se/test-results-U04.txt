@@ -1,0 +1,39 @@
+=========================================
+SE Unit Tests for complete-change.sh
+=========================================
+
+Test 1: Dry-run with all done
+------------------------------
+✓ PASS: Dry-run works correctly
+
+Test 2: Missing required argument
+-----------------------------------
+✓ PASS: Missing arg correctly detected
+
+Test 3: Progress file not found
+---------------------------------
+✓ PASS: File not found correctly detected
+
+Test 4: Not all done (should fail)
+------------------------------------
+✓ PASS: Incomplete UoWs correctly detected
+
+Test 5: Force complete (dry-run)
+----------------------------------
+✓ PASS: Force with dry-run works
+
+Test 6: Actual complete (all done)
+------------------------------------
+✓ PASS: File updated correctly
+
+Test 7: Backup creation
+------------------------
+✓ PASS: Backup files created
+
+Test 8: Invalid change ID format
+----------------------------------
+✓ PASS: Invalid format correctly detected
+
+=========================================
+Test Summary: 8 passed, 0 failed
+=========================================

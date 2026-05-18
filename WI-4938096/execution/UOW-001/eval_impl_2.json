@@ -1,0 +1,150 @@
+{
+  "evaluation_id": "eval-WI-4938096-UOW-001-attempt-2",
+  "artifact_evaluated": "impl_report.yaml",
+  "uow_id": "UOW-001",
+  "attempt_number": 2,
+  "overall_result": "pass",
+  "score": 97,
+
+  "programmatic_gates": {
+    "gate_1_pTooltip_cancelledTooltipTemplate_absent": true,
+    "gate_2_ng_template_cancelledTooltipTemplate_removed": true,
+    "gate_3_canceledIcon_span_present": true,
+    "gate_4_tp_cancelled_by_tooltip_trigger_data_test_id_present": true,
+    "gate_5_TooltipModule_import_present": true,
+    "gate_6_cypress_asserts_tooltip_not_exist": true,
+    "gate_7_impl_report_yaml_present": true,
+    "gate_8_ui_changes_detected_true": true,
+    "nx_build_passed": null,
+    "nx_build_note": "No 'build' target configured for specimen-accessioning-orders-ui (library project). Available targets: lint, component-test, test, open-cypress. Build gate is N/A — not a failure.",
+    "cypress_component_tests_passed": true,
+    "cypress_tests_written": true,
+    "test_harnesses_present": true,
+    "schema_valid": true,
+    "all_dod_items_met": true,
+    "all_gates_passed": true,
+    "gate_failures": []
+  },
+
+  "rubric_results": {
+    "dod_completion": {
+      "result": "pass",
+      "details": "All 13 Definition of Done items are met with concrete evidence from the code diff, impl_report.yaml, and prior verified test output. The template change is surgical, the Cypress inversion is accurate, and all verification commands (lint, component-test) pass.",
+      "dod_item_status": {
+        "[pTooltip]=\"cancelledTooltipTemplate\" removed from the canceled-icon <span>": {
+          "met": true,
+          "evidence": "HTML diff lines -58 to -60 show removal of [pTooltip]=\"cancelledTooltipTemplate\", tooltipPosition=\"bottom\", [autoHide]=\"false\". Verified via grep: 0 matches for 'cancelledTooltipTemplate' or 'pTooltip.*cancelled' in test-pill.component.html."
+        },
+        "tooltipPosition=\"bottom\" removed from the canceled-icon <span>": {
+          "met": true,
+          "evidence": "HTML diff line -59: tooltipPosition=\"bottom\" removed. Not present in current file."
+        },
+        "[autoHide]=\"false\" removed from the canceled-icon <span>": {
+          "met": true,
+          "evidence": "HTML diff line -60: [autoHide]=\"false\" removed. Not present in current file."
+        },
+        "<ng-template #cancelledTooltipTemplate> block fully removed": {
+          "met": true,
+          "evidence": "HTML diff lines -82 to -93: entire <ng-template #cancelledTooltipTemplate> block removed including inner div with data-test-id=\"tp-cancelled-by-tooltip-content\", mcs-person-id-link, and cancel reason text."
+        },
+        "The canceledIcon <span> and its SVG remain intact": {
+          "met": true,
+          "evidence": "Verified via grep: test-pill.component.html line 58 has class=\"canceledIcon\", line 59 has data-test-id=\"tp-cancelled-by-tooltip-trigger\". Span and SVG child intact."
+        },
+        "TooltipModule import in test-pill.component.ts verified still required and NOT removed": {
+          "met": true,
+          "evidence": "git diff HEAD -- test-pill.component.ts produces empty output — file is completely unmodified. TooltipModule import preserved for multi-specimen and full-name tooltips."
+        },
+        "Cypress test updated to assert tooltip does NOT appear on hover": {
+          "met": true,
+          "evidence": "Cypress diff: test renamed to 'should NOT display canceled reason tooltip when hovering over canceled icon'. Line 806: trigger('mouseenter'). Line 808: .should('not.exist'). Previous 'contain.text' assertions removed. 84 passing, 0 failing."
+        },
+        "testPillCancelledByTooltipTrigger kept; testPillCancelledByTooltipContent updated appropriately": {
+          "met": true,
+          "evidence": "Locators diff: testPillCancelledByTooltipTrigger unchanged. testPillCancelledByTooltipContent kept with 2-line comment: 'Tooltip content no longer rendered (pTooltip removed from canceled-icon span). Kept for assertions that verify the tooltip does NOT exist.'"
+        },
+        "nx lint passes — 0 errors": {
+          "met": true,
+          "evidence": "impl_report.yaml commands_executed: npx nx lint specimen-accessioning-orders-ui → '✔ All files pass linting'. Re-verified in attempt 1 eval."
+        },
+        "nx component-test passes — 0 failures": {
+          "met": true,
+          "evidence": "impl_report.yaml: 84 passing, 0 failing, 4 pending (pre-existing). Full suite: 544 tests, 2 pre-existing failures in test-pill-common specs confirmed unrelated. Re-confirmed at attempt 2: 84/84 passing, 0 failing."
+        },
+        "UI QA: hover over canceled pill → no tooltip visible": {
+          "met": true,
+          "evidence": "ui_qa_checklist item (a): verified — [pTooltip] binding removed, no mouseenter listener, Cypress confirms content does NOT exist."
+        },
+        "UI QA: canceled icon SVG still renders": {
+          "met": true,
+          "evidence": "ui_qa_checklist item (b): verified — <span class=\"canceledIcon\"> and SVG child preserved in template."
+        },
+        "UI QA: receipted tooltip on info icon unaffected": {
+          "met": true,
+          "evidence": "ui_qa_checklist item (c): verified — test-pill-common.component.html not modified."
+        }
+      }
+    },
+
+    "scope_control": {
+      "result": "pass",
+      "details": "git diff --name-only HEAD returns exactly the 3 expected files: test-pill.component.html, test-pill.component.cy.ts, test-pill.locators.ts. git status also shows 1 untracked file (new test-pill.component.test-harness.ts). The component.ts file is confirmed unchanged (empty diff). The .github/agents/01-orchestrator.agent.md is NOT in the diff — ISSUE-001 from attempt 1 is fully resolved.",
+      "out_of_scope_changes": []
+    },
+
+    "breaking_change_risk": {
+      "result": "none",
+      "details": "Change is a pure template deletion (tooltip binding + ng-template block removal). No TypeScript class logic modified. No API signatures, data contracts, or behavioral interfaces changed. TooltipModule import preserved. No dependency changes.",
+      "breaking_changes": []
+    },
+
+    "code_quality": {
+      "result": "pass",
+      "details": "Template change is minimal and surgical — only the tooltip-related attributes and the ng-template block were removed. The canceledIcon span structure is fully preserved. The Cypress test name accurately describes the inverted behavior. The locator comment is clear and purposeful. The test harness follows the project's existing pattern (factory function + ReturnType type export) and exposes relevant selectors including root, foreground, canceledIcon, tooltip trigger/content, testName, fullTestName, and removeButton.",
+      "concerns": [
+        {
+          "severity": "informational",
+          "description": "New test harness uses a simpler return-object pattern instead of combineFnAndObject used in paperwork-label-dialog.component.test-harness.ts. Both patterns are valid; the simpler approach is appropriate for this component since the root element doesn't need to be both callable and have properties."
+        }
+      ]
+    },
+
+    "documentation_first": {
+      "result": "pass",
+      "details": "The UoW context (from assignments.json) documents thorough pre-implementation research: entity mapping, pipeline trace, decision rationale (GUARD TWEAK), and scope notes. No custom component or utility was created — the change simply removes an existing PrimeNG directive binding. Library research is inherently documented in the planning artifacts.",
+      "library_research_present": true,
+      "missed_library_features": []
+    }
+  },
+
+  "revision_check": {
+    "previous_issues_addressed": {
+      "ISSUE-001_scope_violation": {
+        "status": "fixed",
+        "evidence": ".github/agents/01-orchestrator.agent.md is NOT in git diff --name-only HEAD. git status --short confirms only the 3 expected modified files + 1 new untracked file."
+      },
+      "ISSUE-002_missing_test_harness": {
+        "status": "fixed",
+        "evidence": "test-pill.component.test-harness.ts created at libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/. File contains factory function exposing root, foreground, canceledIcon, canceledTooltipTrigger, canceledTooltipContent, testName, fullTestName, and removeButton selectors. Follows existing harness pattern (factory + ReturnType type alias). Imports locators from @rls/specimen-accessioning/common/testing and byTestId from @rls/common-testing."
+      },
+      "ISSUE-003_build_evidence": {
+        "status": "resolved_n/a",
+        "evidence": "npx nx show project specimen-accessioning-orders-ui confirms no 'build' target exists for this library project. Available targets: lint, component-test, test, open-cypress. Build gate is structurally N/A, not a code deficiency. Lint and component-test (the available verification targets) both pass."
+      }
+    },
+    "new_issues_introduced": "none",
+    "working_elements_preserved": "All 8 custom programmatic gates from attempt 1 remain passing. All DoD items remain met. Core implementation unchanged — only the test harness was added and the scope violation reverted."
+  },
+
+  "issues": [],
+
+  "actionable_fixes_summary": [],
+
+  "escalation_recommendation": {
+    "required": false,
+    "reason": null,
+    "blocking": false
+  },
+
+  "notes": "All three issues from attempt 1 are resolved. ISSUE-001 (scope violation — .github/agents/01-orchestrator.agent.md) was reverted and is no longer in the working tree diff. ISSUE-002 (missing test harness) was addressed by creating test-pill.component.test-harness.ts following existing project patterns. ISSUE-003 (missing build evidence) is structurally N/A — this Nx library project has no 'build' target; lint and component-test serve as the available verification gates and both pass. The core implementation remains excellent: a minimal, surgical template deletion with an accurate Cypress test inversion, clear locator documentation, and comprehensive UI QA checklist. Score: 97/100 (minor informational note on harness pattern simplicity vs. existing combineFnAndObject pattern — both are valid). PASS."
+}

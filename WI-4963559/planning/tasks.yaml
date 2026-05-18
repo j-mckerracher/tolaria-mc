@@ -1,0 +1,262 @@
+story_id: "WI-4963559"
+title: "Remove triage reason if resolved"
+
+librarian_queries:
+  - query: "What is the save flow for specimen triage data — functions called from Save click to API call? Any existing pre-save transformations?"
+    confidence_received: "full"
+    answer_summary: >
+      Save flow: spec-acc-footer.component → SaveMiddleware.saveOrder() → completeSaveActions() →
+      OrdersStore.updateOrder() → OrdersService.updateOrder() (HTTP PUT). No triage-specific
+      pre-save transformations exist. Only timezone and date conversions are done pre-save.
+      Best insertion point for new cleanup logic is in completeSaveActions() before the
+      new/existing order branch (lines 272-283 of save.middleware.ts).
+  - query: "Does the backend API have audit logging or change tracking for triage data changes?"
+    confidence_received: "full"
+    answer_summary: >
+      Audit service exists at /v1/audit endpoint tracking ORDER, TEST, SPECIMEN events.
+      Frontend displays audit history via AuditHistoryComponent. No triage-specific audit
+      logging visible in frontend code. Backend may log triage changes server-side as part
+      of order-level auditing but this is not verifiable from frontend. No before-state
+      snapshot is captured before save — frontend sends cloned order as-is.
+  - query: "What testing patterns are used for save middleware and test-pill components?"
+    confidence_received: "full"
+    answer_summary: >
+      Save middleware tests use Injector.create() with useValue mocks (not TestBed), 40+ cases.
+      Test-pill has 13 spec files + 14 Cypress component test files. Cypress uses
+      createStub(OrdersStore) with cy.stub() and signal(). Test data fixtures in
+      test-pill.test-helper.ts export candidateTriageReasons and candidateTriageResolutions.
+  - query: "Are there existing utility functions for triage reason manipulation?"
+    confidence_received: "full"
+    answer_summary: >
+      receiptable-utils.ts has add utilities (addTriageReasonIfMissing, addTriageReasonToAllSpecimens,
+      handleReceiptedTriageReasons) but NO clear/remove utilities exist anywhere. Clearing is
+      done by directly setting triageReasons to []. New utility function needed.
+
+librarian_exploration_summaries: []
+
+applicable_lessons: []
+
+tasks:
+  - task_id: "T1"
+    title: "Create utility function to clear triage reasons on resolution"
+    description: >
+      Create a new pure utility function `clearTriageReasonsIfResolved()` in
+      `receiptable-utils.ts` that, given an array of specimens, clears each
+      specimen's `triageReasons` to `[]` when its `triageResolution` is set to
+      a non-empty value other than 'Case created'.
+
+      This function follows the existing pattern of triage-manipulation utilities
+      in that file (e.g., `addTriageReasonIfMissing`, `addTriageReasonToAllSpecimens`).
+
+      The function must:
+      - Accept the order's specimens array (or the full order)
+      - Iterate each specimen and check `triageResolution`
+      - If resolution is non-empty AND not 'Case created' (note lowercase 'c'
+        per the triageResolutionTypes constant), set `triageReasons` to `[]`
+      - Be a pure function that returns the mutated/cloned specimens (or mutates
+        in place following the existing pattern in the file)
+      - Handle edge cases: undefined/null triageResolution, empty string resolution,
+        specimens with no triageReasons set
+
+      Write Jest unit tests first (TDD) covering:
+      - Resolution is 'Issue resolved' → reasons cleared
+      - Resolution is 'Sample sent to lab' → reasons cleared
+      - Resolution is 'Sample returned to client' → reasons cleared
+      - Resolution is 'Case created' → reasons NOT cleared
+      - Resolution is empty string → reasons NOT cleared
+      - Resolution is undefined/null → reasons NOT cleared
+      - Multiple specimens with mixed resolutions → only qualifying ones cleared
+      - Specimen with already-empty triageReasons → no error
+    acceptance_criteria_mapped: ["AC1"]
+    dependencies: []
+    priority: "high"
+    estimated_complexity: "simple"
+    implementation_hints:
+      files_to_modify:
+        - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/utils/receiptable-utils.ts"
+      files_to_create:
+        - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/utils/receiptable-utils.spec.ts (add test cases to existing file if present, otherwise create)"
+      key_references:
+        - "libs/shared/data-access/orders-data-access/src/lib/types/triageResolutionTypes.ts — for the 'Case created' constant value"
+        - "libs/shared/data-access/orders-data-access/src/lib/models/specimenModel.ts — for SpecimenDisplayModel interface"
+    definition_of_done:
+      - "Utility function clearTriageReasonsIfResolved() is exported from receiptable-utils.ts"
+      - "Function correctly clears triageReasons when resolution is non-empty and not 'Case created'"
+      - "Function does NOT clear triageReasons when resolution is 'Case created' or empty"
+      - "Jest unit tests cover all resolution values and edge cases"
+      - "All existing tests in the file continue to pass"
+
+  - task_id: "T2"
+    title: "Integrate triage clearing into save middleware"
+    description: >
+      Call the new `clearTriageReasonsIfResolved()` utility from the save
+      middleware's `completeSaveActions()` method, so that triage reasons are
+      cleared BEFORE the order is sent to the API.
+
+      Integration point: In `save.middleware.ts`, inside `completeSaveActions()`
+      (around lines 272-283), invoke the utility on the order's specimens
+      BEFORE the branching logic that calls either `createOrder()` or
+      `updateOrder()`. This ensures the clearing happens for both new and
+      existing orders.
+
+      The middleware already clones the order before the API call (inside
+      updateOrder/createOrder), so the clearing should happen on the store's
+      order object before the clone, OR on the cloned object inside the
+      save method — follow whichever pattern is more consistent with the
+      existing codebase.
+
+      Write Jest unit tests first (TDD) for the save middleware covering:
+      - Save with resolution 'Issue resolved' → triageReasons are cleared before API call
+      - Save with resolution 'Case created' → triageReasons are NOT cleared
+      - Save with no resolution set → triageReasons are NOT cleared
+      - Save with multiple specimens having different resolutions → correct per-specimen behavior
+    acceptance_criteria_mapped: ["AC1"]
+    dependencies: ["T1"]
+    priority: "high"
+    estimated_complexity: "moderate"
+    implementation_hints:
+      files_to_modify:
+        - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.ts"
+        - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.spec.ts"
+      key_references:
+        - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/state/orders.store.ts — updateOrder() and createOrder() flows"
+        - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/new-order.middleware.ts — createOrder() flow"
+    definition_of_done:
+      - "clearTriageReasonsIfResolved() is called in completeSaveActions() before the API call"
+      - "Triage reasons are cleared for specimens with qualifying resolutions on Save"
+      - "Triage reasons are NOT cleared for specimens with 'Case created' resolution"
+      - "Jest unit tests added to save.middleware.spec.ts covering the new behavior"
+      - "All existing save middleware tests continue to pass"
+
+  - task_id: "T3"
+    title: "Verify triage reason preserved in audit log (AC2)"
+    description: >
+      Verify and document that AC2 (triage reason remains in the log) is
+      satisfied by the existing backend audit trail. The backend receives
+      the full order update via OrdersService.updateOrder(), and the
+      /v1/audit endpoint tracks ORDER-level events.
+
+      Verification approach:
+      1. Confirm that the order update API call includes the full order
+         state (including the pre-cleared triage reasons if clearing happens
+         server-side, OR the clearing happens after the backend logs the
+         prior state)
+      2. If the clearing happens on the FRONTEND before the API call (as
+         designed in T1/T2), determine whether the backend's audit system
+         captures a diff of what changed — i.e., it would see triage reasons
+         going from populated to empty
+      3. If the backend does NOT capture the prior state automatically,
+         implement a lightweight solution: log the triage reasons being
+         cleared to the browser console (as an interim measure) AND
+         document the need for backend audit confirmation as an open item
+
+      Specific investigation tasks:
+      - Review AuditHistoryComponent to understand what the audit tab shows
+      - Check if the audit service captures field-level diffs
+      - If needed, add a console.log or audit service call in the save
+        middleware capturing the pre-clear triage reason values
+
+      If full backend verification is not possible from frontend code alone,
+      document the assumption and create a note for manual QA verification
+      that the audit log shows the triage reason history.
+    acceptance_criteria_mapped: ["AC2"]
+    dependencies: ["T2"]
+    priority: "high"
+    estimated_complexity: "moderate"
+    implementation_hints:
+      files_to_review:
+        - "libs/shared/core/src/lib/services/audit.service.ts"
+        - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/audit-history/"
+      files_to_potentially_modify:
+        - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/middleware/save.middleware.ts (if explicit logging is needed)"
+      key_references:
+        - "Backend /v1/audit API endpoint"
+    definition_of_done:
+      - "At least one code-level artifact: either a Jest test asserting the API payload sent to updateOrder() still contains the original triage reasons (proving the backend receives them for audit), OR a console.warn/log statement in save middleware capturing the pre-clear triage reason values before they are removed"
+      - "If backend audit is confirmed via code comment in orders.store.ts (line 630-631 references server-side diffs), document this finding AND add a Jest test that verifies the order payload sent to the API contains the specimen data with triage reasons intact at the moment of the API call"
+      - "Manual QA test scenario documented for verifying audit log content in the Audit History tab"
+
+  - task_id: "T4"
+    title: "Cypress component test for triage clearing on save flow"
+    description: >
+      Create or extend Cypress component tests for the test-pill component
+      to verify the end-to-end UI behavior of triage reason clearing when
+      a resolution is set and Save is triggered.
+
+      These tests validate the integrated behavior from the user's perspective:
+      1. User sets triage reasons on a specimen
+      2. User sets triage resolution to a non-'Case created' value
+      3. User clicks Save
+      4. Triage reasons are cleared from the specimen model
+
+      Also test the negative case:
+      1. User sets triage reasons on a specimen
+      2. User sets triage resolution to 'Case created'
+      3. User clicks Save
+      4. Triage reasons remain intact
+
+      Follow existing Cypress component test patterns:
+      - Use createStub(OrdersStore) with cy.stub() and signal()
+      - Use test-pill.test-helper.ts fixtures (candidateTriageReasons,
+        candidateTriageResolutions)
+      - Use triageReasonMultiselect and triageResolutionDropdown selectors
+        from @rls/specimen-accessioning/common/testing
+      - Use autoDetectChanges: true in mount config
+
+      Note: These may need to be integration-level tests if the save
+      middleware is not invoked during component mounting. In that case,
+      test at the unit level in the save middleware spec (covered in T2)
+      and create a focused component test that verifies the UI state
+      after programmatic invocation of the clearing function.
+    acceptance_criteria_mapped: ["AC1"]
+    dependencies: ["T1", "T2"]
+    priority: "medium"
+    estimated_complexity: "moderate"
+    implementation_hints:
+      files_to_modify_or_create:
+        - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill.component.cy.ts (extend existing)"
+        - "OR a new file: libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill/test-pill-triage-clearing.cy.ts"
+      key_references:
+        - "libs/pearls/specimen-accessioning/ui/orders-ui/src/lib/components/test-pills/test-pill-helpers/test-pill.test-helper.ts"
+        - "libs/pearls/specimen-accessioning/common/src/testing/locators/triageWorklistLocators.ts"
+        - "Existing *.cy.ts files in test-pills/ for pattern reference"
+    definition_of_done:
+      - "Cypress component test verifies triage reasons are cleared when resolution is set to non-Case-Created and save is triggered"
+      - "Cypress component test verifies triage reasons are NOT cleared when resolution is 'Case created'"
+      - "Test harness updated with any new data-test-id selectors if needed"
+      - "nx component-test passes with no failures"
+
+ac_coverage_matrix:
+  AC1: ["T1", "T2", "T4"]
+  AC2: ["T3"]
+
+notes: >
+  Key design decisions:
+
+  1. PLACEMENT: Clearing logic is a utility function in receiptable-utils.ts
+     (consistent with existing triage manipulation utilities) called from
+     save middleware's completeSaveActions() (the single gateway to all saves).
+
+  2. TIMING: Clearing happens BEFORE the API call, in the save flow. This
+     means the backend receives the order with triage reasons already cleared.
+     This is simpler than clearing after the API call and avoids race conditions.
+
+  3. CASE SENSITIVITY: The triageResolutionTypes constant defines 'Case created'
+     with a lowercase 'c' in 'created'. The AC text says "Case Created" with
+     uppercase 'C'. The implementation must use the actual constant value
+     ('Case created') for comparison, not the AC text verbatim.
+
+  4. AC2 RISK: The main risk is AC2 — "triage reason remains in the log."
+     If the backend's audit trail does NOT capture the pre-clear state
+     (because we clear on the frontend before the API call), we may need
+     to either: (a) send the original reasons in a separate field/header,
+     (b) add explicit frontend logging, or (c) restructure to let the
+     backend do the clearing. T3 is scoped to investigate and resolve this.
+     The software engineer should investigate the audit mechanism early
+     and escalate if backend changes are needed.
+
+  5. TESTING STRATEGY: Jest unit tests for the utility function (T1) and
+     save middleware integration (T2) provide the core coverage. Cypress
+     component tests (T4) provide UI-level integration verification.
+     Existing E2E tests in triage-reasons-behavior.cy.ts may also need
+     updates but that is out of scope for component-level tasks.

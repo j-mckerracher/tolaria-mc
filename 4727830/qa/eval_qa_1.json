@@ -1,0 +1,68 @@
+{
+  "evaluation_id": "EVAL-QA-4727830-1",
+  "artifact_evaluated": "qa_report.yaml",
+  "story_id": "4727830",
+  "attempt_number": 1,
+  "overall_result": "pass",
+  "score": 9,
+  "programmatic_gates": {
+    "schema_valid": true,
+    "all_acs_have_validation": true,
+    "all_gates_passed": true
+  },
+  "rubric_results": {
+    "ac_validation_completeness": {
+      "result": "pass",
+      "details": "AC1 is the sole acceptance criterion. The QA report validates it with specific code references (save.middleware.ts line 315 guard change), a named unit test ('should call label print service to auto print labels for zero-specimen test when saving an order' at spec lines 1083-1119), and a full test-run log (47/47 passed). Code inspection confirms the guard, test, and log evidence are all accurate and consistent.",
+      "ac_status": {
+        "AC1": {
+          "validated": true,
+          "evidence_quality": "strong"
+        }
+      },
+      "gaps": []
+    },
+    "evidence_quality": {
+      "result": "pass",
+      "details": "Evidence is multi-layered and independently verifiable: (1) exact line references in production code confirmed at save.middleware.ts:315, (2) exact line references in spec code confirmed at save.middleware.spec.ts:1083-1119 and 1051-1081, (3) test log artifact 20260226_231609_save_middleware_test_full.log confirms 47/47 passed with the zero-specimen test listed by name, (4) full project log 20260226_231609_full_project_test_full.log confirms 1353 passed / 6 skipped / 0 failed across 46 suites. All claims in the QA report were verified against source code and log artifacts.",
+      "weak_evidence": []
+    },
+    "regression_risk_assessment": {
+      "result": "pass",
+      "details": "Full project regression suite was executed (46 test suites, 1353 tests, 0 failures). The 6 skipped tests are pre-existing and unrelated to the change. The QA report documents preservation of existing negative-path behavior (negative test at lines 1051-1081 explicitly sets zeroSpecimens:false). The report also traces the upstream saveOrder test-selection condition (line 168-170: test.selected && test.isReceipted) and confirms zero-specimen tests satisfy it. Risk is accurately assessed as low — single guard condition change in an existing, well-tested method.",
+      "risk_assessment_accurate": true,
+      "missing_risk_areas": []
+    },
+    "release_notes_quality": {
+      "result": "warn",
+      "details": "The QA report includes a clear overall_assessment that serves as a release summary, but there is no dedicated release_notes section. The overall_assessment is accurate and sufficient for internal use, but a formal release-notes block would improve the artifact structure.",
+      "improvements_needed": [
+        "Add explicit release_notes section with user-facing summary (e.g., 'Zero-specimen tests now trigger paperwork label printing on save')."
+      ]
+    }
+  },
+  "issues": [
+    {
+      "issue_id": "QA-EVAL-001",
+      "severity": "low",
+      "category": "release_notes",
+      "description": "QA report lacks a dedicated release_notes section. The overall_assessment partially covers this but does not distinguish user-facing notes from technical assessment.",
+      "location": "qa_report.yaml (top-level keys)",
+      "actionable_fix": "Add a 'release_notes' key with a one-sentence user-facing description of the behavioral change."
+    }
+  ],
+  "failure_classification": [],
+  "actionable_fixes_summary": [
+    "Optional: Add a 'release_notes' key to qa_report.yaml with user-facing summary text."
+  ],
+  "final_verdict": {
+    "ready_for_release": true,
+    "blocking_issues": [],
+    "conditions_for_approval": []
+  },
+  "escalation_recommendation": {
+    "required": false,
+    "reason": null
+  },
+  "notes": "High-quality QA report. All AC1 evidence was independently verified against source code and test logs. Boundary analysis covers three meaningful edge cases (zeroSpecimens+receiptedOnUtc set, zeroSpecimens+Canceled status, undefined zeroSpecimens+undefined receiptedOnUtc). Downstream flow through LabelPrintService was referenced and confirmed to exist in the codebase (label-rules.service.ts contains createNonSpecimenLabels/hasZeroSpecimens). The 6 skipped tests in the regression run are pre-existing and not related to this change."
+}
